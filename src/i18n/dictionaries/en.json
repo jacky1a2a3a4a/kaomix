@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "siteName": "KaoPop",
+    "homeTitle": "KaoPop | Free Kaomoji Maker & Copy Paste",
+    "homeDescription": "Build custom kaomoji in seconds with KaoPop. Mix and match cute eyes, mouths, and arms, check cross-platform compatibility, and copy in one tap.",
+    "savedTitle": "Saved Kaomoji | KaoPop",
+    "savedDescription": "Your saved kaomoji and recently copied favorites, stored on this device.",
+    "aboutTitle": "About KaoPop",
+    "aboutDescription": "Learn how KaoPop works, cross-platform character notes, and our privacy policy.",
+    "categoryTitle": "{category} Kaomoji | KaoPop",
+    "categoryDescription": "Copy {category} kaomoji in one tap, or open them in the KaoPop builder to customize."
+  },
+  "nav": {
+    "home": "Home",
+    "saved": "Saved",
+    "about": "About",
+    "language": "Language"
+  },
+  "languages": {
+    "en": "English",
+    "zh-tw": "繁體中文",
+    "ja": "日本語",
+    "es": "Español"
+  },
+  "home": {
+    "builderTitle": "Kaomoji Builder",
+    "builderHint": "Builder skeleton. Parts and copy actions arrive in later steps.",
+    "previewPlaceholder": "(^_^)",
+    "directoryTitle": "Kaomoji Directory",
+    "directoryHint": "Category list skeleton. Preset kaomoji arrive in later steps."
+  },
+  "builder": {
+    "copy": "Copy",
+    "copied": "Copied! ✓",
+    "save": "Save",
+    "shuffle": "Shuffle",
+    "share": "Share URL",
+    "tabs": {
+      "frame": "Frame",
+      "eyes": "Eyes",
+      "mouth": "Mouth",
+      "arms": "Arms",
+      "decor": "Decor"
+    }
+  },
+  "categories": {
+    "all": "All",
+    "cute": "Cute",
+    "happy": "Happy",
+    "sad": "Sad",
+    "angry": "Angry",
+    "cat": "Cat",
+    "couple": "Couple",
+    "shrug": "Shrug",
+    "love": "Love"
+  },
+  "categoryPage": {
+    "title": "{category} Kaomoji",
+    "hint": "Category page skeleton for SEO landing pages."
+  },
+  "saved": {
+    "title": "Saved & Recent",
+    "favorites": "Favorites",
+    "recent": "Recently used",
+    "empty": "Nothing saved yet."
+  },
+  "about": {
+    "title": "About KaoPop",
+    "intro": "KaoPop is a free kaomoji maker and directory. Build custom faces, copy popular kaomoji, and share them without signing in.",
+    "compatTitle": "Cross-platform characters",
+    "compatBody": "Some Unicode characters may display as tofu boxes on certain devices. Higher-risk parts will be marked in later steps.",
+    "privacyTitle": "Privacy Policy",
+    "privacyBody": "KaoPop does not require an account. Favorites and recent items stay in your browser localStorage. Advertising partners may use cookies as described by Google AdSense."
+  },
+  "ads": {
+    "label": "Advertisement"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist.",
+    "home": "Back to home"
+  },
+  "footer": {
+    "tagline": "Free kaomoji maker and copy-paste directory."
+  }
+}

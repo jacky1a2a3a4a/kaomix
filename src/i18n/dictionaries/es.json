@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "siteName": "KaoPop",
+    "homeTitle": "KaoPop | Creador de Kaomoji Gratis y Copiar/Pegar",
+    "homeDescription": "Crea tus propios kaomoji combinando ojos, bocas y gestos. Diseñado para móvil, compatible entre plataformas y listo para copiar en un toque.",
+    "savedTitle": "Kaomoji guardados | KaoPop",
+    "savedDescription": "Consulta tus kaomoji guardados y los usados recientemente. Los datos se quedan en este dispositivo.",
+    "aboutTitle": "Acerca de KaoPop",
+    "aboutDescription": "Conoce cómo funciona KaoPop, las notas de caracteres multiplataforma y la política de privacidad.",
+    "categoryTitle": "Kaomoji de {category} | KaoPop",
+    "categoryDescription": "Copia kaomoji de {category} con un toque o ábrelos en el creador de KaoPop para personalizarlos."
+  },
+  "nav": {
+    "home": "Inicio",
+    "saved": "Guardados",
+    "about": "Acerca de",
+    "language": "Idioma"
+  },
+  "languages": {
+    "en": "English",
+    "zh-tw": "繁體中文",
+    "ja": "日本語",
+    "es": "Español"
+  },
+  "home": {
+    "builderTitle": "Creador de kaomoji",
+    "builderHint": "Esqueleto del creador. Las piezas y las acciones de copia llegarán en pasos posteriores.",
+    "previewPlaceholder": "(^_^)",
+    "directoryTitle": "Directorio de kaomoji",
+    "directoryHint": "Esqueleto de la lista por categorías. Los kaomoji predefinidos llegarán en pasos posteriores."
+  },
+  "builder": {
+    "copy": "Copiar",
+    "copied": "¡Copiado! ✓",
+    "save": "Guardar",
+    "shuffle": "Aleatorio",
+    "share": "Compartir enlace",
+    "tabs": {
+      "frame": "Marco",
+      "eyes": "Ojos",
+      "mouth": "Boca",
+      "arms": "Brazos",
+      "decor": "Decoración"
+    }
+  },
+  "categories": {
+    "all": "Todos",
+    "cute": "Tierno",
+    "happy": "Feliz",
+    "sad": "Triste",
+    "angry": "Enfadado",
+    "cat": "Gato",
+    "couple": "Pareja",
+    "shrug": "Shrug",
+    "love": "Amor"
+  },
+  "categoryPage": {
+    "title": "Kaomoji de {category}",
+    "hint": "Esqueleto de la página de categoría para SEO."
+  },
+  "saved": {
+    "title": "Guardados y recientes",
+    "favorites": "Favoritos",
+    "recent": "Usados recientemente",
+    "empty": "Todavía no hay nada guardado."
+  },
+  "about": {
+    "title": "Acerca de KaoPop",
+    "intro": "KaoPop es un creador y directorio gratuito de kaomoji. Crea caras personalizadas, copia kaomoji populares y compártelos sin iniciar sesión.",
+    "compatTitle": "Caracteres multiplataforma",
+    "compatBody": "Algunos caracteres Unicode pueden verse como recuadros en ciertos dispositivos. Las piezas de mayor riesgo se marcarán en pasos posteriores.",
+    "privacyTitle": "Política de privacidad",
+    "privacyBody": "KaoPop no requiere una cuenta. Los favoritos y el historial reciente se guardan en el localStorage del navegador. Los socios publicitarios pueden usar cookies según se describe en Google AdSense."
+  },
+  "ads": {
+    "label": "Anuncio"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esta página no existe.",
+    "home": "Volver al inicio"
+  },
+  "footer": {
+    "tagline": "Creador gratuito de kaomoji y directorio para copiar y pegar."
+  }
+}

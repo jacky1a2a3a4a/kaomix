@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "siteName": "KaoPop",
+    "homeTitle": "KaoPop | 顔文字メーカー（自由組み合わせ・コピペ）",
+    "homeDescription": "スマホで使いやすい顔文字メーカー。パーツを組み合わせてオリジナルの可愛い顔文字を作成し、ワンタップでコピー＆共有できます。",
+    "savedTitle": "保存した顔文字 | KaoPop",
+    "savedDescription": "保存した顔文字と最近使った顔文字を確認できます。データはこの端末に保存されます。",
+    "aboutTitle": "KaoPopについて",
+    "aboutDescription": "KaoPopの使い方、クロスプラットフォーム文字の注意点、プライバシーポリシーを確認できます。",
+    "categoryTitle": "{category}の顔文字 | KaoPop",
+    "categoryDescription": "{category}の顔文字をワンタップでコピーするか、KaoPopメーカーで編集できます。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "saved": "保存",
+    "about": "について",
+    "language": "言語"
+  },
+  "languages": {
+    "en": "English",
+    "zh-tw": "繁體中文",
+    "ja": "日本語",
+    "es": "Español"
+  },
+  "home": {
+    "builderTitle": "顔文字メーカー",
+    "builderHint": "メーカーの骨組みです。パーツとコピー操作は後のステップで実装します。",
+    "previewPlaceholder": "(^_^)",
+    "directoryTitle": "顔文字一覧",
+    "directoryHint": "カテゴリ一覧の骨組みです。定番の顔文字は後のステップで追加します。"
+  },
+  "builder": {
+    "copy": "コピー",
+    "copied": "コピーしました ✓",
+    "save": "保存",
+    "shuffle": "ランダム",
+    "share": "リンクを共有",
+    "tabs": {
+      "frame": "枠",
+      "eyes": "目",
+      "mouth": "口",
+      "arms": "手",
+      "decor": "装飾"
+    }
+  },
+  "categories": {
+    "all": "すべて",
+    "cute": "かわいい",
+    "happy": "嬉しい",
+    "sad": "悲しい",
+    "angry": "怒り",
+    "cat": "猫",
+    "couple": "カップル",
+    "shrug": "shrug",
+    "love": "好き"
+  },
+  "categoryPage": {
+    "title": "{category}の顔文字",
+    "hint": "SEO用カテゴリページの骨組みです。"
+  },
+  "saved": {
+    "title": "保存と最近使った項目",
+    "favorites": "お気に入り",
+    "recent": "最近使った項目",
+    "empty": "まだ保存された顔文字はありません。"
+  },
+  "about": {
+    "title": "KaoPopについて",
+    "intro": "KaoPopは無料の顔文字メーカー兼カタログです。ログインなしでオリジナル顔文字を作り、人気の顔文字をコピーして共有できます。",
+    "compatTitle": "クロスプラットフォーム文字について",
+    "compatBody": "一部のUnicode文字は端末によって豆腐（□）になることがあります。リスクの高いパーツは後のステップで表示します。",
+    "privacyTitle": "プライバシーポリシー",
+    "privacyBody": "KaoPopはアカウント登録が不要です。お気に入りと最近使った項目はブラウザのlocalStorageに保存されます。広告パートナーはGoogle AdSenseの説明に従ってCookieを使用する場合があります。"
+  },
+  "ads": {
+    "label": "広告"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "body": "このページは存在しません。",
+    "home": "ホームへ戻る"
+  },
+  "footer": {
+    "tagline": "無料の顔文字メーカー＆コピペカタログ。"
+  }
+}

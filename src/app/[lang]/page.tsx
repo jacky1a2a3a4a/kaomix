@@ -12,7 +12,8 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { getPageMetadata } from "@/lib/seo";
 
 const PART_TABS = ["frame", "eyes", "mouth", "arms", "decor"] as const;
-const DIRECTORY_FILTERS = [
+const TEMPLATE_KEYS = ["round", "cheer", "lie", "flip", "cat", "couple"] as const;
+const WALL_FILTERS = [
   "all",
   "cute",
   "happy",
@@ -21,6 +22,15 @@ const DIRECTORY_FILTERS = [
   "cat",
   "couple",
   "shrug",
+] as const;
+const WALL_PLACEHOLDERS = [
+  { text: "( • ‿ • )", category: "happy" },
+  { text: "(T_T)", category: "sad" },
+  { text: "(｀皿´)", category: "angry" },
+  { text: "(=^・ω・^=)", category: "cat" },
+  { text: "(´▽`)♡(´▽`)", category: "couple" },
+  { text: "¯\\_(ツ)_/¯", category: "shrug" },
+  { text: "(♡˙︶˙♡)", category: "love" },
 ] as const;
 
 // 首頁 SEO metadata
@@ -42,7 +52,7 @@ export const generateMetadata = async (
   });
 };
 
-// 雙層混合首頁骨架：拼貼工作台 + 分類速查列表
+// 主頁骨架：混合工作台 + 隨手剪貼托盤 + 探索型打散主牆
 const HomePage = async (props: PageProps<"/[lang]">) => {
   const { lang } = await props.params;
 
@@ -53,46 +63,100 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
   const dictionary = await getDictionary(lang);
 
   return (
-    <main className="flex flex-col gap-6">
-      <section className="border border-neutral-300 p-4">
-        <h1 className="text-xl font-semibold">{dictionary.home.builderTitle}</h1>
-        <p className="mt-2 text-sm text-neutral-600">{dictionary.home.builderHint}</p>
-        <div className="mt-4 border border-neutral-300 p-4 text-center text-3xl">
-          {dictionary.home.previewPlaceholder}
+    <main className="flex flex-col gap-6 pb-24">
+      <section className="sticky top-0 z-10 border border-neutral-300 bg-white p-4">
+        <h1 className="text-xl font-semibold">{dictionary.home.canvasTitle}</h1>
+        <p className="mt-2 text-sm text-neutral-600">{dictionary.home.canvasHint}</p>
+
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+          {TEMPLATE_KEYS.map((template) => (
+            <button
+              key={template}
+              type="button"
+              className="inline-flex min-h-11 shrink-0 items-center border border-neutral-300 px-3 text-sm"
+            >
+              {dictionary.canvas.templates[template]}
+            </button>
+          ))}
         </div>
+
+        <div className="mt-4 border border-neutral-300 p-4 text-center text-3xl">
+          {dictionary.home.canvasPlaceholder}
+        </div>
+
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.builder.copy}
+            {dictionary.canvas.copy}
           </button>
           <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.builder.save}
+            {dictionary.canvas.save}
           </button>
           <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.builder.shuffle}
+            {dictionary.canvas.shuffle}
           </button>
           <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.builder.share}
+            {dictionary.canvas.share}
+          </button>
+          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
+            {dictionary.canvas.clear}
           </button>
         </div>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
+            {dictionary.canvas.cursorLeft}
+          </button>
+          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
+            {dictionary.canvas.cursorRight}
+          </button>
+          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
+            {dictionary.canvas.backspace}
+          </button>
+          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
+            {dictionary.canvas.undo}
+          </button>
+          <button type="button" className="min-h-11 border border-neutral-900 bg-neutral-900 px-3 text-white">
+            {dictionary.canvas.insertSingle}
+          </button>
+          <button type="button" className="min-h-11 border border-neutral-400 px-3">
+            {dictionary.canvas.insertSymmetric}
+          </button>
+        </div>
+
         <div className="mt-4 flex flex-wrap gap-2">
           {PART_TABS.map((tab) => (
             <span
               key={tab}
               className="inline-flex min-h-11 min-w-11 items-center border border-neutral-300 px-3 text-sm"
             >
-              {dictionary.builder.tabs[tab]}
+              {dictionary.canvas.tabs[tab]}
             </span>
           ))}
         </div>
       </section>
 
-      <AdSlot label={dictionary.ads.label} />
+      <section className="border border-neutral-300 p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xl font-semibold">{dictionary.home.trayTitle}</h2>
+          <button type="button" className="min-h-11 border border-neutral-400 px-3 text-sm">
+            {dictionary.tray.clear}
+          </button>
+        </div>
+        <p className="mt-2 text-sm text-neutral-600">{dictionary.home.trayHint}</p>
+        <div className="mt-4 overflow-x-auto border border-dashed border-neutral-300 px-3 py-4 text-sm text-neutral-600">
+          {dictionary.home.trayEmpty}
+        </div>
+      </section>
+
+      <div className="my-4">
+        <AdSlot label={dictionary.ads.label} />
+      </div>
 
       <section className="border border-neutral-300 p-4">
-        <h2 className="text-xl font-semibold">{dictionary.home.directoryTitle}</h2>
-        <p className="mt-2 text-sm text-neutral-600">{dictionary.home.directoryHint}</p>
+        <h2 className="text-xl font-semibold">{dictionary.home.wallTitle}</h2>
+        <p className="mt-2 text-sm text-neutral-600">{dictionary.home.wallHint}</p>
         <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-          {DIRECTORY_FILTERS.map((filter) => (
+          {WALL_FILTERS.map((filter) => (
             <span
               key={filter}
               className="inline-flex min-h-11 shrink-0 items-center border border-neutral-300 px-3 text-sm"
@@ -101,6 +165,22 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
             </span>
           ))}
         </div>
+        <ul className="mt-4 flex flex-wrap gap-3">
+          {WALL_PLACEHOLDERS.map((item) => (
+            <li
+              key={item.text}
+              className="flex items-center gap-2 border border-neutral-300 px-3 py-2"
+            >
+              <span>{item.text}</span>
+              <button type="button" className="min-h-11 min-w-11 border border-neutral-300">
+                {dictionary.wall.add}
+              </button>
+              <button type="button" className="min-h-11 min-w-11 border border-neutral-300">
+                {dictionary.wall.edit}
+              </button>
+            </li>
+          ))}
+        </ul>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {KAOMOJI_CATEGORIES.map((category) => (
             <li key={category}>
@@ -114,6 +194,10 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
           ))}
         </ul>
       </section>
+
+      <div className="fixed inset-x-0 bottom-0 border-t border-neutral-300 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <AdSlot label={dictionary.ads.anchor} />
+      </div>
     </main>
   );
 };

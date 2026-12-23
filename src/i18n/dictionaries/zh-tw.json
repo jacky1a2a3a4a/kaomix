@@ -2,13 +2,13 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顏文字自由拼貼產生器 & 一鍵複製",
-    "homeDescription": "手機最好點的顏文字自由拼貼工具！KaoPop 提供臉框、眼睛、嘴巴、手勢積木，支援跨平台安全顯示提示、隨機生成與一鍵複製。",
+    "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供基礎模板、單邊自由插字、隨手剪貼托盤與跨平台安全提示，一鍵複製分享。",
     "savedTitle": "收藏的顏文字 | KaoPop",
     "savedDescription": "查看你收藏與最近使用的顏文字，資料保存在此裝置。",
     "aboutTitle": "關於 KaoPop",
     "aboutDescription": "了解 KaoPop 的使用方式、跨平台字元說明與隱私權政策。",
     "categoryTitle": "{category}顏文字 | KaoPop",
-    "categoryDescription": "一鍵複製{category}顏文字，或載入 KaoPop 拼貼工作台再微調。"
+    "categoryDescription": "一鍵複製{category}顏文字，或載入 KaoPop 畫布再混搭微調。"
   },
   "nav": {
     "home": "首頁",
@@ -23,25 +23,52 @@
     "es": "Español"
   },
   "home": {
-    "builderTitle": "顏文字拼貼工作台",
-    "builderHint": "工作台骨架。零件與複製操作會在後續步驟完成。",
-    "previewPlaceholder": "(^_^)",
-    "directoryTitle": "分類速查列表",
-    "directoryHint": "分類列表骨架。熱門顏文字會在後續步驟補上。"
+    "canvasTitle": "自由混搭工作台",
+    "canvasHint": "畫布骨架。模板切換、游標插入與複製會在後續步驟完成。",
+    "canvasPlaceholder": "( • ‿ • )",
+    "trayTitle": "隨手剪貼托盤",
+    "trayHint": "托盤骨架。之後最多暫存 8 筆顏文字。",
+    "trayEmpty": "托盤目前是空的。",
+    "wallTitle": "探索主牆",
+    "wallHint": "主牆骨架。熱門顏文字會在後續步驟補上。"
   },
-  "builder": {
+  "canvas": {
     "copy": "複製",
     "copied": "已複製 ✓",
     "save": "收藏",
     "shuffle": "隨機",
     "share": "分享連結",
+    "clear": "清空",
+    "cursorLeft": "←",
+    "cursorRight": "→",
+    "backspace": "⌫",
+    "undo": "↶",
+    "insertSingle": "單邊插入",
+    "insertSymmetric": "對稱包覆",
     "tabs": {
       "frame": "臉框",
       "eyes": "眼睛",
       "mouth": "嘴巴",
       "arms": "手勢",
       "decor": "裝飾"
+    },
+    "templates": {
+      "round": "圓臉",
+      "cheer": "舉手",
+      "lie": "趴著",
+      "flip": "翻桌",
+      "cat": "貓咪",
+      "couple": "情侶"
     }
+  },
+  "tray": {
+    "clear": "清空托盤",
+    "insert": "插入游標處",
+    "replace": "替換畫布"
+  },
+  "wall": {
+    "add": "+",
+    "edit": "✎"
   },
   "categories": {
     "all": "全部",
@@ -66,14 +93,15 @@
   },
   "about": {
     "title": "關於 KaoPop",
-    "intro": "KaoPop 是免費的顏文字產生器與分類目錄。你可以自由拼貼、一鍵複製熱門顏文字，並直接分享，無需登入。",
+    "intro": "KaoPop 是免費的顏文字混搭工作室與分類目錄。你可以從模板起手、在畫布任意位置插入零件、把喜歡的字暫存在托盤，並直接複製分享，無需登入。",
     "compatTitle": "跨平台字元說明",
     "compatBody": "部分 Unicode 字元在某些裝置上可能顯示成方框。後續步驟會標示較高風險的零件。",
     "privacyTitle": "隱私權政策",
-    "privacyBody": "KaoPop 不需註冊帳號。收藏與最近使用紀錄保存在瀏覽器 localStorage。廣告合作夥伴可能依 Google AdSense 說明使用 Cookie。"
+    "privacyBody": "KaoPop 不需註冊帳號。收藏、最近使用與隨手剪貼托盤保存在瀏覽器 localStorage。廣告合作夥伴可能依 Google AdSense 說明使用 Cookie。"
   },
   "ads": {
-    "label": "廣告"
+    "label": "廣告",
+    "anchor": "底部廣告"
   },
   "notFound": {
     "title": "找不到頁面",
@@ -81,6 +109,6 @@
     "home": "回到首頁"
   },
   "footer": {
-    "tagline": "免費顏文字拼貼產生器與一鍵複製目錄。"
+    "tagline": "免費顏文字混搭工作室與一鍵複製目錄。"
   }
 }

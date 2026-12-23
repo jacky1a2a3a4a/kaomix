@@ -2,13 +2,13 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | Creador de Kaomoji Gratis y Copiar/Pegar",
-    "homeDescription": "Crea tus propios kaomoji combinando ojos, bocas y gestos. Diseñado para móvil, compatible entre plataformas y listo para copiar en un toque.",
+    "homeDescription": "Crea y mezcla tus propios kaomoji insertando ojos, gestos y brillos donde quieras. Diseñado para móvil y listo para copiar en un toque.",
     "savedTitle": "Kaomoji guardados | KaoPop",
     "savedDescription": "Consulta tus kaomoji guardados y los usados recientemente. Los datos se quedan en este dispositivo.",
     "aboutTitle": "Acerca de KaoPop",
     "aboutDescription": "Conoce cómo funciona KaoPop, las notas de caracteres multiplataforma y la política de privacidad.",
     "categoryTitle": "Kaomoji de {category} | KaoPop",
-    "categoryDescription": "Copia kaomoji de {category} con un toque o ábrelos en el creador de KaoPop para personalizarlos."
+    "categoryDescription": "Copia kaomoji de {category} con un toque o cárgalos en el lienzo de KaoPop para mezclarlos."
   },
   "nav": {
     "home": "Inicio",
@@ -23,25 +23,52 @@
     "es": "Español"
   },
   "home": {
-    "builderTitle": "Creador de kaomoji",
-    "builderHint": "Esqueleto del creador. Las piezas y las acciones de copia llegarán en pasos posteriores.",
-    "previewPlaceholder": "(^_^)",
-    "directoryTitle": "Directorio de kaomoji",
-    "directoryHint": "Esqueleto de la lista por categorías. Los kaomoji predefinidos llegarán en pasos posteriores."
+    "canvasTitle": "Lienzo de mezcla",
+    "canvasHint": "Esqueleto del lienzo. El cambio de plantillas, la inserción con cursor y la copia llegarán en pasos posteriores.",
+    "canvasPlaceholder": "( • ‿ • )",
+    "trayTitle": "Bandeja temporal",
+    "trayHint": "Esqueleto de la bandeja. Más adelante guardará hasta 8 kaomoji temporales.",
+    "trayEmpty": "La bandeja está vacía.",
+    "wallTitle": "Muro de descubrimiento",
+    "wallHint": "Esqueleto del muro. Los kaomoji predefinidos llegarán en pasos posteriores."
   },
-  "builder": {
+  "canvas": {
     "copy": "Copiar",
     "copied": "¡Copiado! ✓",
     "save": "Guardar",
     "shuffle": "Aleatorio",
     "share": "Compartir enlace",
+    "clear": "Limpiar",
+    "cursorLeft": "←",
+    "cursorRight": "→",
+    "backspace": "⌫",
+    "undo": "↶",
+    "insertSingle": "Inserción simple",
+    "insertSymmetric": "Envoltura simétrica",
     "tabs": {
       "frame": "Marco",
       "eyes": "Ojos",
       "mouth": "Boca",
       "arms": "Brazos",
       "decor": "Decoración"
+    },
+    "templates": {
+      "round": "Cara redonda",
+      "cheer": "Brazos arriba",
+      "lie": "Tumbado",
+      "flip": "Mesa volteada",
+      "cat": "Gato",
+      "couple": "Pareja"
     }
+  },
+  "tray": {
+    "clear": "Vaciar bandeja",
+    "insert": "Insertar en el cursor",
+    "replace": "Reemplazar lienzo"
+  },
+  "wall": {
+    "add": "+",
+    "edit": "✎"
   },
   "categories": {
     "all": "Todos",
@@ -66,14 +93,15 @@
   },
   "about": {
     "title": "Acerca de KaoPop",
-    "intro": "KaoPop es un creador y directorio gratuito de kaomoji. Crea caras personalizadas, copia kaomoji populares y compártelos sin iniciar sesión.",
+    "intro": "KaoPop es un estudio gratuito para mezclar kaomoji y un directorio. Empieza desde una plantilla, inserta piezas en cualquier punto del lienzo, guarda hallazgos en la bandeja y copia sin iniciar sesión.",
     "compatTitle": "Caracteres multiplataforma",
     "compatBody": "Algunos caracteres Unicode pueden verse como recuadros en ciertos dispositivos. Las piezas de mayor riesgo se marcarán en pasos posteriores.",
     "privacyTitle": "Política de privacidad",
-    "privacyBody": "KaoPop no requiere una cuenta. Los favoritos y el historial reciente se guardan en el localStorage del navegador. Los socios publicitarios pueden usar cookies según se describe en Google AdSense."
+    "privacyBody": "KaoPop no requiere una cuenta. Los favoritos, el historial reciente y la bandeja temporal se guardan en el localStorage del navegador. Los socios publicitarios pueden usar cookies según se describe en Google AdSense."
   },
   "ads": {
-    "label": "Anuncio"
+    "label": "Anuncio",
+    "anchor": "Anuncio inferior"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -81,6 +109,6 @@
     "home": "Volver al inicio"
   },
   "footer": {
-    "tagline": "Creador gratuito de kaomoji y directorio para copiar y pegar."
+    "tagline": "Estudio gratuito para mezclar kaomoji y directorio para copiar y pegar."
   }
 }

@@ -2,13 +2,13 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顔文字メーカー（自由組み合わせ・コピペ）",
-    "homeDescription": "スマホで使いやすい顔文字メーカー。パーツを組み合わせてオリジナルの可愛い顔文字を作成し、ワンタップでコピー＆共有できます。",
+    "homeDescription": "スマホで使いやすい顔文字メーカー。パーツを好きな位置に挿入してオリジナルの可愛い顔文字を作成し、ワンタップでコピー＆共有できます。",
     "savedTitle": "保存した顔文字 | KaoPop",
     "savedDescription": "保存した顔文字と最近使った顔文字を確認できます。データはこの端末に保存されます。",
     "aboutTitle": "KaoPopについて",
     "aboutDescription": "KaoPopの使い方、クロスプラットフォーム文字の注意点、プライバシーポリシーを確認できます。",
     "categoryTitle": "{category}の顔文字 | KaoPop",
-    "categoryDescription": "{category}の顔文字をワンタップでコピーするか、KaoPopメーカーで編集できます。"
+    "categoryDescription": "{category}の顔文字をワンタップでコピーするか、KaoPopのキャンバスで混ぜて編集できます。"
   },
   "nav": {
     "home": "ホーム",
@@ -23,25 +23,52 @@
     "es": "Español"
   },
   "home": {
-    "builderTitle": "顔文字メーカー",
-    "builderHint": "メーカーの骨組みです。パーツとコピー操作は後のステップで実装します。",
-    "previewPlaceholder": "(^_^)",
-    "directoryTitle": "顔文字一覧",
-    "directoryHint": "カテゴリ一覧の骨組みです。定番の顔文字は後のステップで追加します。"
+    "canvasTitle": "リミックスキャンバス",
+    "canvasHint": "キャンバスの骨組みです。テンプレート切替、カーソル挿入、コピーは後のステップで実装します。",
+    "canvasPlaceholder": "( • ‿ • )",
+    "trayTitle": "一時トレイ",
+    "trayHint": "トレイの骨組みです。あとで最大8件まで一時保存できます。",
+    "trayEmpty": "トレイは空です。",
+    "wallTitle": "ディスカバリーウォール",
+    "wallHint": "ウォールの骨組みです。定番の顔文字は後のステップで追加します。"
   },
-  "builder": {
+  "canvas": {
     "copy": "コピー",
     "copied": "コピーしました ✓",
     "save": "保存",
     "shuffle": "ランダム",
     "share": "リンクを共有",
+    "clear": "クリア",
+    "cursorLeft": "←",
+    "cursorRight": "→",
+    "backspace": "⌫",
+    "undo": "↶",
+    "insertSingle": "片側挿入",
+    "insertSymmetric": "対称ラップ",
     "tabs": {
       "frame": "枠",
       "eyes": "目",
       "mouth": "口",
       "arms": "手",
       "decor": "装飾"
+    },
+    "templates": {
+      "round": "丸顔",
+      "cheer": "ばんざい",
+      "lie": "ねそべり",
+      "flip": "ちゃぶ台",
+      "cat": "猫",
+      "couple": "カップル"
     }
+  },
+  "tray": {
+    "clear": "トレイを空にする",
+    "insert": "カーソル位置に挿入",
+    "replace": "キャンバスを置換"
+  },
+  "wall": {
+    "add": "+",
+    "edit": "✎"
   },
   "categories": {
     "all": "すべて",
@@ -66,14 +93,15 @@
   },
   "about": {
     "title": "KaoPopについて",
-    "intro": "KaoPopは無料の顔文字メーカー兼カタログです。ログインなしでオリジナル顔文字を作り、人気の顔文字をコピーして共有できます。",
+    "intro": "KaoPopは無料の顔文字リミックススタジオ兼カタログです。テンプレートから始めて好きな位置にパーツを挿入し、見つけた顔文字をトレイに仮置きして、ログインなしでコピーできます。",
     "compatTitle": "クロスプラットフォーム文字について",
     "compatBody": "一部のUnicode文字は端末によって豆腐（□）になることがあります。リスクの高いパーツは後のステップで表示します。",
     "privacyTitle": "プライバシーポリシー",
-    "privacyBody": "KaoPopはアカウント登録が不要です。お気に入りと最近使った項目はブラウザのlocalStorageに保存されます。広告パートナーはGoogle AdSenseの説明に従ってCookieを使用する場合があります。"
+    "privacyBody": "KaoPopはアカウント登録が不要です。お気に入り、最近使った項目、一時トレイはブラウザのlocalStorageに保存されます。広告パートナーはGoogle AdSenseの説明に従ってCookieを使用する場合があります。"
   },
   "ads": {
-    "label": "広告"
+    "label": "広告",
+    "anchor": "下部広告"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -81,6 +109,6 @@
     "home": "ホームへ戻る"
   },
   "footer": {
-    "tagline": "無料の顔文字メーカー＆コピペカタログ。"
+    "tagline": "無料の顔文字リミックススタジオ＆コピペカタログ。"
   }
 }

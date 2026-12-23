@@ -2,13 +2,13 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | Free Kaomoji Maker & Copy Paste",
-    "homeDescription": "Build custom kaomoji in seconds with KaoPop. Mix and match cute eyes, mouths, and arms, check cross-platform compatibility, and copy in one tap.",
+    "homeDescription": "Build and remix custom kaomoji in seconds with KaoPop. Start from templates, insert cute eyes, hands, and sparkles anywhere, and copy in one tap.",
     "savedTitle": "Saved Kaomoji | KaoPop",
     "savedDescription": "Your saved kaomoji and recently copied favorites, stored on this device.",
     "aboutTitle": "About KaoPop",
     "aboutDescription": "Learn how KaoPop works, cross-platform character notes, and our privacy policy.",
     "categoryTitle": "{category} Kaomoji | KaoPop",
-    "categoryDescription": "Copy {category} kaomoji in one tap, or open them in the KaoPop builder to customize."
+    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop canvas to remix."
   },
   "nav": {
     "home": "Home",
@@ -23,25 +23,52 @@
     "es": "Español"
   },
   "home": {
-    "builderTitle": "Kaomoji Builder",
-    "builderHint": "Builder skeleton. Parts and copy actions arrive in later steps.",
-    "previewPlaceholder": "(^_^)",
-    "directoryTitle": "Kaomoji Directory",
-    "directoryHint": "Category list skeleton. Preset kaomoji arrive in later steps."
+    "canvasTitle": "Remix Canvas",
+    "canvasHint": "Canvas skeleton. Template switching, cursor insert, and copy arrive in later steps.",
+    "canvasPlaceholder": "( • ‿ • )",
+    "trayTitle": "Staging Tray",
+    "trayHint": "Tray skeleton. Up to 8 temporary kaomoji will live here.",
+    "trayEmpty": "Tray is empty.",
+    "wallTitle": "Discovery Wall",
+    "wallHint": "Wall skeleton. Preset kaomoji arrive in later steps."
   },
-  "builder": {
+  "canvas": {
     "copy": "Copy",
     "copied": "Copied! ✓",
     "save": "Save",
     "shuffle": "Shuffle",
     "share": "Share URL",
+    "clear": "Clear",
+    "cursorLeft": "←",
+    "cursorRight": "→",
+    "backspace": "⌫",
+    "undo": "↶",
+    "insertSingle": "Single insert",
+    "insertSymmetric": "Symmetric wrap",
     "tabs": {
       "frame": "Frame",
       "eyes": "Eyes",
       "mouth": "Mouth",
       "arms": "Arms",
       "decor": "Decor"
+    },
+    "templates": {
+      "round": "Round",
+      "cheer": "Cheer",
+      "lie": "Lie down",
+      "flip": "Table flip",
+      "cat": "Cat",
+      "couple": "Couple"
     }
+  },
+  "tray": {
+    "clear": "Clear tray",
+    "insert": "Insert at cursor",
+    "replace": "Replace canvas"
+  },
+  "wall": {
+    "add": "+",
+    "edit": "✎"
   },
   "categories": {
     "all": "All",
@@ -66,14 +93,15 @@
   },
   "about": {
     "title": "About KaoPop",
-    "intro": "KaoPop is a free kaomoji maker and directory. Build custom faces, copy popular kaomoji, and share them without signing in.",
+    "intro": "KaoPop is a free kaomoji remix studio and directory. Start from a template, insert parts anywhere on the canvas, stash finds in the tray, and copy without signing in.",
     "compatTitle": "Cross-platform characters",
     "compatBody": "Some Unicode characters may display as tofu boxes on certain devices. Higher-risk parts will be marked in later steps.",
     "privacyTitle": "Privacy Policy",
-    "privacyBody": "KaoPop does not require an account. Favorites and recent items stay in your browser localStorage. Advertising partners may use cookies as described by Google AdSense."
+    "privacyBody": "KaoPop does not require an account. Favorites, recent items, and the staging tray stay in your browser localStorage. Advertising partners may use cookies as described by Google AdSense."
   },
   "ads": {
-    "label": "Advertisement"
+    "label": "Advertisement",
+    "anchor": "Anchor advertisement"
   },
   "notFound": {
     "title": "Page not found",
@@ -81,6 +109,6 @@
     "home": "Back to home"
   },
   "footer": {
-    "tagline": "Free kaomoji maker and copy-paste directory."
+    "tagline": "Free kaomoji remix studio and copy-paste directory."
   }
 }

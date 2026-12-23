@@ -24,7 +24,7 @@
   },
   "home": {
     "canvasTitle": "自由混搭工作台",
-    "canvasHint": "畫布骨架。模板切換、游標插入與複製會在後續步驟完成。",
+    "canvasHint": "從模板起手，把零件插到游標位置，完成後一鍵複製或分享。",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "隨手剪貼托盤",
     "trayHint": "托盤骨架。之後最多暫存 8 筆顏文字。",
@@ -59,7 +59,8 @@
       "flip": "翻桌",
       "cat": "貓咪",
       "couple": "情侶"
-    }
+    },
+    "unsafeHint": "此字元在部分裝置上可能顯示不完整"
   },
   "tray": {
     "clear": "清空托盤",

@@ -24,7 +24,7 @@
   },
   "home": {
     "canvasTitle": "Lienzo de mezcla",
-    "canvasHint": "Esqueleto del lienzo. El cambio de plantillas, la inserción con cursor y la copia llegarán en pasos posteriores.",
+    "canvasHint": "Empieza con una plantilla, inserta piezas en el cursor y copia o comparte.",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "Bandeja temporal",
     "trayHint": "Esqueleto de la bandeja. Más adelante guardará hasta 8 kaomoji temporales.",
@@ -59,7 +59,8 @@
       "flip": "Mesa volteada",
       "cat": "Gato",
       "couple": "Pareja"
-    }
+    },
+    "unsafeHint": "Este carácter puede no mostrarse completo en algunos dispositivos"
   },
   "tray": {
     "clear": "Vaciar bandeja",

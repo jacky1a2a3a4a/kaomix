@@ -5,14 +5,14 @@ import { notFound } from "next/navigation";
 
 // Components
 import AdSlot from "@/components/AdSlot";
+import RemixCanvas from "@/components/RemixCanvas";
 
 // Utils & Configs
-import { getPartsByCategory, getTemplatePresets, PRESET_KAOMOJI } from "@/data";
+import { getTemplatePresets, KAOMOJI_PARTS, PRESET_KAOMOJI } from "@/data";
 import { getLocalizedPath, isLocale, KAOMOJI_CATEGORIES } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getPageMetadata } from "@/lib/seo";
 
-const PART_TABS = ["frame", "eyes", "mouth", "arms", "decor"] as const;
 const WALL_FILTERS = [
   "all",
   "cute",
@@ -43,7 +43,7 @@ export const generateMetadata = async (
   });
 };
 
-// 主頁骨架：混合工作台 + 隨手剪貼托盤 + 探索型打散主牆
+// 主頁：混合工作台 + 隨手剪貼托盤 + 探索型打散主牆
 const HomePage = async (props: PageProps<"/[lang]">) => {
   const { lang } = await props.params;
 
@@ -56,88 +56,14 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
   const defaultCanvas = templates[0]?.text ?? dictionary.home.canvasPlaceholder;
 
   return (
-    <main className="flex flex-col gap-6 pb-24">
-      <section className="sticky top-0 z-10 max-h-[70vh] overflow-y-auto border border-neutral-300 bg-white p-4">
-        <h1 className="text-xl font-semibold">{dictionary.home.canvasTitle}</h1>
-        <p className="mt-2 text-sm text-neutral-600">{dictionary.home.canvasHint}</p>
-
-        <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-          {templates.map((template) => (
-            <button
-              key={template.id}
-              type="button"
-              className="inline-flex min-h-11 shrink-0 items-center border border-neutral-300 px-3 text-sm"
-            >
-              {template.text}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-4 border border-neutral-300 p-4 text-center text-3xl">
-          {defaultCanvas}
-        </div>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.copy}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.save}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.shuffle}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.share}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.clear}
-          </button>
-        </div>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.cursorLeft}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.cursorRight}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.backspace}
-          </button>
-          <button type="button" className="min-h-11 min-w-11 border border-neutral-400 px-3">
-            {dictionary.canvas.undo}
-          </button>
-          <button type="button" className="min-h-11 border border-neutral-900 bg-neutral-900 px-3 text-white">
-            {dictionary.canvas.insertSingle}
-          </button>
-          <button type="button" className="min-h-11 border border-neutral-400 px-3">
-            {dictionary.canvas.insertSymmetric}
-          </button>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {PART_TABS.map((tab) => (
-            <span
-              key={tab}
-              className="inline-flex min-h-11 min-w-11 items-center border border-neutral-300 px-3 text-sm"
-            >
-              {dictionary.canvas.tabs[tab]}
-            </span>
-          ))}
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {getPartsByCategory("frame").slice(0, 8).map((part) => (
-            <span
-              key={part.id}
-              className="inline-flex min-h-11 min-w-11 items-center border border-neutral-300 px-3 text-sm"
-            >
-              {part.wrap ? `${part.wrap.left} ${part.wrap.right}` : part.value}
-              {part.safe ? null : " ·"}
-            </span>
-          ))}
-        </div>
-      </section>
+    <main className="flex flex-col gap-6">
+      <RemixCanvas
+        dictionary={dictionary}
+        templates={templates}
+        parts={KAOMOJI_PARTS}
+        shufflePool={PRESET_KAOMOJI.map((preset) => preset.text)}
+        defaultText={defaultCanvas}
+      />
 
       <section className="border border-neutral-300 p-4">
         <div className="flex items-center justify-between gap-3">
@@ -198,10 +124,6 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
           ))}
         </ul>
       </section>
-
-      <div className="fixed inset-x-0 bottom-0 border-t border-neutral-300 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <AdSlot label={dictionary.ads.anchor} />
-      </div>
     </main>
   );
 };

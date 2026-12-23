@@ -24,7 +24,7 @@
   },
   "home": {
     "canvasTitle": "Remix Canvas",
-    "canvasHint": "Canvas skeleton. Template switching, cursor insert, and copy arrive in later steps.",
+    "canvasHint": "Start from a template, insert parts at the cursor, then copy or share.",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "Staging Tray",
     "trayHint": "Tray skeleton. Up to 8 temporary kaomoji will live here.",
@@ -59,7 +59,8 @@
       "flip": "Table flip",
       "cat": "Cat",
       "couple": "Couple"
-    }
+    },
+    "unsafeHint": "This character may not display fully on some devices"
   },
   "tray": {
     "clear": "Clear tray",

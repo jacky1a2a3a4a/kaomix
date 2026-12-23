@@ -30,7 +30,7 @@
     "trayHint": "Tray skeleton. Up to 8 temporary kaomoji will live here.",
     "trayEmpty": "Tray is empty.",
     "wallTitle": "Discovery Wall",
-    "wallHint": "Wall skeleton. Preset kaomoji arrive in later steps."
+    "wallHint": "Browse the preset kaomoji below. Copy, tray, and canvas actions arrive in later steps."
   },
   "canvas": {
     "copy": "Copy",

@@ -7,12 +7,12 @@ import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 
 // Utils & Configs
+import { getPartsByCategory, getTemplatePresets, PRESET_KAOMOJI } from "@/data";
 import { getLocalizedPath, isLocale, KAOMOJI_CATEGORIES } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getPageMetadata } from "@/lib/seo";
 
 const PART_TABS = ["frame", "eyes", "mouth", "arms", "decor"] as const;
-const TEMPLATE_KEYS = ["round", "cheer", "lie", "flip", "cat", "couple"] as const;
 const WALL_FILTERS = [
   "all",
   "cute",
@@ -22,15 +22,6 @@ const WALL_FILTERS = [
   "cat",
   "couple",
   "shrug",
-] as const;
-const WALL_PLACEHOLDERS = [
-  { text: "( • ‿ • )", category: "happy" },
-  { text: "(T_T)", category: "sad" },
-  { text: "(｀皿´)", category: "angry" },
-  { text: "(=^・ω・^=)", category: "cat" },
-  { text: "(´▽`)♡(´▽`)", category: "couple" },
-  { text: "¯\\_(ツ)_/¯", category: "shrug" },
-  { text: "(♡˙︶˙♡)", category: "love" },
 ] as const;
 
 // 首頁 SEO metadata
@@ -61,27 +52,29 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
   }
 
   const dictionary = await getDictionary(lang);
+  const templates = getTemplatePresets();
+  const defaultCanvas = templates[0]?.text ?? dictionary.home.canvasPlaceholder;
 
   return (
     <main className="flex flex-col gap-6 pb-24">
-      <section className="sticky top-0 z-10 border border-neutral-300 bg-white p-4">
+      <section className="sticky top-0 z-10 max-h-[70vh] overflow-y-auto border border-neutral-300 bg-white p-4">
         <h1 className="text-xl font-semibold">{dictionary.home.canvasTitle}</h1>
         <p className="mt-2 text-sm text-neutral-600">{dictionary.home.canvasHint}</p>
 
         <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-          {TEMPLATE_KEYS.map((template) => (
+          {templates.map((template) => (
             <button
-              key={template}
+              key={template.id}
               type="button"
               className="inline-flex min-h-11 shrink-0 items-center border border-neutral-300 px-3 text-sm"
             >
-              {dictionary.canvas.templates[template]}
+              {template.text}
             </button>
           ))}
         </div>
 
         <div className="mt-4 border border-neutral-300 p-4 text-center text-3xl">
-          {dictionary.home.canvasPlaceholder}
+          {defaultCanvas}
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2">
@@ -133,6 +126,17 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
             </span>
           ))}
         </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {getPartsByCategory("frame").slice(0, 8).map((part) => (
+            <span
+              key={part.id}
+              className="inline-flex min-h-11 min-w-11 items-center border border-neutral-300 px-3 text-sm"
+            >
+              {part.wrap ? `${part.wrap.left} ${part.wrap.right}` : part.value}
+              {part.safe ? null : " ·"}
+            </span>
+          ))}
+        </div>
       </section>
 
       <section className="border border-neutral-300 p-4">
@@ -166,9 +170,9 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
           ))}
         </div>
         <ul className="mt-4 flex flex-wrap gap-3">
-          {WALL_PLACEHOLDERS.map((item) => (
+          {PRESET_KAOMOJI.map((item) => (
             <li
-              key={item.text}
+              key={item.id}
               className="flex items-center gap-2 border border-neutral-300 px-3 py-2"
             >
               <span>{item.text}</span>

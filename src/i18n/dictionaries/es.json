@@ -30,7 +30,7 @@
     "trayHint": "Esqueleto de la bandeja. Más adelante guardará hasta 8 kaomoji temporales.",
     "trayEmpty": "La bandeja está vacía.",
     "wallTitle": "Muro de descubrimiento",
-    "wallHint": "Esqueleto del muro. Los kaomoji predefinidos llegarán en pasos posteriores."
+    "wallHint": "Explora los kaomoji predefinidos. Copiar, bandeja y lienzo llegarán en pasos posteriores."
   },
   "canvas": {
     "copy": "Copiar",

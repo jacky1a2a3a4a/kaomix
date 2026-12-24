@@ -24,27 +24,34 @@
   },
   "home": {
     "canvasTitle": "自由混搭工作台",
-    "canvasHint": "從模板起手，把零件插到游標位置，完成後一鍵複製或分享。",
+    "canvasHint": "從模板起手，把零件插到游標位置。往下捲動時輔助畫布會固定在上方，也可以關閉。拖曳時可放到輔助畫布，完成後一鍵複製。",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "隨手剪貼托盤",
-    "trayHint": "托盤骨架。之後最多暫存 8 筆顏文字。",
+    "trayHint": "最多暫存 8 筆。點選會複製；拖曳時可放到頂部輔助畫布。",
     "trayEmpty": "托盤目前是空的。",
     "wallTitle": "探索主牆",
-    "wallHint": "點選顏文字即可瀏覽；複製、加入托盤與帶入畫布會在後續步驟完成。"
+    "wallHint": "點卡片即可複製，並加入上方剪貼托盤。"
   },
   "canvas": {
     "copy": "複製",
     "copied": "已複製 ✓",
     "save": "收藏",
+    "saved": "已收藏",
     "shuffle": "隨機",
     "share": "分享連結",
     "clear": "清空",
+    "pinCanvas": "固定輔助畫布",
+    "unpinCanvas": "關閉固定",
+    "cursorStart": "跳到最前",
     "cursorLeft": "←",
     "cursorRight": "→",
+    "cursorEnd": "跳到最後",
     "backspace": "⌫",
     "undo": "↶",
     "insertSingle": "單邊插入",
     "insertSymmetric": "對稱包覆",
+    "keyboard": "鍵盤輸入",
+    "keyboardDone": "完成",
     "tabs": {
       "frame": "臉框",
       "eyes": "眼睛",
@@ -65,11 +72,8 @@
   "tray": {
     "clear": "清空托盤",
     "insert": "插入游標處",
-    "replace": "替換畫布"
-  },
-  "wall": {
-    "add": "+",
-    "edit": "✎"
+    "replace": "替換畫布",
+    "close": "關閉"
   },
   "categories": {
     "all": "全部",
@@ -90,7 +94,10 @@
     "title": "收藏與最近使用",
     "favorites": "收藏夾",
     "recent": "最近使用",
-    "empty": "目前還沒有收藏。"
+    "empty": "目前還沒有收藏。",
+    "emptyRecent": "目前還沒有最近使用。",
+    "load": "帶入畫布",
+    "remove": "移除"
   },
   "about": {
     "title": "關於 KaoPop",

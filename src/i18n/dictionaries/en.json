@@ -27,24 +27,31 @@
     "canvasHint": "Start from a template, insert parts at the cursor, then copy or share.",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "Staging Tray",
-    "trayHint": "Tray skeleton. Up to 8 temporary kaomoji will live here.",
+    "trayHint": "Keep up to 8 kaomoji. Tap an item to insert it at the cursor or replace the canvas.",
     "trayEmpty": "Tray is empty.",
     "wallTitle": "Discovery Wall",
-    "wallHint": "Browse the preset kaomoji below. Copy, tray, and canvas actions arrive in later steps."
+    "wallHint": "Tap a card to copy it and stash it in the tray above."
   },
   "canvas": {
     "copy": "Copy",
     "copied": "Copied! ✓",
     "save": "Save",
+    "saved": "Saved",
     "shuffle": "Shuffle",
     "share": "Share URL",
     "clear": "Clear",
+    "pinCanvas": "固定輔助畫布",
+    "unpinCanvas": "關閉固定",
+    "cursorStart": "跳到最前",
     "cursorLeft": "←",
     "cursorRight": "→",
+    "cursorEnd": "跳到最後",
     "backspace": "⌫",
     "undo": "↶",
     "insertSingle": "Single insert",
     "insertSymmetric": "Symmetric wrap",
+    "keyboard": "Keyboard",
+    "keyboardDone": "Done",
     "tabs": {
       "frame": "Frame",
       "eyes": "Eyes",
@@ -65,11 +72,8 @@
   "tray": {
     "clear": "Clear tray",
     "insert": "Insert at cursor",
-    "replace": "Replace canvas"
-  },
-  "wall": {
-    "add": "+",
-    "edit": "✎"
+    "replace": "Replace canvas",
+    "close": "Close"
   },
   "categories": {
     "all": "All",
@@ -90,7 +94,10 @@
     "title": "Saved & Recent",
     "favorites": "Favorites",
     "recent": "Recently used",
-    "empty": "Nothing saved yet."
+    "empty": "Nothing saved yet.",
+    "emptyRecent": "Nothing copied yet.",
+    "load": "Load onto canvas",
+    "remove": "Remove"
   },
   "about": {
     "title": "About KaoPop",

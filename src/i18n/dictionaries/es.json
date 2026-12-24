@@ -27,24 +27,31 @@
     "canvasHint": "Empieza con una plantilla, inserta piezas en el cursor y copia o comparte.",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "Bandeja temporal",
-    "trayHint": "Esqueleto de la bandeja. Más adelante guardará hasta 8 kaomoji temporales.",
+    "trayHint": "Guarda hasta 8 kaomoji. Toca un elemento para insertarlo en el cursor o reemplazar el lienzo.",
     "trayEmpty": "La bandeja está vacía.",
     "wallTitle": "Muro de descubrimiento",
-    "wallHint": "Explora los kaomoji predefinidos. Copiar, bandeja y lienzo llegarán en pasos posteriores."
+    "wallHint": "Toca una tarjeta para copiarla y guardarla en la bandeja de arriba."
   },
   "canvas": {
     "copy": "Copiar",
     "copied": "¡Copiado! ✓",
     "save": "Guardar",
+    "saved": "Guardado",
     "shuffle": "Aleatorio",
     "share": "Compartir enlace",
     "clear": "Limpiar",
+    "pinCanvas": "固定輔助畫布",
+    "unpinCanvas": "關閉固定",
+    "cursorStart": "跳到最前",
     "cursorLeft": "←",
     "cursorRight": "→",
+    "cursorEnd": "跳到最後",
     "backspace": "⌫",
     "undo": "↶",
     "insertSingle": "Inserción simple",
     "insertSymmetric": "Envoltura simétrica",
+    "keyboard": "Teclado",
+    "keyboardDone": "Listo",
     "tabs": {
       "frame": "Marco",
       "eyes": "Ojos",
@@ -65,11 +72,8 @@
   "tray": {
     "clear": "Vaciar bandeja",
     "insert": "Insertar en el cursor",
-    "replace": "Reemplazar lienzo"
-  },
-  "wall": {
-    "add": "+",
-    "edit": "✎"
+    "replace": "Reemplazar lienzo",
+    "close": "Cerrar"
   },
   "categories": {
     "all": "Todos",
@@ -90,7 +94,10 @@
     "title": "Guardados y recientes",
     "favorites": "Favoritos",
     "recent": "Usados recientemente",
-    "empty": "Todavía no hay nada guardado."
+    "empty": "Todavía no hay nada guardado.",
+    "emptyRecent": "Todavía no hay usos recientes.",
+    "load": "Cargar en el lienzo",
+    "remove": "Quitar"
   },
   "about": {
     "title": "Acerca de KaoPop",

@@ -1,0 +1,18 @@
+---
+description: 瀏覽器驗證、lint、Next.js 文件只在需要時先問，使用者確認後才執行
+alwaysApply: true
+---
+
+# 檢查先問再做
+
+先完成程式修改。瀏覽器驗證、`pnpm lint` / `tsc` / `build`、閱讀 `node_modules/next/dist/docs/` 都先判斷是否需要。需要時用一句話說明原因並等待確認，確認前不要執行。
+
+同一則訊息已寫「驗證」「跑 lint」或「對文件」時，直接做該項，不必再問。
+
+需要驗證：拖曳、點擊、捲動、游標、鍵盤、固定狀態、手機與桌機行為不同，或使用者回報畫面會跳、跑位、高度不一致。
+
+需要 lint：改了型別、hook、import，或同一次改了多個檔案。
+
+需要對文件：改路由、layout、Server / Client Component、metadata、proxy、快取或資料讀取。
+
+只改 class、文案或按鈕位置時，直接改完，不要主動提議檢查。

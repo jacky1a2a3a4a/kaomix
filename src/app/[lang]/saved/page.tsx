@@ -2,6 +2,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+// Components
+import SavedLibrary from "@/components/SavedLibrary";
+
 // Utils & Configs
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -27,7 +30,7 @@ export const generateMetadata = async (
   });
 };
 
-// 收藏夾與最近使用骨架
+// 收藏夾與最近使用
 const SavedPage = async (props: PageProps<"/[lang]/saved">) => {
   const { lang } = await props.params;
 
@@ -37,19 +40,7 @@ const SavedPage = async (props: PageProps<"/[lang]/saved">) => {
 
   const dictionary = await getDictionary(lang);
 
-  return (
-    <main className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">{dictionary.saved.title}</h1>
-      <section className="border border-neutral-300 p-4">
-        <h2 className="font-semibold">{dictionary.saved.favorites}</h2>
-        <p className="mt-2 text-sm text-neutral-600">{dictionary.saved.empty}</p>
-      </section>
-      <section className="border border-neutral-300 p-4">
-        <h2 className="font-semibold">{dictionary.saved.recent}</h2>
-        <p className="mt-2 text-sm text-neutral-600">{dictionary.saved.empty}</p>
-      </section>
-    </main>
-  );
+  return <SavedLibrary locale={lang} dictionary={dictionary} />;
 };
 
 export default SavedPage;

@@ -5,3 +5,42 @@ body {
   color: #171717;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes kaopop-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.kaopop-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin: 0 1px;
+  background: #2563eb;
+  vertical-align: text-bottom;
+  animation: kaopop-caret 1s step-end infinite;
+}
+
+.kaopop-drop-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin: 0 1px;
+  background: #ea580c;
+  vertical-align: text-bottom;
+}
+
+.kaopop-canvas-input {
+  caret-color: #2563eb;
+}
+
+.kaopop-drag-source {
+  touch-action: none;
+  user-select: none;
+}
+
+.kaopop-tray-drag-source {
+  touch-action: pan-x;
+  user-select: none;
+}

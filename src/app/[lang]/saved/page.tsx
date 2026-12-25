@@ -40,7 +40,7 @@ const SavedPage = async (props: PageProps<"/[lang]/saved">) => {
 
   const dictionary = await getDictionary(lang);
 
-  return <SavedLibrary locale={lang} dictionary={dictionary} />;
+  return <SavedLibrary dictionary={dictionary} />;
 };
 
 export default SavedPage;

@@ -22,6 +22,9 @@
     "ja": "日本語",
     "es": "Español"
   },
+  "help": {
+    "open": "查看說明"
+  },
   "home": {
     "canvasTitle": "Remix Canvas",
     "canvasHint": "Start from a template, insert parts at the cursor, then copy or share.",
@@ -30,10 +33,15 @@
     "trayHint": "Keep up to 8 kaomoji. Tap an item to insert it at the cursor or replace the canvas.",
     "trayEmpty": "Tray is empty.",
     "wallTitle": "Discovery Wall",
-    "wallHint": "Tap a card to copy it and stash it in the tray above."
+    "wallHint": "Tap a card to copy it and stash it in the tray above.",
+    "wallSimilar": "相似",
+    "wallSimilarStatus": "正在看與 {text} 相似的顏文字",
+    "wallSimilarBack": "返回列表",
+    "wallSimilarEmpty": "目前沒有找到相似的顏文字。"
   },
   "canvas": {
     "copy": "Copy",
+    "paste": "貼上",
     "copied": "Copied! ✓",
     "save": "Save",
     "saved": "Saved",
@@ -48,11 +56,10 @@
     "cursorEnd": "跳到最後",
     "backspace": "⌫",
     "undo": "↶",
-    "insertSingle": "Single insert",
-    "insertSymmetric": "Symmetric wrap",
     "keyboard": "Keyboard",
     "keyboardDone": "Done",
     "tabs": {
+      "template": "模板",
       "frame": "Frame",
       "eyes": "Eyes",
       "mouth": "Mouth",
@@ -89,6 +96,16 @@
   "categoryPage": {
     "title": "{category} Kaomoji",
     "hint": "Category page skeleton for SEO landing pages."
+  },
+  "breadcrumb": {
+    "label": "目前位置"
+  },
+  "directory": {
+    "title": "顏文字分類",
+    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
+    "searchLabel": "搜尋顏文字",
+    "searchPlaceholder": "輸入顏文字或分類名稱",
+    "searchEmpty": "沒有符合的顏文字。"
   },
   "saved": {
     "title": "Saved & Recent",

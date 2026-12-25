@@ -22,6 +22,9 @@
     "ja": "日本語",
     "es": "Español"
   },
+  "help": {
+    "open": "查看說明"
+  },
   "home": {
     "canvasTitle": "リミックスキャンバス",
     "canvasHint": "テンプレートから始めて、カーソル位置にパーツを挿入し、コピーまたは共有できます。",
@@ -34,6 +37,7 @@
   },
   "canvas": {
     "copy": "コピー",
+    "paste": "貼上",
     "copied": "コピーしました ✓",
     "save": "保存",
     "saved": "保存済み",
@@ -53,6 +57,7 @@
     "keyboard": "キーボード入力",
     "keyboardDone": "完了",
     "tabs": {
+      "template": "模板",
       "frame": "枠",
       "eyes": "目",
       "mouth": "口",
@@ -89,6 +94,16 @@
   "categoryPage": {
     "title": "{category}の顔文字",
     "hint": "SEO用カテゴリページの骨組みです。"
+  },
+  "breadcrumb": {
+    "label": "目前位置"
+  },
+  "directory": {
+    "title": "顏文字分類",
+    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
+    "searchLabel": "搜尋顏文字",
+    "searchPlaceholder": "輸入顏文字或分類名稱",
+    "searchEmpty": "沒有符合的顏文字。"
   },
   "saved": {
     "title": "保存と最近使った項目",

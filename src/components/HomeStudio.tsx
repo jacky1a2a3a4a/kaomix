@@ -6,6 +6,7 @@ import { useCallback, useRef, useState, type PointerEvent } from "react";
 // Components
 import AdSlot from "@/components/AdSlot";
 import CanvasDropLayer from "@/components/CanvasDropLayer";
+import CategoryDirectory from "@/components/CategoryDirectory";
 import DiscoveryWall from "@/components/DiscoveryWall";
 import RemixCanvas, { type RemixCanvasApi } from "@/components/RemixCanvas";
 import StagingTray from "@/components/StagingTray";
@@ -34,7 +35,6 @@ type HomeStudioProps = {
   templates: PresetKaomoji[];
   parts: KaomojiPart[];
   presets: PresetKaomoji[];
-  defaultText: string;
 };
 
 // 首頁工作室：串起工作台、托盤、主牆與 localStorage
@@ -43,7 +43,7 @@ const HomeStudio = (props: HomeStudioProps) => {
   const [favorites, setFavorites] = useStoredList(STORAGE_KEYS.favorites);
   const [recent, setRecent] = useStoredList(STORAGE_KEYS.recent);
   const canvasApiRef = useRef<RemixCanvasApi | null>(null);
-  const [canvasText, setCanvasText] = useState(props.defaultText);
+  const [canvasText, setCanvasText] = useState("");
 
   // 寫入最近使用
   const rememberRecent = (text: string) => {
@@ -79,11 +79,10 @@ const HomeStudio = (props: HomeStudioProps) => {
     canvasApiRef.current = api;
   }, []);
 
-  // 依座標判斷拖移落點與是否為對稱包覆
+  // 依座標判斷拖移落點
   const hitTestDrop = (
     clientX: number,
     clientY: number,
-    payload: CanvasDragPayload,
   ): CanvasDropPreview | null => {
     const api = canvasApiRef.current;
     const cursorPos = api?.hitTest(clientX, clientY);
@@ -92,13 +91,7 @@ const HomeStudio = (props: HomeStudioProps) => {
       return null;
     }
 
-    return {
-      cursorPos,
-      wrap:
-        payload.kind === "part" &&
-        api?.getInsertMode() === "symmetric" &&
-        !!payload.part.wrap,
-    };
+    return { cursorPos };
   };
 
   // 把拖移結果寫入畫布
@@ -122,6 +115,14 @@ const HomeStudio = (props: HomeStudioProps) => {
     onDrop: handleCanvasDrop,
   });
 
+  // 模板開始按下，準備拖移放入畫布
+  const handleTemplatePointerDown = (
+    text: string,
+    event: PointerEvent<HTMLButtonElement>,
+  ) => {
+    drag.bindSource({ kind: "template", text, label: text }).onPointerDown(event);
+  };
+
   // 零件開始按下，準備短按或拖移
   const handlePartPointerDown = (
     part: KaomojiPart,
@@ -136,7 +137,17 @@ const HomeStudio = (props: HomeStudioProps) => {
     text: string,
     event: PointerEvent<HTMLButtonElement>,
   ) => {
-    drag.bindSource({ kind: "tray", text, label: text }, "vertical").onPointerDown(event);
+    drag.bindSource({ kind: "tray", text, label: text }).onPointerDown(event);
+  };
+
+  // 探索牆卡片開始按下，準備短按或拖移
+  const handleWallPointerDown = (
+    text: string,
+    event: PointerEvent<HTMLButtonElement>,
+  ) => {
+    drag
+      .bindSource({ kind: "wall", text, label: text }, { holdOnTouch: true })
+      .onPointerDown(event);
   };
 
   return (
@@ -145,7 +156,6 @@ const HomeStudio = (props: HomeStudioProps) => {
         dictionary={props.dictionary}
         templates={props.templates}
         parts={props.parts}
-        defaultText={props.defaultText}
         saved={favorites.includes(canvasText)}
         dragActive={drag.dragging}
         dropPreview={drag.session?.preview ?? null}
@@ -154,6 +164,7 @@ const HomeStudio = (props: HomeStudioProps) => {
         onCopied={rememberRecent}
         onCanvasApiChange={handleCanvasApiChange}
         onPartPointerDown={handlePartPointerDown}
+        onTemplatePointerDown={handleTemplatePointerDown}
         consumeDragClick={drag.consumeClickSuppression}
       />
 
@@ -171,6 +182,15 @@ const HomeStudio = (props: HomeStudioProps) => {
       </div>
 
       <DiscoveryWall
+        dictionary={props.dictionary}
+        presets={props.presets}
+        onAddToTray={handleAddToTray}
+        onCopied={rememberRecent}
+        onItemPointerDown={handleWallPointerDown}
+        consumeDragClick={drag.consumeClickSuppression}
+      />
+
+      <CategoryDirectory
         locale={props.locale}
         dictionary={props.dictionary}
         presets={props.presets}

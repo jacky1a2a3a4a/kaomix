@@ -3,30 +3,23 @@
 // React
 import { useState } from "react";
 
-// Next.js
-import Link from "next/link";
-
 // Hooks
 import { useStoredList } from "@/hooks/use-stored-list";
 
 // Utils & Configs
 import { copyText } from "@/lib/clipboard";
-import { getLocalizedPath } from "@/i18n/config";
 import { STORAGE_KEYS } from "@/lib/storage";
 
 // Types
 import type { Dictionary } from "@/i18n/get-dictionary";
-import type { Locale } from "@/types/kaomoji";
 
 const COPIED_MS = 1600;
 
 type SavedLibraryProps = {
-  locale: Locale;
   dictionary: Dictionary;
 };
 
 type SavedListProps = {
-  locale: Locale;
   dictionary: Dictionary;
   title: string;
   empty: string;
@@ -71,12 +64,6 @@ const SavedList = (props: SavedListProps) => {
               >
                 {copiedText === item ? props.dictionary.canvas.copied : item}
               </button>
-              <Link
-                href={`${getLocalizedPath(props.locale)}?k=${encodeURIComponent(item)}`}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-neutral-300 px-3 text-sm"
-              >
-                {props.dictionary.saved.load}
-              </Link>
               {props.onRemove ? (
                 <button
                   type="button"
@@ -108,7 +95,6 @@ const SavedLibrary = (props: SavedLibraryProps) => {
     <main className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold">{props.dictionary.saved.title}</h1>
       <SavedList
-        locale={props.locale}
         dictionary={props.dictionary}
         title={props.dictionary.saved.favorites}
         empty={props.dictionary.saved.empty}
@@ -116,7 +102,6 @@ const SavedLibrary = (props: SavedLibraryProps) => {
         onRemove={handleRemoveFavorite}
       />
       <SavedList
-        locale={props.locale}
         dictionary={props.dictionary}
         title={props.dictionary.saved.recent}
         empty={props.dictionary.saved.emptyRecent}

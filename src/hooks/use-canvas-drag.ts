@@ -11,8 +11,10 @@ import {
 
 // Utils & Configs
 import {
+  DRAG_HOLD_MS,
   DRAG_THRESHOLD_PX,
   type CanvasDragAxis,
+  type CanvasDragBindOptions,
   type CanvasDragPayload,
   type CanvasDragSession,
   type CanvasDropPreview,
@@ -23,7 +25,10 @@ type PressState = {
   pointerId: number;
   startX: number;
   startY: number;
+  lastX: number;
+  lastY: number;
   axis: CanvasDragAxis;
+  holdPending: boolean;
   target: HTMLElement;
 };
 
@@ -36,7 +41,24 @@ type UseCanvasDragOptions = {
   onDrop: (payload: CanvasDragPayload, preview: CanvasDropPreview) => void;
 };
 
-// 共用零件與托盤的拖移狀態
+// 把舊的軸向參數收斂成綁定選項
+const resolveBindOptions = (
+  axisOrOptions: CanvasDragAxis | CanvasDragBindOptions = "both",
+) => {
+  if (typeof axisOrOptions === "string") {
+    return {
+      axis: axisOrOptions,
+      holdOnTouch: false,
+    };
+  }
+
+  return {
+    axis: axisOrOptions.axis ?? "both",
+    holdOnTouch: Boolean(axisOrOptions.holdOnTouch),
+  };
+};
+
+// 共用零件、托盤與探索牆的拖移狀態
 export const useCanvasDrag = (options: UseCanvasDragOptions) => {
   const [session, setSession] = useState<CanvasDragSession | null>(null);
   const pressRef = useRef<PressState | null>(null);
@@ -44,6 +66,10 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
   const suppressClickRef = useRef(false);
   const optionsRef = useRef(options);
   const suppressTimerRef = useRef<number | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const beginDragRef = useRef<
+    ((press: PressState, clientX: number, clientY: number) => void) | null
+  >(null);
   const scrollLockRef = useRef<{
     htmlOverflow: string;
     bodyOverflow: string;
@@ -56,21 +82,57 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
     sessionRef.current = session;
   });
 
+  // 清掉觸控長按計時器
+  const clearHoldTimer = () => {
+    if (holdTimerRef.current === null) {
+      return;
+    }
+
+    window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = null;
+  };
+
   // 綁定可拖移來源的按下事件
-  const bindSource = (payload: CanvasDragPayload, axis: CanvasDragAxis = "both") => ({
+  const bindSource = (
+    payload: CanvasDragPayload,
+    axisOrOptions: CanvasDragAxis | CanvasDragBindOptions = "both",
+  ) => ({
     onPointerDown: (event: ReactPointerEvent<HTMLElement>) => {
       if (event.button !== 0) {
         return;
       }
 
+      const bindOptions = resolveBindOptions(axisOrOptions);
+      const holdPending = bindOptions.holdOnTouch && event.pointerType === "touch";
+
+      clearHoldTimer();
       pressRef.current = {
         payload,
         pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
-        axis,
+        lastX: event.clientX,
+        lastY: event.clientY,
+        axis: bindOptions.axis,
+        holdPending,
         target: event.currentTarget,
       };
+
+      if (!holdPending) {
+        return;
+      }
+
+      holdTimerRef.current = window.setTimeout(() => {
+        holdTimerRef.current = null;
+        const press = pressRef.current;
+
+        if (!press?.holdPending) {
+          return;
+        }
+
+        press.holdPending = false;
+        beginDragRef.current?.(press, press.lastX, press.lastY);
+      }, DRAG_HOLD_MS);
     },
   });
 
@@ -124,6 +186,7 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
 
     // 結束拖移並清掉暫存
     const resetDrag = () => {
+      clearHoldTimer();
       pressRef.current = null;
       sessionRef.current = null;
       unlockPageScroll();
@@ -182,6 +245,8 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
       setSession(next);
     };
 
+    beginDragRef.current = beginDrag;
+
     // 判斷這次移動是否該交給捲動
     const shouldKeepScrolling = (press: PressState, dx: number, dy: number) => {
       if (press.axis !== "vertical") {
@@ -198,10 +263,21 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
         return;
       }
 
+      press.lastX = event.clientX;
+      press.lastY = event.clientY;
+
       const dx = event.clientX - press.startX;
       const dy = event.clientY - press.startY;
 
       if (!sessionRef.current) {
+        if (press.holdPending) {
+          if (Math.hypot(dx, dy) >= DRAG_THRESHOLD_PX) {
+            clearHoldTimer();
+            pressRef.current = null;
+          }
+          return;
+        }
+
         if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) {
           if (press.axis === "both" || Math.abs(dy) >= Math.abs(dx)) {
             event.preventDefault();
@@ -229,6 +305,10 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
 
       const press = pressRef.current;
       const touch = event.touches[0];
+
+      if (press?.holdPending) {
+        return;
+      }
 
       if (press && touch && !sessionRef.current) {
         const dx = touch.clientX - press.startX;
@@ -286,6 +366,8 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerCancel);
       window.removeEventListener("keydown", handleKeyDown);
+      beginDragRef.current = null;
+      clearHoldTimer();
       unlockPageScroll();
       if (suppressTimerRef.current !== null) {
         window.clearTimeout(suppressTimerRef.current);

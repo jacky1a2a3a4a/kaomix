@@ -5,7 +5,7 @@ export const STORAGE_KEYS = {
   pinCanvas: "kaopop.pinCanvas",
 } as const;
 
-export const TRAY_LIMIT = 8;
+export const TRAY_LIMIT = 20;
 export const RECENT_LIMIT = 20;
 
 const STORAGE_EVENT = "kaopop-storage";

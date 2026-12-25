@@ -7,3 +7,12 @@ export const copyText = async (value: string) => {
     return false;
   }
 };
+
+// 從剪貼簿讀取文字
+export const pasteText = async () => {
+  try {
+    return await navigator.clipboard.readText();
+  } catch {
+    return null;
+  }
+};

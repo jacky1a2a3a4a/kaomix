@@ -3,6 +3,9 @@
 // React
 import { useState, type PointerEvent } from "react";
 
+// Components
+import SectionHeading from "@/components/SectionHeading";
+
 // Utils & Configs
 import { copyText } from "@/lib/clipboard";
 
@@ -20,7 +23,7 @@ type StagingTrayProps = {
   consumeDragClick?: () => boolean;
 };
 
-// 隨手剪貼托盤：橫向暫存，點選即複製
+// 隨手剪貼托盤：換行排列，點選即複製
 const StagingTray = (props: StagingTrayProps) => {
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
@@ -45,25 +48,28 @@ const StagingTray = (props: StagingTrayProps) => {
 
   return (
     <section className="border border-neutral-300 p-4">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">{props.dictionary.home.trayTitle}</h2>
-        <button
-          type="button"
-          onClick={props.onClear}
-          className="min-h-11 border border-neutral-400 px-3 text-sm"
-        >
-          {props.dictionary.tray.clear}
-        </button>
-      </div>
-      <p className="mt-2 text-sm text-neutral-600">{props.dictionary.home.trayHint}</p>
+      <SectionHeading
+        title={props.dictionary.home.trayTitle}
+        hint={props.dictionary.home.trayHint}
+        helpLabel={props.dictionary.help.open}
+        trailing={
+          <button
+            type="button"
+            onClick={props.onClear}
+            className="min-h-11 border border-neutral-400 px-3 text-sm"
+          >
+            {props.dictionary.tray.clear}
+          </button>
+        }
+      />
       {props.items.length === 0 ? (
         <div className="mt-4 border border-dashed border-neutral-300 px-3 py-4 text-sm text-neutral-600">
           {props.dictionary.home.trayEmpty}
         </div>
       ) : (
-        <ul className="mt-4 flex gap-2 overflow-x-auto pb-2">
+        <ul className="mt-4 flex flex-wrap gap-2">
           {props.items.map((item) => (
-            <li key={item} className="shrink-0">
+            <li key={item}>
               <button
                 type="button"
                 onPointerDown={(event) => props.onItemPointerDown?.(item, event)}

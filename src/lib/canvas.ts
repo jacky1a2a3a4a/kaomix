@@ -225,16 +225,6 @@ export const deleteBeforeCursor = (text: string, cursorPos: number) => {
   };
 };
 
-// 用左右字元包覆目前畫布
-export const wrapCanvas = (
-  text: string,
-  cursorPos: number,
-  wrap: { left: string; right: string },
-) => ({
-  text: `${wrap.left}${text}${wrap.right}`,
-  cursorPos: clampCursor(text, cursorPos) + wrap.left.length,
-});
-
 // 寫入 Undo 歷史，最多保留 30 步
 export const pushHistory = (
   history: { text: string; cursorPos: number }[],

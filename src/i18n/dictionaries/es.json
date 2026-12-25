@@ -22,6 +22,9 @@
     "ja": "日本語",
     "es": "Español"
   },
+  "help": {
+    "open": "查看說明"
+  },
   "home": {
     "canvasTitle": "Lienzo de mezcla",
     "canvasHint": "Empieza con una plantilla, inserta piezas en el cursor y copia o comparte.",
@@ -34,6 +37,7 @@
   },
   "canvas": {
     "copy": "Copiar",
+    "paste": "貼上",
     "copied": "¡Copiado! ✓",
     "save": "Guardar",
     "saved": "Guardado",
@@ -53,6 +57,7 @@
     "keyboard": "Teclado",
     "keyboardDone": "Listo",
     "tabs": {
+      "template": "模板",
       "frame": "Marco",
       "eyes": "Ojos",
       "mouth": "Boca",
@@ -89,6 +94,16 @@
   "categoryPage": {
     "title": "Kaomoji de {category}",
     "hint": "Esqueleto de la página de categoría para SEO."
+  },
+  "breadcrumb": {
+    "label": "目前位置"
+  },
+  "directory": {
+    "title": "顏文字分類",
+    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
+    "searchLabel": "搜尋顏文字",
+    "searchPlaceholder": "輸入顏文字或分類名稱",
+    "searchEmpty": "沒有符合的顏文字。"
   },
   "saved": {
     "title": "Guardados y recientes",

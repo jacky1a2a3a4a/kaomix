@@ -2,7 +2,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+// Components
+import CategoryLibrary from "@/components/CategoryLibrary";
+
 // Utils & Configs
+import { getPresetsByCategory, PRESET_KAOMOJI } from "@/data";
 import {
   isLocale,
   isPresetCategory,
@@ -43,7 +47,7 @@ export const generateMetadata = async (
   });
 };
 
-// 長尾 SEO 分類專頁骨架
+// 長尾 SEO 分類專頁：列出該類顏文字
 const CategoryPage = async (props: PageProps<"/[lang]/kaomoji/[category]">) => {
   const { lang, category } = await props.params;
 
@@ -52,15 +56,15 @@ const CategoryPage = async (props: PageProps<"/[lang]/kaomoji/[category]">) => {
   }
 
   const dictionary = await getDictionary(lang);
-  const categoryLabel = dictionary.categories[category];
 
   return (
-    <main className="border border-neutral-300 p-4">
-      <h1 className="text-xl font-semibold">
-        {interpolate(dictionary.categoryPage.title, { category: categoryLabel })}
-      </h1>
-      <p className="mt-2 text-sm text-neutral-600">{dictionary.categoryPage.hint}</p>
-    </main>
+    <CategoryLibrary
+      locale={lang}
+      dictionary={dictionary}
+      category={category}
+      presets={getPresetsByCategory(category)}
+      allPresets={PRESET_KAOMOJI}
+    />
   );
 };
 

@@ -40,7 +40,6 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
 
   const dictionary = await getDictionary(lang);
   const templates = getTemplatePresets();
-  const defaultCanvas = templates[0]?.text ?? dictionary.home.canvasPlaceholder;
 
   return (
     <HomeStudio
@@ -49,7 +48,6 @@ const HomePage = async (props: PageProps<"/[lang]">) => {
       templates={templates}
       parts={KAOMOJI_PARTS}
       presets={PRESET_KAOMOJI}
-      defaultText={defaultCanvas}
     />
   );
 };

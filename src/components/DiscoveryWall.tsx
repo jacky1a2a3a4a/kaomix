@@ -3,11 +3,19 @@
 // React
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 
+// Third-party
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
 // Components
+import CopiedMark from "@/components/CopiedMark";
 import SectionHeading from "@/components/SectionHeading";
+
+// Hooks
+import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
 
 // Utils & Configs
 import { copyText } from "@/lib/clipboard";
+import { LAYOUT_TRANSITION } from "@/lib/motion";
 import { interpolate } from "@/lib/seo";
 import { getSimilarPresets } from "@/lib/similar-kaomoji";
 
@@ -27,7 +35,6 @@ const WALL_FILTERS = [
 ] as const;
 
 const CUTE_CATEGORIES = new Set(["happy", "love", "couple", "cat"]);
-const COPIED_MS = 1600;
 
 type WallFilter = (typeof WALL_FILTERS)[number];
 
@@ -57,8 +64,9 @@ const filterPresets = (presets: PresetKaomoji[], filter: WallFilter) => {
 const DiscoveryWall = (props: DiscoveryWallProps) => {
   const similarBarRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<WallFilter>("all");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [similarSource, setSimilarSource] = useState<PresetKaomoji | null>(null);
+  const copied = useCopiedFeedback<string>();
+  const reduceMotion = useReducedMotion();
   const visiblePresets = useMemo(() => {
     if (similarSource) {
       return getSimilarPresets(props.presets, similarSource);
@@ -81,10 +89,7 @@ const DiscoveryWall = (props: DiscoveryWallProps) => {
     }
 
     props.onCopied(preset.text);
-    setCopiedId(preset.id);
-    window.setTimeout(() => {
-      setCopiedId((current) => (current === preset.id ? null : current));
-    }, COPIED_MS);
+    copied.flash(preset.id);
   };
 
   // 切換標籤時離開相似結果，回到原本篩選牆
@@ -103,13 +108,22 @@ const DiscoveryWall = (props: DiscoveryWallProps) => {
     setSimilarSource(null);
   };
 
-  // 進入相似結果後，把提示列捲進畫面
+  // 進入相似結果後，把「正在查看」提示列捲進畫面，方便返回列表
   useEffect(() => {
     if (!similarSource) {
       return;
     }
 
-    similarBarRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const bar = similarBarRef.current;
+
+    if (!bar) {
+      return;
+    }
+
+    const helper = document.querySelector<HTMLElement>("[data-drop-canvas]");
+    const helperHeight = helper?.getBoundingClientRect().height ?? 0;
+    const top = window.scrollY + bar.getBoundingClientRect().top - helperHeight - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }, [similarSource]);
 
   return (
@@ -159,30 +173,48 @@ const DiscoveryWall = (props: DiscoveryWallProps) => {
           {props.dictionary.home.wallSimilarEmpty}
         </p>
       ) : (
-        <ul className="mt-4 flex flex-wrap gap-3">
-          {visiblePresets.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-col border border-neutral-300"
-            >
-              <button
-                type="button"
-                onPointerDown={(event) => props.onItemPointerDown?.(item.text, event)}
-                onClick={() => handleCardClick(item)}
-                onContextMenu={(event) => event.preventDefault()}
-                className="kaopop-wall-drag-source min-h-11 px-3 py-2 text-left"
-              >
-                {copiedId === item.id ? props.dictionary.canvas.copied : item.text}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleShowSimilar(item)}
-                className="min-h-11 border-t border-neutral-300 px-3 text-sm"
-              >
-                {props.dictionary.home.wallSimilar}
-              </button>
-            </li>
-          ))}
+        <ul className="relative mt-4 flex flex-wrap gap-3">
+          <AnimatePresence mode="popLayout">
+            {visiblePresets.map((item) => {
+              const copiedActive = copied.isActive(item.id);
+
+              return (
+                <motion.li
+                  key={item.id}
+                  layout
+                  initial={false}
+                  exit={reduceMotion ? undefined : { opacity: 0 }}
+                  transition={reduceMotion ? { duration: 0 } : LAYOUT_TRANSITION}
+                  className="flex flex-col border border-neutral-300"
+                >
+                  <button
+                    type="button"
+                    onPointerDown={(event) => props.onItemPointerDown?.(item.text, event)}
+                    onClick={() => handleCardClick(item)}
+                    onContextMenu={(event) => event.preventDefault()}
+                    className="kaopop-wall-drag-source min-h-11 px-3 py-2 text-left"
+                  >
+                    {item.text}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleShowSimilar(item)}
+                    className={`inline-flex h-6 w-0 min-w-full items-center justify-center gap-0.5 overflow-hidden border-t px-1 text-[10px] leading-none ${
+                      copiedActive
+                        ? "border-neutral-900 bg-neutral-900 text-white"
+                        : "border-neutral-200 text-neutral-400"
+                    }`}
+                  >
+                    <CopiedMark
+                      show={copiedActive}
+                      label={props.dictionary.home.wallCopied}
+                      idleLabel={props.dictionary.home.wallSimilar}
+                    />
+                  </button>
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
         </ul>
       )}
     </section>

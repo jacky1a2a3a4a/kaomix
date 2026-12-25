@@ -11,7 +11,11 @@ import {
   type PointerEvent,
 } from "react";
 
+// Third-party
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
 // Components
+import CopiedMark from "@/components/CopiedMark";
 import SectionHeading from "@/components/SectionHeading";
 
 // Icons
@@ -38,6 +42,7 @@ import {
 } from "@/lib/canvas";
 import { isPointInElement, type CanvasDropPreview } from "@/lib/canvas-drag";
 import { copyText, pasteText } from "@/lib/clipboard";
+import { SLIDE_TRANSITION } from "@/lib/motion";
 import {
   STORAGE_KEYS,
   getStoredFlag,
@@ -159,6 +164,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   const [copied, setCopied] = useState(false);
   const [typingMode, setTypingMode] = useState(false);
   const [canvasScrolledAway, setCanvasScrolledAway] = useState(false);
+  const reduceMotion = useReducedMotion();
   const pinCanvas = useSyncExternalStore(
     subscribeToStorage,
     () => getStoredFlag(STORAGE_KEYS.pinCanvas, true),
@@ -536,33 +542,40 @@ const RemixCanvas = (props: RemixCanvasProps) => {
 
   return (
     <section id="remix-canvas" className="border border-neutral-300 bg-white p-4">
-      {showHelper ? (
-        <div
-          ref={dropBarRef}
-          data-drop-canvas=""
-          className={`fixed inset-x-0 top-0 z-30 border-b bg-white ${
-            dropPreview ? "border-neutral-900" : "border-neutral-300"
-          }`}
-        >
-          <div className="mx-auto flex max-w-5xl flex-col gap-1 px-3 py-2 md:flex-row md:items-start md:gap-3 md:px-4 md:py-3">
-            <button
-              type="button"
-              onClick={handleTogglePin}
-              disabled={Boolean(props.dragActive)}
-              className="ml-auto min-h-11 shrink-0 border border-neutral-400 px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50 md:order-2 md:ml-0"
-            >
-              {props.dictionary.canvas.unpinCanvas}
-            </button>
-            <div
-              ref={helperContentRef}
-              aria-hidden="true"
-              className={`flex min-h-28 max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:order-1 md:block md:min-h-0 md:max-h-40 md:flex-1 ${HELPER_CANVAS_FONT_CLASS} ${canvasWrapClass}`}
-            >
-              <div className="w-full">{canvasBody}</div>
+      <AnimatePresence>
+        {showHelper ? (
+          <motion.div
+            key="helper-canvas"
+            ref={dropBarRef}
+            data-drop-canvas=""
+            initial={reduceMotion ? false : { y: "-100%" }}
+            animate={{ y: 0 }}
+            exit={reduceMotion ? undefined : { y: "-100%" }}
+            transition={reduceMotion ? { duration: 0 } : SLIDE_TRANSITION}
+            className={`fixed inset-x-0 top-0 z-30 border-b bg-white ${
+              dropPreview ? "border-neutral-900" : "border-neutral-300"
+            }`}
+          >
+            <div className="mx-auto flex max-w-5xl flex-col gap-1 px-3 py-2 md:flex-row md:items-start md:gap-3 md:px-4 md:py-3">
+              <button
+                type="button"
+                onClick={handleTogglePin}
+                disabled={Boolean(props.dragActive)}
+                className="ml-auto min-h-11 shrink-0 border border-neutral-400 px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50 md:order-2 md:ml-0"
+              >
+                {props.dictionary.canvas.unpinCanvas}
+              </button>
+              <div
+                ref={helperContentRef}
+                aria-hidden="true"
+                className={`flex min-h-28 max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:order-1 md:block md:min-h-0 md:max-h-40 md:flex-1 ${HELPER_CANVAS_FONT_CLASS} ${canvasWrapClass}`}
+              >
+                <div className="w-full">{canvasBody}</div>
+              </div>
             </div>
-          </div>
-        </div>
-      ) : null}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <SectionHeading
         as="h1"
@@ -571,41 +584,13 @@ const RemixCanvas = (props: RemixCanvasProps) => {
         helpLabel={props.dictionary.help.open}
       />
 
-      <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <button
-          type="button"
-          onMouseDown={keepCanvasSelection}
-          onClick={handleCopy}
-          className="min-h-11 min-w-11 border border-neutral-400 px-3"
-        >
-          {copied ? props.dictionary.canvas.copied : props.dictionary.canvas.copy}
-        </button>
-        <button
-          type="button"
-          onMouseDown={keepCanvasSelection}
-          onClick={handleSave}
-          className={`min-h-11 min-w-11 border px-3 ${
-            props.saved
-              ? "border-neutral-900 bg-neutral-900 text-white"
-              : "border-neutral-400"
-          }`}
-        >
-          {props.saved ? props.dictionary.canvas.saved : props.dictionary.canvas.save}
-        </button>
-        <button
-          type="button"
-          onMouseDown={keepCanvasSelection}
-          onClick={handleClear}
-          className="min-h-11 min-w-11 border border-neutral-400 px-3"
-        >
-          {props.dictionary.canvas.clear}
-        </button>
+      <div className="mt-4 flex flex-col items-end gap-2 md:flex-row md:flex-wrap md:justify-end">
         <button
           type="button"
           onMouseDown={keepCanvasSelection}
           onClick={handleTogglePin}
           aria-pressed={pinCanvas}
-          className={`min-h-11 border px-3 ${
+          className={`min-h-11 border px-3 md:order-last ${
             pinCanvas
               ? "border-neutral-900 bg-neutral-900 text-white"
               : "border-neutral-400"
@@ -613,6 +598,44 @@ const RemixCanvas = (props: RemixCanvasProps) => {
         >
           {props.dictionary.canvas.pinCanvas}
         </button>
+        <div className="flex justify-end gap-2 md:contents">
+          <button
+            type="button"
+            onMouseDown={keepCanvasSelection}
+            onClick={handleCopy}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center border px-3 ${
+              copied
+                ? "border-neutral-900 bg-neutral-900 text-white"
+                : "border-neutral-400"
+            }`}
+          >
+            {copied ? (
+              <CopiedMark show label={props.dictionary.home.wallCopied} />
+            ) : (
+              props.dictionary.canvas.copy
+            )}
+          </button>
+          <button
+            type="button"
+            onMouseDown={keepCanvasSelection}
+            onClick={handleSave}
+            className={`min-h-11 min-w-11 border px-3 ${
+              props.saved
+                ? "border-neutral-900 bg-neutral-900 text-white"
+                : "border-neutral-400"
+            }`}
+          >
+            {props.saved ? props.dictionary.canvas.saved : props.dictionary.canvas.save}
+          </button>
+          <button
+            type="button"
+            onMouseDown={keepCanvasSelection}
+            onClick={handleClear}
+            className="min-h-11 min-w-11 border border-neutral-400 px-3"
+          >
+            {props.dictionary.canvas.clear}
+          </button>
+        </div>
       </div>
 
       <div ref={canvasAnchorRef} className="mt-4">

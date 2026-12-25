@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 
 // Components
+import MotionProvider from "@/components/MotionProvider";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -64,11 +65,13 @@ const LangLayout = async (props: LangLayoutProps) => {
             strategy="afterInteractive"
           />
         ) : null}
-        <SiteHeader locale={lang} dictionary={dictionary} />
-        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6">
-          {props.children}
-        </div>
-        <SiteFooter locale={lang} dictionary={dictionary} />
+        <MotionProvider>
+          <SiteHeader locale={lang} dictionary={dictionary} />
+          <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6">
+            {props.children}
+          </div>
+          <SiteFooter locale={lang} dictionary={dictionary} />
+        </MotionProvider>
       </body>
     </html>
   );

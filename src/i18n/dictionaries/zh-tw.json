@@ -3,16 +3,19 @@
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顏文字自由拼貼產生器 & 一鍵複製",
     "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供基礎模板、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
-    "savedTitle": "收藏的顏文字 | KaoPop",
-    "savedDescription": "查看你收藏與最近使用的顏文字，資料保存在此裝置。",
+    "savedTitle": "實驗成果 | KaoPop",
+    "savedDescription": "查看你保存的實驗成果與最近使用的顏文字，資料保存在此裝置。",
     "aboutTitle": "關於 KaoPop",
     "aboutDescription": "了解 KaoPop 的使用方式、跨平台字元說明與隱私權政策。",
     "categoryTitle": "{category}顏文字 | KaoPop",
-    "categoryDescription": "一鍵複製{category}顏文字，或載入 KaoPop 畫布再混搭微調。"
+    "categoryDescription": "一鍵複製{category}顏文字，或載入 KaoPop 實驗台再混搭微調。",
+    "directoryTitle": "顏文字圖鑑 | KaoPop",
+    "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看實驗成果與最近使用。"
   },
   "nav": {
     "home": "首頁",
-    "saved": "收藏",
+    "saved": "保存",
+    "directory": "圖鑑",
     "about": "關於",
     "language": "語言"
   },
@@ -27,28 +30,29 @@
   },
   "home": {
     "canvasTitle": "顏文字混搭實驗室",
-    "canvasHint": "從模板起手，把零件插到游標位置。往下捲動時輔助畫布會固定在上方，也可以關閉。拖曳時可放到輔助畫布，完成後一鍵複製。",
+    "canvasHint": "✏︎ 超自由！選擇你喜歡的顏文字卡片，拖曳即可放入實驗台，完成獨創顏文字！",
     "canvasPlaceholder": "( • ‿ • )",
     "trayTitle": "培養皿",
-    "trayHint": "最多暫存 20 筆。點選會複製；拖曳時可放到頂部輔助畫布。",
-    "trayEmpty": "培養皿目前是空的。",
+    "trayHint": "✏︎ 超預備！複製顏文字卡片即可加入培養皿，最多暫存 20 筆。\n✏︎ 同樣可以拖曳放入實驗台。",
+    "trayEmpty": "培養皿目前是空的，點選複製顏文字卡片即可加入培養皿。",
     "wallTitle": "探索",
-    "wallHint": "點卡片即可複製，並加入上方培養皿。拖曳時可放到頂部輔助畫布。也可以按相似查看關聯顏文字。",
+    "wallHint": "✏︎ 超可愛！點擊卡片即可複製，並加入上方培養皿。\n✏︎ 拖曳也可放到實驗台。",
     "wallSimilar": "相似",
+    "wallCopied": "已複製",
     "wallSimilarStatus": "正在看與 {text} 相似的顏文字",
-    "wallSimilarBack": "返回列表",
+    "wallSimilarBack": "返回全部",
     "wallSimilarEmpty": "目前沒有找到相似的顏文字。"
   },
   "canvas": {
     "copy": "複製",
     "paste": "貼上",
     "copied": "已複製 ✓",
-    "save": "收藏",
-    "saved": "已收藏",
+    "save": "保存",
+    "saved": "已保存",
     "shuffle": "隨機",
     "share": "分享連結",
     "clear": "清空",
-    "pinCanvas": "固定輔助畫布",
+    "pinCanvas": "固定輔助實驗台",
     "unpinCanvas": "關閉固定",
     "cursorStart": "跳到最前",
     "cursorLeft": "左移",
@@ -79,7 +83,7 @@
   "tray": {
     "clear": "清空",
     "insert": "插入游標處",
-    "replace": "替換畫布",
+    "replace": "替換實驗台",
     "close": "關閉"
   },
   "categories": {
@@ -102,27 +106,28 @@
   },
   "directory": {
     "title": "顏文字圖鑑",
-    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
+    "hint": "搜尋顏文字，或點選分類查看相關卡片。",
     "searchLabel": "搜尋顏文字",
     "searchPlaceholder": "輸入顏文字或分類名稱",
+    "searchClear": "清空搜尋",
     "searchEmpty": "沒有符合的顏文字。"
   },
   "saved": {
-    "title": "收藏與最近使用",
-    "favorites": "收藏夾",
+    "title": "實驗成果與最近使用",
+    "favorites": "實驗成果",
     "recent": "最近使用",
-    "empty": "目前還沒有收藏。",
+    "empty": "目前還沒有實驗成果。",
     "emptyRecent": "目前還沒有最近使用。",
-    "load": "帶入畫布",
-    "remove": "移除"
+    "load": "帶入實驗台",
+    "remove": "刪除"
   },
   "about": {
     "title": "關於 KaoPop",
-    "intro": "KaoPop 是免費的顏文字混搭工作室與分類目錄。你可以從模板起手、在畫布任意位置插入零件、把喜歡的字暫存在培養皿，並直接複製分享，無需登入。",
+    "intro": "KaoPop 是免費的顏文字混搭工作室與分類目錄。你可以從模板起手、在實驗台任意位置插入零件、把喜歡的字暫存在培養皿，並直接複製分享，無需登入。",
     "compatTitle": "跨平台字元說明",
     "compatBody": "部分 Unicode 字元在某些裝置上可能顯示成方框。後續步驟會標示較高風險的零件。",
     "privacyTitle": "隱私權政策",
-    "privacyBody": "KaoPop 不需註冊帳號。收藏、最近使用與培養皿保存在瀏覽器 localStorage。廣告合作夥伴可能依 Google AdSense 說明使用 Cookie。"
+    "privacyBody": "KaoPop 不需註冊帳號。實驗成果、最近使用與培養皿保存在瀏覽器 localStorage。廣告合作夥伴可能依 Google AdSense 說明使用 Cookie。"
   },
   "ads": {
     "label": "廣告",

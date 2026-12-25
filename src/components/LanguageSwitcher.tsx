@@ -65,42 +65,57 @@ const LanguageSwitcher = (props: LanguageSwitcherProps) => {
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative inline-flex text-sm">
-      <button
-        type="button"
-        aria-label={props.dictionary.nav.language}
-        aria-expanded={open}
-        aria-controls={menuId}
-        aria-haspopup="listbox"
-        onClick={handleToggle}
-        className="inline-flex min-h-11 items-center border border-neutral-900 bg-neutral-900 px-3 text-white"
-      >
-        {props.dictionary.languages[props.locale]}
-      </button>
-      {open ? (
-        <ul
-          id={menuId}
-          role="listbox"
+    <div
+      ref={rootRef}
+      className="flex w-full justify-end text-sm sm:inline-flex sm:w-auto"
+    >
+      <div className="relative inline-flex">
+        <button
+          type="button"
           aria-label={props.dictionary.nav.language}
-          className="absolute right-0 top-full z-20 mt-2 min-w-full border border-neutral-300 bg-white"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-haspopup="listbox"
+          onClick={handleToggle}
+          className="inline-grid min-h-11 place-items-center border border-neutral-900 bg-neutral-900 px-3 text-white"
         >
           {LOCALES.map((locale) => (
-            <li key={locale} role="option" aria-selected={locale === props.locale}>
-              <Link
-                href={getLocalizedPath(locale, pathWithoutLocale)}
-                onClick={handleSelect}
-                className={`flex min-h-11 items-center px-3 ${
-                  locale === props.locale
-                    ? "bg-neutral-900 text-white"
-                    : "bg-white text-neutral-800"
-                }`}
-              >
-                {props.dictionary.languages[locale]}
-              </Link>
-            </li>
+            <span
+              key={locale}
+              aria-hidden={locale !== props.locale}
+              className={`col-start-1 row-start-1 whitespace-nowrap ${
+                locale === props.locale ? "" : "invisible"
+              }`}
+            >
+              {props.dictionary.languages[locale]}
+            </span>
           ))}
-        </ul>
-      ) : null}
+        </button>
+        {open ? (
+          <ul
+            id={menuId}
+            role="listbox"
+            aria-label={props.dictionary.nav.language}
+            className="absolute right-0 top-full z-20 mt-2 w-full border border-neutral-300 bg-white"
+          >
+            {LOCALES.map((locale) => (
+              <li key={locale} role="option" aria-selected={locale === props.locale}>
+                <Link
+                  href={getLocalizedPath(locale, pathWithoutLocale)}
+                  onClick={handleSelect}
+                  className={`flex min-h-11 items-center px-3 whitespace-nowrap ${
+                    locale === props.locale
+                      ? "bg-neutral-900 text-white"
+                      : "bg-white text-neutral-800"
+                  }`}
+                >
+                  {props.dictionary.languages[locale]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 };

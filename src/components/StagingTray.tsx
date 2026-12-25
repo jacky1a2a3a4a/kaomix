@@ -1,18 +1,20 @@
 "use client";
 
 // React
-import { useState, type PointerEvent } from "react";
+import { type PointerEvent } from "react";
 
 // Components
+import CopiedMark from "@/components/CopiedMark";
 import SectionHeading from "@/components/SectionHeading";
+
+// Hooks
+import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
 
 // Utils & Configs
 import { copyText } from "@/lib/clipboard";
 
 // Types
 import type { Dictionary } from "@/i18n/get-dictionary";
-
-const COPIED_MS = 1600;
 
 type StagingTrayProps = {
   dictionary: Dictionary;
@@ -25,7 +27,7 @@ type StagingTrayProps = {
 
 // 隨手剪貼托盤：換行排列，點選即複製
 const StagingTray = (props: StagingTrayProps) => {
-  const [copiedText, setCopiedText] = useState<string | null>(null);
+  const copied = useCopiedFeedback<string>();
 
   // 短按：只複製；拖移後略過 click
   const handleItemClick = async (item: string) => {
@@ -40,10 +42,7 @@ const StagingTray = (props: StagingTrayProps) => {
     }
 
     props.onCopied?.(item);
-    setCopiedText(item);
-    window.setTimeout(() => {
-      setCopiedText((current) => (current === item ? null : current));
-    }, COPIED_MS);
+    copied.flash(item);
   };
 
   return (
@@ -68,18 +67,31 @@ const StagingTray = (props: StagingTrayProps) => {
         </div>
       ) : (
         <ul className="mt-4 flex flex-wrap gap-2">
-          {props.items.map((item) => (
-            <li key={item}>
-              <button
-                type="button"
-                onPointerDown={(event) => props.onItemPointerDown?.(item, event)}
-                onClick={() => handleItemClick(item)}
-                className="kaopop-tray-drag-source inline-flex min-h-11 items-center border border-neutral-300 px-3 text-sm"
-              >
-                {copiedText === item ? props.dictionary.canvas.copied : item}
-              </button>
-            </li>
-          ))}
+          {props.items.map((item) => {
+            const copiedActive = copied.isActive(item);
+
+            return (
+              <li key={item}>
+                <button
+                  type="button"
+                  onPointerDown={(event) => props.onItemPointerDown?.(item, event)}
+                  onClick={() => handleItemClick(item)}
+                  className={`kaopop-tray-drag-source relative inline-flex min-h-11 items-center overflow-hidden border px-3 text-sm ${
+                    copiedActive
+                      ? "border-neutral-900 bg-neutral-900 text-white"
+                      : "border-neutral-300"
+                  }`}
+                >
+                  <span className={copiedActive ? "invisible" : undefined}>{item}</span>
+                  <CopiedMark
+                    overlay
+                    show={copiedActive}
+                    label={props.dictionary.home.wallCopied}
+                  />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>

@@ -8,11 +8,14 @@
     "aboutTitle": "About KaoPop",
     "aboutDescription": "Learn how KaoPop works, cross-platform character notes, and our privacy policy.",
     "categoryTitle": "{category} Kaomoji | KaoPop",
-    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop canvas to remix."
+    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop canvas to remix.",
+    "directoryTitle": "顏文字圖鑑 | KaoPop",
+    "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看收藏與最近使用。"
   },
   "nav": {
     "home": "Home",
     "saved": "Saved",
+    "directory": "圖鑑",
     "about": "About",
     "language": "Language"
   },
@@ -35,6 +38,7 @@
     "wallTitle": "Discovery Wall",
     "wallHint": "Tap a card to copy it and stash it in the tray above.",
     "wallSimilar": "相似",
+    "wallCopied": "已複製",
     "wallSimilarStatus": "正在看與 {text} 相似的顏文字",
     "wallSimilarBack": "返回列表",
     "wallSimilarEmpty": "目前沒有找到相似的顏文字。"
@@ -105,6 +109,7 @@
     "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
     "searchLabel": "搜尋顏文字",
     "searchPlaceholder": "輸入顏文字或分類名稱",
+    "searchClear": "清空搜尋",
     "searchEmpty": "沒有符合的顏文字。"
   },
   "saved": {

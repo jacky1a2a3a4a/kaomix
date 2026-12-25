@@ -29,10 +29,10 @@ const SiteHeader = (props: SiteHeaderProps) => (
         </Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link
-            href={getLocalizedPath(props.locale, "/saved")}
+            href={getLocalizedPath(props.locale, "/kaomoji")}
             className="underline"
           >
-            {props.dictionary.nav.saved}
+            {props.dictionary.nav.directory}
           </Link>
           <Link
             href={getLocalizedPath(props.locale, "/about")}

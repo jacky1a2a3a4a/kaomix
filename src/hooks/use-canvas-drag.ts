@@ -191,6 +191,7 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
       sessionRef.current = null;
       unlockPageScroll();
       document.body.style.userSelect = "";
+      document.body.classList.remove("kaopop-dragging");
       setSession(null);
 
       if (suppressClickRef.current) {
@@ -227,6 +228,7 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
     const beginDrag = (press: PressState, clientX: number, clientY: number) => {
       suppressClickRef.current = true;
       document.body.style.userSelect = "none";
+      document.body.classList.add("kaopop-dragging");
       lockPageScroll();
 
       try {
@@ -373,6 +375,7 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
         window.clearTimeout(suppressTimerRef.current);
       }
       document.body.style.userSelect = "";
+      document.body.classList.remove("kaopop-dragging");
     };
   }, []);
 

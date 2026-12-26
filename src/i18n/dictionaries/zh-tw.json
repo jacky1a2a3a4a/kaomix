@@ -4,13 +4,13 @@
     "homeTitle": "KaoPop | 顏文字自由拼貼產生器 & 一鍵複製",
     "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供基礎模板、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
     "savedTitle": "實驗成果 | KaoPop",
-    "savedDescription": "查看你保存的實驗成果與最近使用的顏文字，資料保存在此裝置。",
+    "savedDescription": "查看你保存的實驗成果，資料保存在此裝置。",
     "aboutTitle": "關於 KaoPop",
     "aboutDescription": "了解 KaoPop 的使用方式、跨平台字元說明與隱私權政策。",
     "categoryTitle": "{category}顏文字 | KaoPop",
     "categoryDescription": "一鍵複製{category}顏文字，或載入 KaoPop 實驗台再混搭微調。",
     "directoryTitle": "顏文字圖鑑 | KaoPop",
-    "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看實驗成果與最近使用。"
+    "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看實驗成果。"
   },
   "nav": {
     "home": "首頁",
@@ -35,12 +35,17 @@
     "trayTitle": "培養皿",
     "trayHint": "✏︎ 超預備！複製顏文字卡片即可加入培養皿，最多暫存 20 筆。\n✏︎ 同樣可以拖曳放入實驗台。",
     "trayEmpty": "培養皿目前是空的，點選複製顏文字卡片即可加入培養皿。",
+    "latestTitle": "最新",
+    "latestHint": "✏︎ 最近新收錄的顏文字，方便看到比較新鮮的組合。\n✏︎ 點擊即可複製並加入培養皿，拖曳也可放到實驗台。",
     "wallTitle": "探索",
-    "wallHint": "✏︎ 超可愛！點擊卡片即可複製，並加入上方培養皿。\n✏︎ 拖曳也可放到實驗台。",
+    "wallHint": "✏︎ 這裡混排定番、特殊組合、節慶與各種風格，方便找靈感。\n✏︎ 點擊即可複製並加入培養皿，拖曳也可放到實驗台。",
     "wallSimilar": "相似",
     "wallCopied": "已複製",
-    "wallSimilarStatus": "正在看與 {text} 相似的顏文字",
-    "wallSimilarBack": "返回全部",
+    "wallSimilarStatus": "正在看與 {text} 相似",
+    "wallSimilarStatusMobile": "正在看以下相似",
+    "wallSimilarBack": "返回{target}",
+    "similarBackSearch": "搜尋結果",
+    "similarBackDirectory": "圖鑑",
     "wallSimilarEmpty": "目前沒有找到相似的顏文字。"
   },
   "canvas": {
@@ -93,9 +98,20 @@
     "sad": "難過",
     "angry": "生氣",
     "cat": "貓咪",
+    "animal": "動物",
+    "jirai": "地雷系",
+    "ryousan": "量產型",
     "couple": "情侶",
     "shrug": "聳肩",
-    "love": "愛心"
+    "love": "愛心",
+    "festival": "節慶",
+    "frame": "姓名框"
+  },
+  "categoryGroups": {
+    "mood": "情緒",
+    "character": "角色",
+    "style": "風格",
+    "usage": "用途"
   },
   "categoryPage": {
     "title": "{category}顏文字",
@@ -106,14 +122,17 @@
   },
   "directory": {
     "title": "顏文字圖鑑",
-    "hint": "搜尋或點選分類查看卡片。可看相似結果，也可拖到實驗台組合。",
+    "hint": "依情緒、角色、風格或用途查找。可搜尋分類、標籤或顏文字本身。",
     "searchLabel": "搜尋顏文字",
-    "searchPlaceholder": "輸入顏文字或分類名稱",
+    "searchPlaceholder": "輸入顏文字、分類或關鍵字，例如生日",
     "searchClear": "清空搜尋",
-    "searchEmpty": "沒有符合的顏文字。"
+    "searchEmpty": "沒有符合的顏文字。",
+    "browseHint": "選一個分類，或直接搜尋想用的顏文字。",
+    "viewMore": "查看更多",
+    "showMore": "顯示更多"
   },
   "saved": {
-    "title": "實驗成果與最近使用",
+    "title": "實驗成果",
     "favorites": "實驗成果",
     "recent": "最近使用",
     "empty": "目前還沒有實驗成果。",
@@ -127,7 +146,7 @@
     "compatTitle": "跨平台字元說明",
     "compatBody": "部分 Unicode 字元在某些裝置上可能顯示成方框。後續步驟會標示較高風險的零件。",
     "privacyTitle": "隱私權政策",
-    "privacyBody": "KaoPop 不需註冊帳號。實驗成果、最近使用與培養皿保存在瀏覽器 localStorage。廣告合作夥伴可能依 Google AdSense 說明使用 Cookie。"
+    "privacyBody": "KaoPop 不需註冊帳號。實驗成果與培養皿保存在瀏覽器 localStorage。廣告合作夥伴可能依 Google AdSense 說明使用 Cookie。"
   },
   "ads": {
     "label": "廣告",

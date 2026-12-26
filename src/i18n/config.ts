@@ -1,4 +1,4 @@
-import type { Locale, PresetCategory } from "@/types/kaomoji";
+import type { CategoryGroupId, Locale, PresetCategory } from "@/types/kaomoji";
 
 export const SITE_URL = "https://kaopop.app";
 
@@ -6,15 +6,30 @@ export const LOCALES = ["en", "zh-tw", "ja", "es"] as const satisfies readonly L
 
 export const DEFAULT_LOCALE: Locale = "en";
 
-export const KAOMOJI_CATEGORIES = [
-  "happy",
-  "sad",
-  "angry",
-  "cat",
-  "couple",
-  "shrug",
-  "love",
-] as const satisfies readonly PresetCategory[];
+export const KAOMOJI_CATEGORY_GROUPS = [
+  {
+    id: "mood",
+    categories: ["happy", "sad", "angry", "love", "shrug"],
+  },
+  {
+    id: "character",
+    categories: ["cat", "animal"],
+  },
+  {
+    id: "style",
+    categories: ["cute", "jirai", "ryousan"],
+  },
+  {
+    id: "usage",
+    categories: ["couple", "festival", "frame"],
+  },
+] as const satisfies readonly {
+  id: CategoryGroupId;
+  categories: readonly PresetCategory[];
+}[];
+
+export const KAOMOJI_CATEGORIES: readonly PresetCategory[] =
+  KAOMOJI_CATEGORY_GROUPS.flatMap((group) => [...group.categories]);
 
 // hreflang 與 html lang 對照
 export const HREFLANG_BY_LOCALE: Record<Locale, string> = {

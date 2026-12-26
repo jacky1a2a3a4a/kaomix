@@ -1,42 +1,48 @@
 "use client";
 
 // React
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useMemo, useState, type PointerEvent } from "react";
 
 // Components
 import CategoryDirectory from "@/components/CategoryDirectory";
 import type { CategoryNavCurrent } from "@/components/CategoryNav";
+import CategoryOverviewSections from "@/components/CategoryOverviewSections";
 import PresetCardGrid from "@/components/PresetCardGrid";
+import SimilarStatusBar from "@/components/SimilarStatusBar";
 
 // Hooks
 import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
+import { useSimilarBrowse } from "@/hooks/use-similar-browse";
 
 // Utils & Configs
 import { copyText } from "@/lib/clipboard";
+import { presetInCategory } from "@/lib/preset-category";
 import { matchPresets } from "@/lib/search-kaomoji";
-import { interpolate } from "@/lib/seo";
+import { getSimilarBackLabel } from "@/lib/similar-back-label";
 import { getSimilarPresets } from "@/lib/similar-kaomoji";
 
 // Types
 import type { Dictionary } from "@/i18n/get-dictionary";
-import type { Locale, PresetKaomoji } from "@/types/kaomoji";
+import type { Locale, PresetCategory, PresetKaomoji } from "@/types/kaomoji";
+
+const SEARCH_PAGE_SIZE = 48;
 
 type HomeDirectoryProps = {
   locale: Locale;
   dictionary: Dictionary;
   presets: PresetKaomoji[];
   onAddToTray: (text: string) => void;
-  onCopied: (text: string) => void;
+  onCopied?: (text: string) => void;
   onItemPointerDown?: (text: string, event: PointerEvent<HTMLButtonElement>) => void;
   consumeDragClick?: () => boolean;
 };
 
 // 首頁圖鑑：頁內篩選、搜尋、相似與拖曳組合
 const HomeDirectory = (props: HomeDirectoryProps) => {
-  const similarBarRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryNavCurrent>("all");
-  const [similarSource, setSimilarSource] = useState<PresetKaomoji | null>(null);
+  const [searchVisibleCount, setSearchVisibleCount] = useState(SEARCH_PAGE_SIZE);
+  const similar = useSimilarBrowse({ offsetForCanvas: true });
   const copied = useCopiedFeedback<string>();
   const searching = query.trim().length > 0;
   const searchResults = useMemo(
@@ -44,21 +50,42 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
     [props.dictionary, props.presets, query],
   );
   const visiblePresets = useMemo(() => {
-    if (similarSource) {
-      return getSimilarPresets(props.presets, similarSource);
+    if (similar.similarSource) {
+      return getSimilarPresets(props.presets, similar.similarSource);
     }
 
     if (searching) {
-      return searchResults;
+      return searchResults.slice(0, searchVisibleCount);
     }
 
     if (category === "all") {
-      return props.presets;
+      return [];
     }
 
-    return props.presets.filter((preset) => preset.category === category);
-  }, [category, props.presets, searchResults, searching, similarSource]);
-  const currentTag = searching || similarSource ? "all" : category;
+    return props.presets.filter((preset) => presetInCategory(preset, category));
+  }, [
+    category,
+    props.presets,
+    searchResults,
+    searchVisibleCount,
+    searching,
+    similar.similarSource,
+  ]);
+  const showOverviewSections =
+    category === "all" && !searching && !similar.similarSource;
+  const hasMoreSearchResults =
+    searching &&
+    !similar.similarSource &&
+    searchResults.length > searchVisibleCount;
+  const currentTag = searching ? "all" : category;
+  const similarBackLabel = searching
+    ? getSimilarBackLabel(props.dictionary, props.dictionary.home.similarBackSearch)
+    : getSimilarBackLabel(
+        props.dictionary,
+        category === "all"
+          ? props.dictionary.categories.all
+          : props.dictionary.categories[category],
+      );
 
   // 點擊卡片：複製並加入托盤；拖移後略過 click
   const handleCardClick = async (preset: PresetKaomoji) => {
@@ -73,56 +100,38 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
       return;
     }
 
-    props.onCopied(preset.text);
+    props.onCopied?.(preset.text);
     copied.flash(preset.id);
   };
 
-  // 搜尋時改看全部，並離開相似結果
+  // 更新搜尋關鍵字，並離開相似結果
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    setSimilarSource(null);
-
-    if (value.trim()) {
-      setCategory("all");
-    }
+    setSearchVisibleCount(SEARCH_PAGE_SIZE);
+    similar.backToList();
   };
 
   // 切換分類時留在首頁，並清掉搜尋與相似結果
   const handleCategoryChange = (nextCategory: CategoryNavCurrent) => {
     setCategory(nextCategory);
     setQuery("");
-    setSimilarSource(null);
+    similar.backToList();
   };
 
-  // 改看相似結果；若正在搜尋，先清掉關鍵字
+  // 從全部分段預覽進入該分類
+  const handleViewMore = (nextCategory: PresetCategory) => {
+    handleCategoryChange(nextCategory);
+  };
+
+  // 改看相似結果，保留目前搜尋或分類
   const handleShowSimilar = (preset: PresetKaomoji) => {
-    setQuery("");
-    setCategory("all");
-    setSimilarSource(preset);
+    similar.showSimilar(preset);
   };
 
-  // 從相似結果回到全部列表
-  const handleBackToList = () => {
-    setSimilarSource(null);
+  // 搜尋結果再多顯示一批
+  const handleShowMoreSearch = () => {
+    setSearchVisibleCount((count) => count + SEARCH_PAGE_SIZE);
   };
-
-  // 進入相似結果後，把提示列捲進畫面，方便返回列表
-  useEffect(() => {
-    if (!similarSource) {
-      return;
-    }
-
-    const bar = similarBarRef.current;
-
-    if (!bar) {
-      return;
-    }
-
-    const helper = document.querySelector<HTMLElement>("[data-drop-canvas]");
-    const helperHeight = helper?.getBoundingClientRect().height ?? 0;
-    const top = window.scrollY + bar.getBoundingClientRect().top - helperHeight - 8;
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-  }, [similarSource]);
 
   return (
     <CategoryDirectory
@@ -134,41 +143,56 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
       onQueryChange={handleQueryChange}
       onCategoryChange={handleCategoryChange}
     >
-      {similarSource ? (
-        <div
-          ref={similarBarRef}
-          className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-neutral-300 px-3 py-2"
-        >
-          <p className="text-sm">
-            {interpolate(props.dictionary.home.wallSimilarStatus, {
-              text: similarSource.text,
-            })}
-          </p>
-          <button
-            type="button"
-            onClick={handleBackToList}
-            className="min-h-11 border border-neutral-400 px-3 text-sm"
-          >
-            {props.dictionary.home.wallSimilarBack}
-          </button>
-        </div>
-      ) : null}
-      {visiblePresets.length === 0 ? (
-        <p className="mt-4 text-sm text-neutral-600">
-          {searching
-            ? props.dictionary.directory.searchEmpty
-            : props.dictionary.home.wallSimilarEmpty}
-        </p>
-      ) : (
-        <PresetCardGrid
+      {similar.similarSource ? (
+        <SimilarStatusBar
           dictionary={props.dictionary}
-          items={visiblePresets}
+          text={similar.similarSource.text}
+          backLabel={similarBackLabel}
+          barRef={similar.similarBarRef}
+          onBack={similar.backToList}
+        />
+      ) : null}
+      {showOverviewSections ? (
+        <CategoryOverviewSections
+          locale={props.locale}
+          dictionary={props.dictionary}
           isCopied={copied.isActive}
+          moreMode="filter"
           draggable
           onCopy={handleCardClick}
           onSimilar={handleShowSimilar}
+          onViewMore={handleViewMore}
           onItemPointerDown={props.onItemPointerDown}
         />
+      ) : visiblePresets.length === 0 ? (
+        <p className="mt-4 text-sm text-neutral-600">
+          {similar.similarSource
+            ? props.dictionary.home.wallSimilarEmpty
+            : searching
+              ? props.dictionary.directory.searchEmpty
+              : props.dictionary.directory.browseHint}
+        </p>
+      ) : (
+        <>
+          <PresetCardGrid
+            dictionary={props.dictionary}
+            items={visiblePresets}
+            isCopied={copied.isActive}
+            draggable
+            onCopy={handleCardClick}
+            onSimilar={handleShowSimilar}
+            onItemPointerDown={props.onItemPointerDown}
+          />
+          {hasMoreSearchResults ? (
+            <button
+              type="button"
+              onClick={handleShowMoreSearch}
+              className="mt-4 min-h-11 border border-neutral-400 px-3 text-sm"
+            >
+              {props.dictionary.directory.showMore}
+            </button>
+          ) : null}
+        </>
       )}
     </CategoryDirectory>
   );

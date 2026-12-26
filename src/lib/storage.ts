@@ -6,7 +6,6 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const TRAY_LIMIT = 20;
-export const RECENT_LIMIT = 20;
 
 const STORAGE_EVENT = "kaopop-storage";
 const EMPTY_LIST: string[] = [];

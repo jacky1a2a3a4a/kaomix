@@ -30,7 +30,7 @@ export const generateMetadata = async (
   });
 };
 
-// 收藏夾與最近使用
+// 實驗成果頁
 const SavedPage = async (props: PageProps<"/[lang]/saved">) => {
   const { lang } = await props.params;
 

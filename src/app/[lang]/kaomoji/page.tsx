@@ -36,7 +36,7 @@ export const generateMetadata = async (
   });
 };
 
-// 圖鑑總覽：收藏、最近使用與完整分類入口
+// 圖鑑總覽：收藏與完整分類入口
 const DirectoryPage = async (props: PageProps<"/[lang]/kaomoji">) => {
   const { lang } = await props.params;
 

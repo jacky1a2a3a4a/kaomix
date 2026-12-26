@@ -32,6 +32,8 @@
     "trayTitle": "Bandeja temporal",
     "trayHint": "Guarda hasta 8 kaomoji. Toca un elemento para insertarlo en el cursor o reemplazar el lienzo.",
     "trayEmpty": "La bandeja está vacía.",
+    "latestTitle": "最新",
+    "latestHint": "最近新收錄的顏文字，方便看到比較新鮮的組合。",
     "wallTitle": "Muro de descubrimiento",
     "wallHint": "Toca una tarjeta para copiarla y guardarla en la bandeja de arriba."
   },
@@ -87,9 +89,20 @@
     "sad": "Triste",
     "angry": "Enfadado",
     "cat": "Gato",
+    "animal": "動物",
+    "jirai": "地雷系",
+    "ryousan": "量產型",
     "couple": "Pareja",
     "shrug": "Shrug",
-    "love": "Amor"
+    "love": "Amor",
+    "festival": "節慶",
+    "frame": "姓名框"
+  },
+  "categoryGroups": {
+    "mood": "情緒",
+    "character": "角色",
+    "style": "風格",
+    "usage": "用途"
   },
   "categoryPage": {
     "title": "Kaomoji de {category}",
@@ -103,7 +116,8 @@
     "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
     "searchLabel": "搜尋顏文字",
     "searchPlaceholder": "輸入顏文字或分類名稱",
-    "searchEmpty": "沒有符合的顏文字。"
+    "searchEmpty": "沒有符合的顏文字。",
+    "browseHint": "選一個分類，或直接搜尋想用的顏文字。"
   },
   "saved": {
     "title": "Guardados y recientes",

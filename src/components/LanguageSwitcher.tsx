@@ -67,7 +67,7 @@ const LanguageSwitcher = (props: LanguageSwitcherProps) => {
   return (
     <div
       ref={rootRef}
-      className="flex w-full justify-end text-sm sm:inline-flex sm:w-auto"
+      className="flex justify-end text-sm sm:ml-auto sm:inline-flex"
     >
       <div className="relative inline-flex">
         <button

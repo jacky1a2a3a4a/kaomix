@@ -16,10 +16,10 @@ import { useCanvasDrag } from "@/hooks/use-canvas-drag";
 import { useStoredList } from "@/hooks/use-stored-list";
 
 // Utils & Configs
+import { getExplorePresets, getLatestPresets } from "@/data";
 import type { CanvasDragPayload, CanvasDropPreview } from "@/lib/canvas-drag";
 import {
   prependUnique,
-  RECENT_LIMIT,
   STORAGE_KEYS,
   TRAY_LIMIT,
   toggleStoredValue,
@@ -41,18 +41,8 @@ type HomeStudioProps = {
 const HomeStudio = (props: HomeStudioProps) => {
   const [tray, setTray] = useStoredList(STORAGE_KEYS.tray);
   const [favorites, setFavorites] = useStoredList(STORAGE_KEYS.favorites);
-  const [recent, setRecent] = useStoredList(STORAGE_KEYS.recent);
   const canvasApiRef = useRef<RemixCanvasApi | null>(null);
   const [canvasText, setCanvasText] = useState("");
-
-  // 寫入最近使用
-  const rememberRecent = (text: string) => {
-    if (!text) {
-      return;
-    }
-
-    setRecent(prependUnique(recent, text, RECENT_LIMIT));
-  };
 
   // 把顏文字加入托盤最前方
   const handleAddToTray = (text: string) => {
@@ -71,7 +61,6 @@ const HomeStudio = (props: HomeStudioProps) => {
     }
 
     setFavorites(toggleStoredValue(favorites, text));
-    rememberRecent(text);
   };
 
   // 記住畫布拖放 API
@@ -161,7 +150,6 @@ const HomeStudio = (props: HomeStudioProps) => {
         dropPreview={drag.session?.preview ?? null}
         onCanvasTextChange={setCanvasText}
         onToggleSave={handleToggleSave}
-        onCopied={rememberRecent}
         onCanvasApiChange={handleCanvasApiChange}
         onPartPointerDown={handlePartPointerDown}
         onTemplatePointerDown={handleTemplatePointerDown}
@@ -172,7 +160,6 @@ const HomeStudio = (props: HomeStudioProps) => {
         dictionary={props.dictionary}
         items={tray}
         onClear={handleClearTray}
-        onCopied={rememberRecent}
         onItemPointerDown={handleTrayPointerDown}
         consumeDragClick={drag.consumeClickSuppression}
       />
@@ -183,9 +170,22 @@ const HomeStudio = (props: HomeStudioProps) => {
 
       <DiscoveryWall
         dictionary={props.dictionary}
-        presets={props.presets}
+        title={props.dictionary.home.latestTitle}
+        hint={props.dictionary.home.latestHint}
+        presets={getLatestPresets()}
+        allPresets={props.presets}
         onAddToTray={handleAddToTray}
-        onCopied={rememberRecent}
+        onItemPointerDown={handleWallPointerDown}
+        consumeDragClick={drag.consumeClickSuppression}
+      />
+
+      <DiscoveryWall
+        dictionary={props.dictionary}
+        title={props.dictionary.home.wallTitle}
+        hint={props.dictionary.home.wallHint}
+        presets={getExplorePresets()}
+        allPresets={props.presets}
+        onAddToTray={handleAddToTray}
         onItemPointerDown={handleWallPointerDown}
         consumeDragClick={drag.consumeClickSuppression}
       />
@@ -195,7 +195,6 @@ const HomeStudio = (props: HomeStudioProps) => {
         dictionary={props.dictionary}
         presets={props.presets}
         onAddToTray={handleAddToTray}
-        onCopied={rememberRecent}
         onItemPointerDown={handleWallPointerDown}
         consumeDragClick={drag.consumeClickSuppression}
       />

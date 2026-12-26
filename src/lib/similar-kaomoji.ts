@@ -6,6 +6,7 @@ const IGNORED_GRAPHEMES = new Set([" ", "(", ")", "（", "）", "[", "]"]);
 
 type FeatureId =
   | "cat"
+  | "animal"
   | "heart"
   | "cry"
   | "table"
@@ -14,7 +15,10 @@ type FeatureId =
   | "star"
   | "music"
   | "angry"
-  | "hug";
+  | "hug"
+  | "jirai"
+  | "festival"
+  | "frame";
 
 // 判斷文字是否包含任一特徵片段
 const hasAny = (text: string, parts: string[]) =>
@@ -30,6 +34,13 @@ const getFeatures = (preset: PresetKaomoji) => {
     hasAny(text, ["=^", "^・", "^ω", "^‥", "^▽", "ฅ", "ェ", "ω^"])
   ) {
     features.add("cat");
+  }
+
+  if (
+    preset.category === "animal" ||
+    hasAny(text, ["ʕ", "ᴥ", "∪･", "U・", "U^", "(エ)"])
+  ) {
+    features.add("animal");
   }
 
   if (preset.category === "love" || preset.category === "couple" || hasAny(text, ["♡", "♥", "❤"])) {
@@ -73,8 +84,26 @@ const getFeatures = (preset: PresetKaomoji) => {
     features.add("angry");
   }
 
-  if (hasAny(text, ["(つ", "⊃", "つω", "つ≧"])) {
+  if (hasAny(text, ["(つ", "⊃", "つω", "つ≧", "ʕっ"])) {
     features.add("hug");
+  }
+
+  if (
+    preset.category === "jirai" ||
+    hasAny(text, ["✞", "✟", "✝", "♡̶", "╥﹏╥"])
+  ) {
+    features.add("jirai");
+  }
+
+  if (
+    preset.category === "festival" ||
+    hasAny(text, ["🎂", "🎁", "🎄", "🎉", "🎍", "☃"])
+  ) {
+    features.add("festival");
+  }
+
+  if (preset.category === "frame" || text.includes("___")) {
+    features.add("frame");
   }
 
   return features;

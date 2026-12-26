@@ -20,7 +20,7 @@ type SavedListProps = {
   onRemove?: (text: string) => void;
 };
 
-// 收藏或最近使用清單
+// 實驗成果清單
 const SavedList = (props: SavedListProps) => {
   const copied = useCopiedFeedback<string>();
 

@@ -19,11 +19,11 @@ type SiteHeaderProps = {
 // 全站頁首：導覽與語系切換
 const SiteHeader = (props: SiteHeaderProps) => (
   <header className="border-b border-neutral-300 bg-white">
-    <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-center justify-between gap-4">
+    <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:items-center sm:gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <Link
           href={getLocalizedPath(props.locale)}
-          className="text-lg font-semibold text-neutral-900"
+          className="text-xl font-semibold text-neutral-900 sm:text-lg"
         >
           {props.dictionary.meta.siteName}
         </Link>

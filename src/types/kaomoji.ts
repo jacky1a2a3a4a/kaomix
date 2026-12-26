@@ -6,10 +6,18 @@ export type PresetCategory =
   | "happy"
   | "sad"
   | "angry"
-  | "cat"
   | "love"
   | "shrug"
-  | "couple";
+  | "cat"
+  | "animal"
+  | "cute"
+  | "jirai"
+  | "ryousan"
+  | "couple"
+  | "festival"
+  | "frame";
+
+export type CategoryGroupId = "mood" | "character" | "style" | "usage";
 
 export type KaomojiPart = {
   id: string;
@@ -30,6 +38,8 @@ export type PresetKaomoji = {
   id: string;
   text: string;
   category: PresetCategory;
+  tags: string[];
   safe: boolean;
+  addedAt: string; // 收錄日期，供首頁「最新」排序
   isTemplate?: boolean; // true 代表可出現在零件區的「模板」分頁
 };

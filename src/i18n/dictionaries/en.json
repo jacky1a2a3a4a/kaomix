@@ -35,12 +35,17 @@
     "trayTitle": "Staging Tray",
     "trayHint": "Keep up to 8 kaomoji. Tap an item to insert it at the cursor or replace the canvas.",
     "trayEmpty": "Tray is empty.",
+    "latestTitle": "最新",
+    "latestHint": "最近新收錄的顏文字，方便看到比較新鮮的組合。",
     "wallTitle": "Discovery Wall",
     "wallHint": "Tap a card to copy it and stash it in the tray above.",
     "wallSimilar": "相似",
     "wallCopied": "已複製",
-    "wallSimilarStatus": "正在看與 {text} 相似的顏文字",
-    "wallSimilarBack": "返回列表",
+    "wallSimilarStatus": "正在看與 {text} 相似",
+    "wallSimilarStatusMobile": "正在看以下相似",
+    "wallSimilarBack": "返回{target}",
+    "similarBackSearch": "搜尋結果",
+    "similarBackDirectory": "圖鑑",
     "wallSimilarEmpty": "目前沒有找到相似的顏文字。"
   },
   "canvas": {
@@ -93,9 +98,20 @@
     "sad": "Sad",
     "angry": "Angry",
     "cat": "Cat",
+    "animal": "動物",
+    "jirai": "地雷系",
+    "ryousan": "量產型",
     "couple": "Couple",
     "shrug": "Shrug",
-    "love": "Love"
+    "love": "Love",
+    "festival": "節慶",
+    "frame": "姓名框"
+  },
+  "categoryGroups": {
+    "mood": "情緒",
+    "character": "角色",
+    "style": "風格",
+    "usage": "用途"
   },
   "categoryPage": {
     "title": "{category} Kaomoji",
@@ -110,7 +126,10 @@
     "searchLabel": "搜尋顏文字",
     "searchPlaceholder": "輸入顏文字或分類名稱",
     "searchClear": "清空搜尋",
-    "searchEmpty": "沒有符合的顏文字。"
+    "searchEmpty": "沒有符合的顏文字。",
+    "browseHint": "選一個分類，或直接搜尋想用的顏文字。",
+    "viewMore": "查看更多",
+    "showMore": "顯示更多"
   },
   "saved": {
     "title": "Saved & Recent",

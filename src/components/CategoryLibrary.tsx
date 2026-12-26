@@ -3,13 +3,10 @@
 // React
 import { useEffect, useMemo, useRef, useState } from "react";
 
-// Third-party
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-
 // Components
 import CategoryDirectory from "@/components/CategoryDirectory";
-import CopiedMark from "@/components/CopiedMark";
 import PageBreadcrumb from "@/components/PageBreadcrumb";
+import PresetCardGrid from "@/components/PresetCardGrid";
 import SavedList from "@/components/SavedList";
 
 // Hooks
@@ -19,7 +16,6 @@ import { useStoredList } from "@/hooks/use-stored-list";
 // Utils & Configs
 import { getLocalizedPath } from "@/i18n/config";
 import { copyText } from "@/lib/clipboard";
-import { LAYOUT_TRANSITION } from "@/lib/motion";
 import { matchPresets } from "@/lib/search-kaomoji";
 import { interpolate } from "@/lib/seo";
 import { getSimilarPresets } from "@/lib/similar-kaomoji";
@@ -51,19 +47,18 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
   const [query, setQuery] = useState("");
   const [similarSource, setSimilarSource] = useState<PresetKaomoji | null>(null);
   const copied = useCopiedFeedback<string>();
-  const reduceMotion = useReducedMotion();
   const searching = query.trim().length > 0;
   const searchResults = useMemo(
     () => matchPresets(props.allPresets, props.dictionary, query),
     [props.allPresets, props.dictionary, query],
   );
   const visiblePresets = useMemo(() => {
-    if (searching) {
-      return searchResults;
-    }
-
     if (similarSource) {
       return getSimilarPresets(props.allPresets, similarSource);
+    }
+
+    if (searching) {
+      return searchResults;
     }
 
     return props.presets;
@@ -73,6 +68,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
         category: props.dictionary.categories[props.category],
       })
     : props.dictionary.directory.title;
+  const currentTag = searching || similarSource ? "all" : (props.category ?? "all");
 
   // 從收藏夾移除一筆
   const handleRemoveFavorite = (text: string) => {
@@ -114,6 +110,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
 
   // 圖鑑內切換成與這張卡片相似的結果
   const handleShowSimilar = (preset: PresetKaomoji) => {
+    setQuery("");
     setSimilarSource(preset);
   };
 
@@ -124,12 +121,12 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
 
   // 進入相似結果後，把「正在查看」提示列捲進畫面，方便返回列表
   useEffect(() => {
-    if (!similarSource || searching) {
+    if (!similarSource) {
       return;
     }
 
     similarBarRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [searching, similarSource]);
+  }, [similarSource]);
 
   return (
     <main className="flex flex-col gap-4">
@@ -166,13 +163,11 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
       <CategoryDirectory
         locale={props.locale}
         dictionary={props.dictionary}
-        presets={props.allPresets}
-        current={props.category ?? "all"}
+        current={currentTag}
         query={query}
-        showResults={false}
         onQueryChange={handleQueryChange}
       >
-        {similarSource && !searching ? (
+        {similarSource ? (
           <div
             ref={similarBarRef}
             className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-neutral-300 px-3 py-2"
@@ -198,47 +193,13 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
               : props.dictionary.home.wallSimilarEmpty}
           </p>
         ) : (
-          <ul className="relative mt-4 flex flex-wrap gap-3">
-            <AnimatePresence mode="popLayout">
-              {visiblePresets.map((item) => {
-                const copiedActive = copied.isActive(item.id);
-
-                return (
-                  <motion.li
-                    key={item.id}
-                    layout
-                    initial={false}
-                    exit={reduceMotion ? undefined : { opacity: 0 }}
-                    transition={reduceMotion ? { duration: 0 } : LAYOUT_TRANSITION}
-                    className="flex flex-col border border-neutral-300"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleCardClick(item)}
-                      className="min-h-11 px-3 py-2 text-left"
-                    >
-                      {item.text}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleShowSimilar(item)}
-                      className={`inline-flex h-6 w-0 min-w-full items-center justify-center gap-0.5 overflow-hidden border-t px-1 text-[10px] leading-none ${
-                        copiedActive
-                          ? "border-neutral-900 bg-neutral-900 text-white"
-                          : "border-neutral-200 text-neutral-400"
-                      }`}
-                    >
-                      <CopiedMark
-                        show={copiedActive}
-                        label={props.dictionary.home.wallCopied}
-                        idleLabel={props.dictionary.home.wallSimilar}
-                      />
-                    </button>
-                  </motion.li>
-                );
-              })}
-            </AnimatePresence>
-          </ul>
+          <PresetCardGrid
+            dictionary={props.dictionary}
+            items={visiblePresets}
+            isCopied={copied.isActive}
+            onCopy={handleCardClick}
+            onSimilar={handleShowSimilar}
+          />
         )}
       </CategoryDirectory>
     </main>

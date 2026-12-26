@@ -106,7 +106,7 @@
   },
   "directory": {
     "title": "顏文字圖鑑",
-    "hint": "搜尋顏文字，或點選分類查看相關卡片。",
+    "hint": "搜尋或點選分類查看卡片。可看相似結果，也可拖到實驗台組合。",
     "searchLabel": "搜尋顏文字",
     "searchPlaceholder": "輸入顏文字或分類名稱",
     "searchClear": "清空搜尋",

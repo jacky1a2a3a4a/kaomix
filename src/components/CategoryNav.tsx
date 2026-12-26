@@ -8,44 +8,67 @@ import { getLocalizedPath, KAOMOJI_CATEGORIES } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale, PresetCategory } from "@/types/kaomoji";
 
-type CategoryNavCurrent = PresetCategory | "all";
+export type CategoryNavCurrent = PresetCategory | "all";
 
 type CategoryNavProps = {
   locale: Locale;
   dictionary: Dictionary;
   current?: CategoryNavCurrent;
+  mode?: "link" | "filter";
+  onSelect?: (category: CategoryNavCurrent) => void;
 };
 
-// 分類入口：寬度依文字，並以 wrap 排列
-const CategoryNav = (props: CategoryNavProps) => (
-  <ul className="flex flex-wrap gap-2">
-    <li>
-      <Link
-        href={getLocalizedPath(props.locale, "/kaomoji")}
-        className={`inline-flex min-h-11 items-center border px-3 ${
-          props.current === "all"
-            ? "border-neutral-900 bg-neutral-900 text-white"
-            : "border-neutral-300 underline"
-        }`}
-      >
-        {props.dictionary.categories.all}
-      </Link>
-    </li>
-    {KAOMOJI_CATEGORIES.map((category) => (
-      <li key={category}>
-        <Link
-          href={getLocalizedPath(props.locale, `/kaomoji/${category}`)}
-          className={`inline-flex min-h-11 items-center border px-3 ${
-            category === props.current
-              ? "border-neutral-900 bg-neutral-900 text-white"
-              : "border-neutral-300 underline"
-          }`}
-        >
-          {props.dictionary.categories[category]}
-        </Link>
-      </li>
-    ))}
-  </ul>
-);
+const getTagClassName = (active: boolean, mode: "link" | "filter") =>
+  `inline-flex min-h-11 items-center border px-3 ${
+    active
+      ? "border-neutral-900 bg-neutral-900 text-white"
+      : mode === "link"
+        ? "border-neutral-300 underline"
+        : "border-neutral-300"
+  }`;
+
+// 分類入口：長尾頁用連結，首頁用頁內篩選
+const CategoryNav = (props: CategoryNavProps) => {
+  const mode = props.mode ?? "link";
+  const items: CategoryNavCurrent[] = ["all", ...KAOMOJI_CATEGORIES];
+
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {items.map((category) => {
+        const active = props.current === category;
+        const label =
+          category === "all"
+            ? props.dictionary.categories.all
+            : props.dictionary.categories[category];
+        const className = getTagClassName(active, mode);
+
+        return (
+          <li key={category}>
+            {mode === "filter" ? (
+              <button
+                type="button"
+                onClick={() => props.onSelect?.(category)}
+                className={className}
+              >
+                {label}
+              </button>
+            ) : (
+              <Link
+                href={getLocalizedPath(
+                  props.locale,
+                  category === "all" ? "/kaomoji" : `/kaomoji/${category}`,
+                )}
+                scroll={false}
+                className={className}
+              >
+                {label}
+              </Link>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
 
 export default CategoryNav;

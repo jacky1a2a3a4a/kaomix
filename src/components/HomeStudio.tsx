@@ -6,8 +6,8 @@ import { useCallback, useRef, useState, type PointerEvent } from "react";
 // Components
 import AdSlot from "@/components/AdSlot";
 import CanvasDropLayer from "@/components/CanvasDropLayer";
-import CategoryDirectory from "@/components/CategoryDirectory";
 import DiscoveryWall from "@/components/DiscoveryWall";
+import HomeDirectory from "@/components/HomeDirectory";
 import RemixCanvas, { type RemixCanvasApi } from "@/components/RemixCanvas";
 import StagingTray from "@/components/StagingTray";
 
@@ -190,12 +190,14 @@ const HomeStudio = (props: HomeStudioProps) => {
         consumeDragClick={drag.consumeClickSuppression}
       />
 
-      <CategoryDirectory
+      <HomeDirectory
         locale={props.locale}
         dictionary={props.dictionary}
         presets={props.presets}
         onAddToTray={handleAddToTray}
         onCopied={rememberRecent}
+        onItemPointerDown={handleWallPointerDown}
+        consumeDragClick={drag.consumeClickSuppression}
       />
 
       <CanvasDropLayer session={drag.session} />

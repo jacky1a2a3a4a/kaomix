@@ -1,160 +1,289 @@
-# Project Spec: KaoPop — Multilingual Kaomoji Remix Studio & Directory (MVP)
+# KaoPop 規格
 
-- **Brand Name**: KaoPop
-- **Domain**: `https://kaopop.app`
-- **Core Positioning**: 結合「**探索型打散主牆**（像貼紙牆一樣直覺逛街）」與「**自由混搭工作台**（模板起手＋不對稱游標插入＋隨手剪貼托盤）」，解決老牌站太死板、選擇困難與手機難操作的痛點。
-- **Monetization**: Google AdSense（低干擾版位）＋ 高回訪工具體驗（免登入收藏、暫存托盤、一鍵分享）。
-- **Technical Principle**: 純前端 / 靜態生成（SSG），**零後端資料庫成本**，部署於 Vercel / Cloudflare Pages。
-- **Target Device**: Mobile First（單手拇指操作優先），MVP 階段先以 Tailwind 素顏灰白框完成骨架與手感驗證，再套用視覺風格。
+這份文件以目前畫面與實作為準。視覺尺寸、字級與間距見 [`design.md`](./design.md)。多語系文案調整見 [`i18n.md`](./i18n.md)。
 
----
+- **品牌**：KaoPop
+- **網域**：`https://kaopop.app`
+- **定位**：手機也好操作的顏文字混搭工作室與圖鑑。使用者可從模板或零件拼出獨創顏文字，也能在探索牆、圖鑑裡複製、看相似結果，並把喜歡的內容留在本機。
+- **變現**：Google AdSense（低干擾版位）。目前畫面只有首頁中段廣告預留框。
+- **技術原則**：純前端、靜態生成，資料存在瀏覽器，不靠後端資料庫。
+- **裝置**：Mobile First。可點熱區至少 44px。
 
 ## 1. 技術棧
-- **Framework**: Next.js (App Router) + TypeScript
-- **Styling**: Tailwind CSS
-- **i18n**: 多語系子目錄路由（`en`, `zh-tw`, `ja`, 預留 `es`）
-- **State & Storage**: React State + `localStorage`（隨手剪貼托盤、永久收藏、最近使用、語系偏好）
-- **URL Sync**: 透過 URL Search Params (`?k=...`) 分享與還原當前畫布上的顏文字
 
----
+- **Framework**：Next.js App Router + TypeScript
+- **樣式**：Tailwind CSS
+- **動效**：`motion`
+- **圖示**：`react-icons`
+- **多語系**：子目錄路由 `en`、`zh-tw`、`ja`、`es`。預設語系 `en`。根路徑導向 `/en`。
+- **狀態**：React state + `localStorage`
+- **套件管理**：pnpm
 
-## 2. 多語系 SEO 路由與 Meta 配置
+畫面調整期間，文案以繁體中文為準。其他語系等畫面穩定後再一次補齊。
+
+## 2. 路由
 
 ```text
 src/app/
-├── [lang]/                        # en (預設) | zh-tw | ja | es
-│   ├── layout.tsx                 # 注入語系、metadata、hreflang、AdSense Script
-│   ├── page.tsx                   # 主頁：混合工作台 + 隨手剪貼托盤 + 探索型打散主牆
+├── [lang]/
+│   ├── layout.tsx                 # 語系、metadata、頁首頁尾、AdSense Script
+│   ├── page.tsx                   # 首頁：實驗台、培養皿、探索、圖鑑
 │   ├── kaomoji/
-│   │   └── [category]/page.tsx    # 長尾 SEO 分類專頁 (happy, sad, angry, cat, couple, shrug, love)
-│   ├── saved/page.tsx             # 永久收藏夾 & 最近使用紀錄 (讀取 localStorage)
-│   └── about/page.tsx             # 關於本站、跨平台字元說明、隱私權政策 (AdSense 必備)
-├── sitemap.ts                     # 自動產生全語系 + 全分類 Sitemap
+│   │   ├── page.tsx               # 圖鑑總覽：實驗成果、最近使用、搜尋與分類
+│   │   └── [category]/page.tsx    # 分類專頁
+│   ├── saved/page.tsx             # 實驗成果與最近使用（仍可直接開啟）
+│   └── about/page.tsx             # 關於本站、跨平台字元說明、隱私權政策
+├── sitemap.ts
 └── robots.ts
+```
 
+主要入口：
 
-首頁 SEO Metadata（補齊 Kaomoji 核心詞）
+| 路徑 | 畫面 |
+|---|---|
+| `/[lang]` | 首頁工作室 |
+| `/[lang]/kaomoji` | 圖鑑總覽 |
+| `/[lang]/kaomoji/[category]` | 分類專頁 |
+| `/[lang]/about` | 關於 |
+| `/[lang]/saved` | 實驗成果頁。導覽與 sitemap 目前不指向這裡，正式入口在圖鑑頁 |
 
-⚬ EN (/en/ or /)
-  ⚬ <title>: KaoPop | Free Kaomoji Maker & Copy Paste
-  ⚬ <meta name="description">: Build and remix custom kaomoji in seconds with KaoPop. Start from templates, insert cute eyes, hands, and sparkles anywhere, and copy in one tap.
-⚬ ZH-TW (/zh-tw/)
-  ⚬ <title>: KaoPop | 顏文字自由拼貼產生器 & 一鍵複製
-  ⚬ <meta name="description">: 手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供基礎模板、單邊自由插字、隨手剪貼托盤與跨平台安全提示，一鍵複製分享。
-⚬ JA (/ja/)
-  ⚬ <title>: KaoPop | 顔文字メーカー（自由組み合わせ・コピペ）
-  ⚬ <meta name="description">: スマホで使いやすい顔文字メーカー。パーツを好きな位置に挿入してオリジナルの可愛い顔文字を作成し、ワンタップでコピー＆共有できます。
-⚬ ES (/es/)
-  ⚬ <title>: KaoPop | Creador de Kaomoji Gratis y Copiar/Pegar
-  ⚬ <meta name="description">: Crea y mezcla tus propios kaomoji insertando ojos, gestos y brillos donde quieras. Diseñado para móvil y listo para copiar en un toque.
+分類：`happy`、`sad`、`angry`、`cat`、`couple`、`shrug`、`love`。
 
-hreflang 規範
+Sitemap 收錄首頁、圖鑑總覽、關於頁與全部分類頁，不含 `/saved`。
 
-每頁 <head> 必須輸出 alternates.languages：
+### SEO
 
-⚬ en: https://kaopop.app/en/...
-⚬ zh-Hant-TW: https://kaopop.app/zh-tw/...
-⚬ ja: https://kaopop.app/ja/...
-⚬ es: https://kaopop.app/es/...
-⚬ x-default: https://kaopop.app/en/...
+每頁輸出 title、description、canonical 與 hreflang：
 
-3. 核心頁面資訊架構（Mobile First）
+- `en`：`https://kaopop.app/en/...`
+- `zh-Hant-TW`：`https://kaopop.app/zh-tw/...`
+- `ja`：`https://kaopop.app/ja/...`
+- `es`：`https://kaopop.app/es/...`
+- `x-default`：`https://kaopop.app/en/...`
 
-區塊 A：雙軌混合工作台（Hybrid Canvas，首屏 Sticky / 焦點區）
+目前繁中首頁 metadata：
 
-1. 快速模板列（Template Strip）
-  ⚬ 預設載入一組基礎可愛模板（如 ( • ‿ • )），不讓畫布空白。
-  ⚬ 提供 5～6 個熱門骨架縮圖（圓臉、舉手、趴著、翻桌、貓咪、情侶）點擊直接替換起手式。
-2. 可編輯畫布與主要動作列
-  ⚬ 支援游標定位的超大字級輸入區（自動縮放字級避免爆版）。
-  ⚬ 主要按鈕：複製 (Copy)（點擊後短暫顯示 Copied! ✓）。
-  ⚬ 次要按鈕：收藏 (♥)、隨機 (Shuffle)、分享連結 (Share URL)、清空。
-3. 手機單手微調列（緊貼畫布下方，防呆核心）
-  ⚬ ← / → 游標微移鍵：每次精準移動 1 個字元（解決手機手指難點進符號縫隙的問題）。
-  ⚬ ⌫ 退格 與 ↶ 復原（Undo，支援至少 20 步）。
-  ⚬ [單邊插入 / 對稱包覆] 切換開關：
-    ⚬ 單邊模式（預設，支援不對稱創作）：點擊任何元件，直接插入目前游標位置（例如在右邊連點五顆星 ✧✧✧✧✧ 或單換左眼）。
-    ⚬ 對稱模式：點擊臉框或雙手元件時，自動包覆在畫布左右兩側（如 ヽ( ... )ﾉ）。
-4. 精簡零件抽屜（Parts Drawer）
-  ⚬ 5 個分頁：臉框 (Frame) / 眼睛 (Eyes) / 嘴巴 (Mouth) / 手勢 (Arms) / 裝飾 (Decor)。
-  ⚬ 同時收錄「單顆眼睛 / 單邊手勢」與「成對包覆元件」。
-  ⚬ 跨平台安全度標記：高風險字元（部分系統易變豆腐方塊 □）顯示極小提示點。
-  ⚬ 所有按鈕最小點擊熱區：>= 44px × 44px。
+- title：`KaoPop | 顏文字自由拼貼產生器 & 一鍵複製`
+- description：`手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供基礎模板、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。`
 
-區塊 B：隨手剪貼托盤（Staging Tray，位於工作台與探索牆之間）
+## 3. 全站骨架
 
-⚬ 輕量橫向捲動條，資料存於 localStorage（最多保留 8 筆，附「一鍵清空」）。
-⚬ 互動方式：點擊托盤內的暫存項目時，跳出極簡雙選按鈕：
-  1. 插入游標處（把別人的星芒尾巴或另一隻顏文字接進目前畫布）。
-  2. 替換畫布（直接載入編輯）。
+### 頁首
 
-區塊 C：探索型打散主牆（Discovery Wall，首屏下方）
+- 左：站名，連回首頁。
+- 右：圖鑑、關於。
+- 語系切換：行動版在第二列靠右；電腦版在最右。按鈕寬度依最長語系名稱固定。
 
-⚬ 頂部僅保留 6～8 個輕量情緒膠囊篩選（All / Cute / Happy / Sad / Angry / Cat / Couple / Shrug），避免多層樹狀選單。
-⚬ 採用 Flex-wrap 自然流式排版，讓大小不一的顏文字像貼紙般散落，提升探索感。
-⚬ 每張顏文字卡片提供三個直覺動作：
-  1. 點擊文字本體：一鍵複製並寫入「最近使用」。
-  2. + 圖示：加入上方「隨手剪貼托盤」（不中斷逛街動線）。
-  3. ✎ 圖示：直接載入上方工作台並平滑捲動至畫布。
+### 頁尾
 
-廣告版位預留（AdSense 安全區）
+- 標語與隱私權連結靠右。
+- 隱私權連到關於頁。
 
-⚬ 位置 A：隨手剪貼托盤與探索主牆之間（預留足夠上下 margin 避免誤點）。
-⚬ 位置 B：行動版底部固定 Anchor Banner（預留 pb-safe，不遮擋任何操作鍵）。
-⚬ 原則：禁用全螢幕蓋版彈窗，複製與微調按鈕周圍 16px 內不放廣告。
+### 說明
 
-4. 資料結構設計（TypeScript）
+區塊標題可打開說明卡。桌機滑過顯示，手機點擊開關。
 
-// src/types/kaomoji.ts
-export type Locale = 'en' | 'zh-tw' | 'ja' | 'es';
+## 4. 首頁
 
-export type PartCategory = 'frame' | 'eyes' | 'mouth' | 'arms' | 'decor';
+由上到下：
 
-export type InsertMode = 'single' | 'symmetric';
+1. 實驗台
+2. 培養皿
+3. 廣告預留
+4. 探索
+5. 圖鑑
 
-export interface KaomojiPart {
+### 4.1 實驗台
+
+標題：顏文字混搭實驗室。
+
+畫布預設空白，placeholder 從模板中隨機挑一組。
+
+分享以複製顏文字為主。若要擴散這個平台，直接分享網站網址即可。不做「分享連結」按鈕，也不把畫布內容寫進網址。
+
+操作列：
+
+- 電腦版單列靠右：複製、保存、清空、固定輔助實驗台
+- 行動版兩行靠右：第一行固定輔助實驗台；第二行複製、保存、清空
+
+行為：
+
+- **複製**：複製目前畫布，寫入最近使用，按鈕短暫顯示已複製。
+- **保存**：切換目前畫布是否在實驗成果中。空白畫布不處理。
+- **清空**：清成空白畫布。
+- **固定輔助實驗台**：預設開啟。主畫布捲出畫面上方後，頂部出現輔助實驗台。拖移零件或卡片時也會出現，作為投放目標。
+
+畫布：
+
+- 手機預設用點選定位游標，不直接叫出系統鍵盤。需要打字時按「鍵盤輸入」。
+- 桌機維持可編輯文字區。
+- 字級固定：手機 14、桌機 30。過長時斷行，不自動縮字。
+- 游標以可見字素移動。
+- 無空白內容必要時斷行。
+
+微調列：
+
+- 跳到最前、左移、右移、跳到最後、刪除、復原
+- 行動版另有鍵盤輸入 / 完成
+- 貼上：把剪貼簿文字插入目前游標
+- 行動版排成 4 欄；桌機單列置中
+- 復原最多保留 30 步
+
+零件區分頁：模板、臉框、眼睛、嘴巴、手勢、裝飾。
+
+- **模板**：短按不放入畫布，需拖進實驗台。
+- **零件**：短按插入目前游標；也可拖到畫布或輔助實驗台的落點。插入一律單邊放入游標，沒有對稱包覆模式。
+- 跨平台較不穩的零件與模板，右上角顯示小點。
+
+### 4.2 培養皿
+
+- 本機暫存，最多 20 筆。新項目放到最前，重複內容會移到最前。
+- 探索牆或圖鑑點擊複製時，會一併加入培養皿。
+- 點培養皿項目：複製，並寫入最近使用。
+- 可拖進實驗台。
+- 可一鍵清空。
+- 空白時顯示虛線空狀態。
+
+### 4.3 探索
+
+篩選：全部、可愛、開心、難過、生氣、貓咪、情侶、聳肩。  
+「可愛」會收錄 happy、love、couple、cat。
+
+卡片：
+
+- 點本體：複製、加入培養皿、寫入最近使用。
+- 下方「相似」：在牆內改看相似結果，最多 16 筆。
+- 可拖進實驗台。觸控需按住後再拖，避免和捲動衝突。
+- 進入相似結果後，顯示目前來源與「返回全部」。
+
+### 4.4 圖鑑
+
+首頁底部圖鑑是為了方便組合，不是 SEO 長尾頁。
+
+- 預設顯示全部卡片。
+- 搜尋顏文字本身或分類名稱。
+- 可清空搜尋。
+- 分類標籤留在首頁，只篩選下方卡片，不跳轉。
+- 開始搜尋時，標籤回到「全部」。
+- 點卡片本體：複製、加入培養皿、寫入最近使用。
+- 下方可看相似。搜尋中也可以看相似。
+- 可拖進實驗台。觸控拖曳規則與探索牆相同。
+- 切換標籤時留在目前捲動位置，不回到頁首。
+
+## 5. 圖鑑頁與分類頁
+
+`/[lang]/kaomoji` 由上到下：
+
+1. 麵包屑
+2. 實驗成果
+3. 最近使用
+4. 搜尋、分類與卡片
+
+分類頁同樣帶實驗成果與最近使用，麵包屑多一層圖鑑。
+
+長尾圖鑑負責被引用與搜尋。分類標籤維持換頁，但切換後停在目前捲動位置，不回到頁首。搜尋時標籤改顯示「全部」，結果以全庫搜尋為準。搜尋中也可以看相似。
+
+卡片可複製、加入培養皿、看相似。圖鑑頁卡片目前不提供拖曳。
+
+實驗成果可刪除單筆。最近使用最多 20 筆。兩者都存在這台裝置的 `localStorage`。
+
+`/[lang]/saved` 仍可顯示同一組實驗成果與最近使用，但不是目前導覽入口。
+
+## 6. 關於頁
+
+包含：
+
+- 本站簡介
+- 跨平台字元說明
+- 隱私權政策
+
+這兩塊說明標題比其他區塊小，因為是次要資訊。內容目前仍是簡短說明，不是完整法務文本。
+
+## 7. 拖曳
+
+可拖來源：模板、零件、培養皿、探索牆卡片。
+
+- 拖移中顯示跟隨指標的預覽。
+- 落在主畫布或輔助實驗台時，顯示橘色插入線。
+- 放開後把內容插入該落點。
+- 拖移結束後的那一次 click 會被略過，避免又觸發短按。
+
+## 8. 本機資料
+
+| 鍵 | 內容 | 上限 |
+|---|---|---|
+| `kaopop.tray` | 培養皿 | 20 |
+| `kaopop.favorites` | 實驗成果 | 無另外上限 |
+| `kaopop.recent` | 最近使用 | 20 |
+| `kaopop.pinCanvas` | 是否固定輔助實驗台 | 布林，預設開 |
+
+不需登入。清除瀏覽器資料後，這些內容會消失。
+
+## 9. 資料結構
+
+```ts
+export type Locale = "en" | "zh-tw" | "ja" | "es";
+
+export type PartCategory = "frame" | "eyes" | "mouth" | "arms" | "decor";
+
+export type PresetCategory =
+  | "happy"
+  | "sad"
+  | "angry"
+  | "cat"
+  | "love"
+  | "shrug"
+  | "couple";
+
+export type KaomojiPart = {
   id: string;
   category: PartCategory;
-  // 單邊插入用的字串，例如 "✧", "◕", "ﾉ"
   value: string;
-  // 可選：當處於「對稱模式」時，用來包覆畫布的左右字元，例如 left: "ヽ(", right: ")ﾉ"
-  wrap?: {
-    left: string;
-    right: string;
-  };
-  safe: boolean; // true = iOS/Android/Win 顯示穩定
+  safe: boolean;
   tags: string[];
-}
+};
 
-export interface CanvasState {
+export type CanvasState = {
   text: string;
   cursorPos: number;
-  insertMode: InsertMode;
-  history: string[]; // 供 Undo 使用
-}
+  history: string[];
+};
 
-export interface PresetKaomoji {
+export type PresetKaomoji = {
   id: string;
   text: string;
-  category: 'happy' | 'sad' | 'angry' | 'cat' | 'love' | 'shrug' | 'couple';
+  category: PresetCategory;
   safe: boolean;
-  isTemplate?: boolean; // true 代表可出現在工作台上方的「快速模板列」
-}
+  isTemplate?: boolean;
+};
+```
 
+目前資料量：零件約 132 個，預設顏文字約 86 組，其中 6 組是模板。
 
-5. MVP 開發步驟（Cursor 執行順序）
+## 10. 廣告
 
-1. Step 1：建立專案骨架、[lang] 多語系路由、字典檔 (src/i18n/dictionaries/*.json)、src/types/kaomoji.ts、sitemap.ts / robots.ts。
-2. Step 2：建立 src/data/parts.ts（含單邊零件與對稱包覆元件，約 80～120 個高相容符號）與 src/data/presets.ts（含 6 個快速模板與約 60～100 組探索牆顏文字）。
-3. Step 3：實作雙軌混合工作台（素顏 Mobile First）：快速模板切換、游標定位插入、← / → 微移、⌫ / ↶ Undo、[單邊 / 對稱] 切換、一鍵複製、Shuffle、?k= URL 還原。
-4. Step 4：實作隨手剪貼托盤與探索型打散主牆（點文字複製 / + 進托盤 / ✎ 帶入畫布），並接通 localStorage 與 /[lang]/saved 頁面。
-5. Step 5：補齊 SEO 分類專頁、About / Privacy Policy 頁面與 AdSense 預留位，部署至 Vercel 驗證手機實機手感。
+- 首頁培養皿與探索之間有預留框。
+- 有設定 `NEXT_PUBLIC_ADSENSE_CLIENT_ID` 時才載入 AdSense Script。
+- 行動版底部錨點廣告尚未做。
+- 不做全螢幕蓋版。操作鍵周圍 16px 內不放廣告。
 
+## 11. 目前畫面尚未完成、但規格先記下來的缺口
 
----
+這些不是要立刻改回舊規格，只是現況還沒做完：
 
-### 進 Cursor 的第一步指令
-存好檔案後，直接把這段貼給 Cursor 跑骨架即可：
-> *「請閱讀 `@docs/spec.md`，幫我完成 Step 1 的專案目錄結構、四語系字典（en / zh-tw / ja / es）、`src/types/kaomoji.ts` 與 `sitemap.ts` / `robots.ts`，暫時只做素顏骨架、不要刻視覺風格。」*
+- `/saved` 與圖鑑入口尚未收斂。
+- 關於頁、隱私權仍是簡短骨架。
+- `en` / `ja` / `es` 文案尚未對齊目前繁中畫面。
+- 廣告尚未接通，也還沒有底部錨點版位。
+- favicon、社群預覽圖尚未補。
 
-<FollowUp label="需要我直接幫你把 Step 2 用的 src/data/parts.ts 種子資料（含單邊零件與對稱包覆元件）先寫好嗎？" query="請依照最新版的 docs/spec.md 型別定義，幫我生成 KaoPop MVP 用的 src/data/parts.ts 種子資料，包含臉框、單眼/雙眼、嘴巴、單邊/對稱手勢與裝飾符號，並標記跨平台安全度。"/>
+舊規格中的這些項目，已不屬於目前畫面，後續不要再依它們實作：
+
+- 首屏 sticky 主畫布
+- 預設把模板載入畫布
+- 單邊 / 對稱插入切換
+- 隨機按鈕
+- 分享連結，以及用 `?k=` 把畫布內容帶進網址
+- 培養皿上限 8 筆、橫向捲動、點擊後選插入或替換
+- 主牆卡片的「+」與「載入畫布」
+- 以 `/saved` 作為收藏主入口

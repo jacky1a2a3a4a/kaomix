@@ -18,7 +18,7 @@ const SiteFooter = (props: SiteFooterProps) => (
   <footer className="mt-auto border-t border-neutral-300 bg-white">
     <div className="mx-auto flex max-w-5xl flex-col items-end gap-2 px-4 py-4 text-right text-sm text-neutral-700">
       <p>{props.dictionary.footer.tagline}</p>
-      <Link href={getLocalizedPath(props.locale, "/about")} className="underline">
+      <Link href={`${getLocalizedPath(props.locale, "/about")}#privacy`} className="underline">
         {props.dictionary.about.privacyTitle}
       </Link>
     </div>

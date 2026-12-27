@@ -6,7 +6,7 @@
     "savedTitle": "Lab Results | KaoPop",
     "savedDescription": "View the kaomoji you saved. Data stays on this device.",
     "aboutTitle": "About KaoPop",
-    "aboutDescription": "Learn how KaoPop works, cross-platform character notes, and our privacy policy.",
+    "aboutDescription": "Learn how to use KaoPop, cross-platform character notes, and the privacy policy covering local storage, ad cookies, and technical logs.",
     "categoryTitle": "{category} Kaomoji | KaoPop",
     "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop lab to remix.",
     "directoryTitle": "Kaomoji Directory | KaoPop",
@@ -151,11 +151,36 @@
   },
   "about": {
     "title": "About KaoPop",
-    "intro": "KaoPop is a free kaomoji remix studio and directory. Insert parts anywhere on the lab, stash finds in the tray, and copy without signing in.",
+    "intro": "KaoPop is a free kaomoji remix studio and directory. You can assemble original kaomoji from parts on the lab, copy and view similar results in Latest, Discover, and the directory, and keep favorites on this device. No sign-up is required.",
+    "usageTitle": "How to use",
+    "usageBody": "Tap a part on the lab to insert it at the cursor. You can also drag parts, tray items, Latest cards, or Discover cards onto the canvas.\nAfter you copy the canvas, paste it into another app to share. Tapping a card copies it and adds it to the tray, which holds up to 20 items.\nSave keeps the current canvas in Lab Results. The directory lets you browse by category or search kaomoji, categories, and tags.",
     "compatTitle": "Cross-platform characters",
-    "compatBody": "Some Unicode characters may display as tofu boxes on certain devices. Higher-risk parts will be marked in later steps.",
+    "compatBody": "Some Unicode characters may appear as tofu boxes, missing glyphs, or unexpected widths on iOS, Android, Windows, or other devices.\nA small dot in the top-right of a part means that character is less stable across platforms. Even without a dot, system fonts can still make the same kaomoji look different.\nKaoPop cannot guarantee that every device will display every kaomoji completely. If you share one with someone else, check it on the device they usually use.",
     "privacyTitle": "Privacy Policy",
-    "privacyBody": "KaoPop does not require an account. Lab results and the tray stay in your browser localStorage. Advertising partners may use cookies as described by Google AdSense."
+    "privacyUpdated": "Last updated: December 27, 2026",
+    "privacyIntro": "This policy explains how KaoPop (https://kaopop.app) handles data related to your use of this site.",
+    "privacySections": [
+      {
+        "title": "Data collection and local storage",
+        "body": "KaoPop is a front-end tool site. It does not require an account and does not actively collect your name, email address, or other personally identifying information. To keep your experience, this site uses the browser's local storage (localStorage) on your device to temporarily store kaomoji content, saved items, and interface preferences. This data stays only on your device, is not uploaded to a server, and you can clear it at any time in your browser settings."
+      },
+      {
+        "title": "Ads and cookies",
+        "body": "This site uses Google AdSense to display ads. Google and other third-party vendors may use cookies or similar technologies to serve and measure ads based on your previous visits to this site or other websites."
+      },
+      {
+        "title": "Basic technical logs",
+        "body": "When you browse this site, hosting and network providers may automatically create standard technical logs (such as IP address, browser type, and access time), used only to keep the site running, protect security, and troubleshoot issues."
+      },
+      {
+        "title": "Children's privacy",
+        "body": "This site does not provide an account system and does not knowingly collect personal data from children."
+      },
+      {
+        "title": "Policy updates",
+        "body": "This policy may be updated as site features change. Updates will be posted directly on this page."
+      }
+    ]
   },
   "ads": {
     "label": "Advertisement",

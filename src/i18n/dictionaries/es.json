@@ -6,7 +6,7 @@
     "savedTitle": "Resultados | KaoPop",
     "savedDescription": "Consulta los kaomoji que guardaste. Los datos se quedan en este dispositivo.",
     "aboutTitle": "Acerca de KaoPop",
-    "aboutDescription": "Conoce cómo funciona KaoPop, las notas de caracteres multiplataforma y la política de privacidad.",
+    "aboutDescription": "Conoce cómo usar KaoPop, las notas de caracteres multiplataforma y la política de privacidad sobre almacenamiento local, cookies de anuncios y registros técnicos.",
     "categoryTitle": "Kaomoji de {category} | KaoPop",
     "categoryDescription": "Copia kaomoji de {category} con un toque, o cárgalos en el laboratorio de KaoPop para mezclarlos.",
     "directoryTitle": "Directorio de kaomoji | KaoPop",
@@ -153,11 +153,36 @@
   },
   "about": {
     "title": "Acerca de KaoPop",
-    "intro": "KaoPop es un estudio gratuito para mezclar kaomoji y un directorio. Inserta piezas en cualquier punto del laboratorio, guarda hallazgos en la bandeja y copia sin iniciar sesión.",
+    "intro": "KaoPop es un estudio gratuito para mezclar kaomoji y un directorio. Puedes armar kaomoji originales con piezas en el laboratorio, copiar y ver resultados similares en Novedades, Explorar y el directorio, y guardar lo que te guste en este dispositivo. No hace falta registrarse.",
+    "usageTitle": "Cómo usarlo",
+    "usageBody": "Toca una pieza en el laboratorio para insertarla en el cursor. También puedes arrastrar piezas, elementos de la bandeja o tarjetas de Novedades y Explorar al lienzo.\nDespués de copiar el lienzo, pégalo en otra app para compartirlo. Al tocar una tarjeta se copia y se añade a la bandeja, que guarda hasta 20 elementos.\nGuardar deja el lienzo actual en Resultados. El directorio permite recorrer por categoría o buscar kaomoji, categorías y etiquetas.",
     "compatTitle": "Caracteres multiplataforma",
-    "compatBody": "Algunos caracteres Unicode pueden verse como recuadros en ciertos dispositivos. Las piezas de mayor riesgo se marcarán en pasos posteriores.",
+    "compatBody": "Algunos caracteres Unicode pueden verse como recuadros, glifos faltantes o anchos distintos en iOS, Android, Windows u otros dispositivos.\nUn punto pequeño en la esquina superior derecha de una pieza indica que ese carácter es menos estable entre plataformas. Aunque no haya punto, las fuentes del sistema pueden hacer que el mismo kaomoji se vea diferente.\nKaoPop no puede garantizar que todos los dispositivos muestren todos los kaomoji por completo. Si lo compartes con otra persona, revísalo en el dispositivo que suele usar.",
     "privacyTitle": "Política de privacidad",
-    "privacyBody": "KaoPop no requiere una cuenta. Los resultados y la bandeja se guardan en el localStorage del navegador. Los socios publicitarios pueden usar cookies según se describe en Google AdSense."
+    "privacyUpdated": "Última actualización: 27 de diciembre de 2026",
+    "privacyIntro": "Esta política explica cómo KaoPop (https://kaopop.app) trata los datos relacionados con el uso de este sitio.",
+    "privacySections": [
+      {
+        "title": "Recogida de datos y almacenamiento local",
+        "body": "KaoPop es un sitio de herramientas solo de frontend. No requiere cuenta y no recopila de forma activa tu nombre, correo electrónico u otros datos de identificación personal. Para conservar tu experiencia de uso, este sitio usa el almacenamiento local del navegador (localStorage) en tu dispositivo para guardar temporalmente el contenido de kaomoji, los elementos guardados y las preferencias de la interfaz. Estos datos permanecen solo en tu dispositivo, no se suben a un servidor y puedes borrarlos en cualquier momento desde la configuración del navegador."
+      },
+      {
+        "title": "Anuncios y cookies",
+        "body": "Este sitio usa Google AdSense para mostrar anuncios. Google y otros proveedores externos pueden usar cookies o tecnologías similares para ofrecer y medir anuncios según tus visitas anteriores a este sitio u otros sitios web."
+      },
+      {
+        "title": "Registros técnicos básicos",
+        "body": "Al navegar por este sitio, los proveedores de alojamiento y de red pueden generar automáticamente registros técnicos estándar (como dirección IP, tipo de navegador y hora de acceso), usados solo para mantener el sitio en funcionamiento, proteger la seguridad y resolver fallos."
+      },
+      {
+        "title": "Privacidad de menores",
+        "body": "Este sitio no ofrece un sistema de cuentas y no recopila a sabiendas datos personales de menores."
+      },
+      {
+        "title": "Actualizaciones de la política",
+        "body": "Esta política puede actualizarse cuando cambien las funciones del sitio. Los cambios se publicarán directamente en esta página."
+      }
+    ]
   },
   "ads": {
     "label": "Anuncio",

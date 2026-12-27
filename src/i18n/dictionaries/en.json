@@ -2,20 +2,20 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | Free Kaomoji Maker & Copy Paste",
-    "homeDescription": "Build and remix custom kaomoji in seconds with KaoPop. Start from templates, insert cute eyes, hands, and sparkles anywhere, and copy in one tap.",
-    "savedTitle": "Saved Kaomoji | KaoPop",
-    "savedDescription": "Your saved kaomoji and recently copied favorites, stored on this device.",
+    "homeDescription": "The easiest kaomoji mixer on mobile. KaoPop lets you assemble parts, insert characters on one side, stash finds in a tray, and copy with cross-platform safety hints.",
+    "savedTitle": "Lab Results | KaoPop",
+    "savedDescription": "View the kaomoji you saved. Data stays on this device.",
     "aboutTitle": "About KaoPop",
     "aboutDescription": "Learn how KaoPop works, cross-platform character notes, and our privacy policy.",
     "categoryTitle": "{category} Kaomoji | KaoPop",
-    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop canvas to remix.",
-    "directoryTitle": "顏文字圖鑑 | KaoPop",
-    "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看收藏與最近使用。"
+    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop lab to remix.",
+    "directoryTitle": "Kaomoji Directory | KaoPop",
+    "directoryDescription": "Search or browse kaomoji by category, and view your lab results."
   },
   "nav": {
     "home": "Home",
     "saved": "Saved",
-    "directory": "圖鑑",
+    "directory": "Directory",
     "about": "About",
     "language": "Language"
   },
@@ -26,45 +26,45 @@
     "es": "Español"
   },
   "help": {
-    "open": "查看說明"
+    "open": "View help"
   },
   "home": {
-    "canvasTitle": "Remix Canvas",
-    "canvasHint": "Start from a template, insert parts at the cursor, then copy or share.",
+    "canvasTitle": "Kaomoji Remix Lab",
+    "canvasHint": "✏︎ Total freedom! Pick a kaomoji card you like and drag it onto the lab to make your own!",
     "canvasPlaceholder": "( • ‿ • )",
-    "trayTitle": "Staging Tray",
-    "trayHint": "Keep up to 8 kaomoji. Tap an item to insert it at the cursor or replace the canvas.",
-    "trayEmpty": "Tray is empty.",
-    "latestTitle": "最新",
-    "latestHint": "最近新收錄的顏文字，方便看到比較新鮮的組合。",
-    "wallTitle": "Discovery Wall",
-    "wallHint": "Tap a card to copy it and stash it in the tray above.",
-    "wallSimilar": "相似",
-    "wallCopied": "已複製",
-    "wallSimilarStatus": "正在看與 {text} 相似",
-    "wallSimilarStatusMobile": "正在看以下相似",
-    "wallSimilarBack": "返回{target}",
-    "similarBackSearch": "搜尋結果",
-    "similarBackDirectory": "圖鑑",
-    "wallSimilarEmpty": "目前沒有找到相似的顏文字。"
+    "trayTitle": "Tray",
+    "trayHint": "✏︎ Always ready! Copy a kaomoji card to add it to the tray, up to 20 items.\n✏︎ You can also drag them onto the lab.",
+    "trayEmpty": "The tray is empty. Copy a kaomoji card to add it.",
+    "latestTitle": "Latest",
+    "latestHint": "✏︎ Recently added kaomoji, so you can spot newer combinations.\n✏︎ Tap to copy and add to the tray, or drag onto the lab.",
+    "wallTitle": "Discover",
+    "wallHint": "✏︎ Classics, special mixes, festivals, and styles are shuffled here for inspiration.\n✏︎ Tap to copy and add to the tray, or drag onto the lab.",
+    "wallSimilar": "Similar",
+    "wallCopied": "Copied",
+    "wallSimilarStatus": "Viewing kaomoji similar to {text}",
+    "wallSimilarStatusMobile": "Viewing similar to",
+    "wallSimilarBack": "Back to {target}",
+    "similarBackSearch": "search results",
+    "similarBackDirectory": "directory",
+    "wallSimilarEmpty": "No similar kaomoji found."
   },
   "canvas": {
     "copy": "Copy",
-    "paste": "貼上",
-    "copied": "Copied! ✓",
+    "paste": "Paste",
+    "copied": "Copied ✓",
     "save": "Save",
     "saved": "Saved",
     "shuffle": "Shuffle",
     "share": "Share URL",
     "clear": "Clear",
-    "pinCanvas": "固定輔助畫布",
-    "unpinCanvas": "關閉固定",
-    "cursorStart": "跳到最前",
-    "cursorLeft": "←",
-    "cursorRight": "→",
-    "cursorEnd": "跳到最後",
-    "backspace": "⌫",
-    "undo": "↶",
+    "pinCanvas": "Pin helper lab",
+    "unpinCanvas": "Unpin",
+    "cursorStart": "Jump to start",
+    "cursorLeft": "Move left",
+    "cursorRight": "Move right",
+    "cursorEnd": "Jump to end",
+    "backspace": "Delete",
+    "undo": "Undo",
     "keyboard": "Keyboard",
     "keyboardDone": "Done",
     "tabs": {
@@ -90,9 +90,9 @@
     "unsafeHint": "This character may not display fully on some devices"
   },
   "tray": {
-    "clear": "Clear tray",
+    "clear": "Clear",
     "insert": "Insert at cursor",
-    "replace": "Replace canvas",
+    "replace": "Replace lab",
     "close": "Close"
   },
   "categories": {
@@ -102,60 +102,60 @@
     "sad": "Sad",
     "angry": "Angry",
     "cat": "Cat",
-    "animal": "動物",
-    "jirai": "地雷系",
-    "ryousan": "量產型",
+    "animal": "Animal",
+    "jirai": "Jirai",
+    "ryousan": "Ryousan",
     "couple": "Couple",
     "shrug": "Shrug",
     "love": "Love",
-    "shy": "害羞",
-    "surprised": "驚訝",
-    "sleepy": "想睡",
-    "festival": "節慶",
-    "frame": "姓名框",
-    "coquette": "甜妹風",
-    "hug": "擁抱"
+    "shy": "Shy",
+    "surprised": "Surprised",
+    "sleepy": "Sleepy",
+    "festival": "Festival",
+    "frame": "Name frame",
+    "coquette": "Coquette",
+    "hug": "Hug"
   },
   "categoryGroups": {
-    "mood": "情緒",
-    "character": "角色",
-    "style": "風格",
-    "usage": "用途"
+    "mood": "Mood",
+    "character": "Character",
+    "style": "Style",
+    "usage": "Use"
   },
   "categoryPage": {
     "title": "{category} Kaomoji",
-    "hint": "Category page skeleton for SEO landing pages."
+    "hint": "Tap a kaomoji to copy it and add it to the home tray. You can also view similar results."
   },
   "breadcrumb": {
-    "label": "目前位置"
+    "label": "Current location"
   },
   "directory": {
-    "title": "顏文字分類",
-    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
-    "searchLabel": "搜尋顏文字",
-    "searchPlaceholder": "輸入顏文字或分類名稱",
-    "searchClear": "清空搜尋",
-    "searchEmpty": "沒有符合的顏文字。",
-    "browseHint": "選一個分類，或直接搜尋想用的顏文字。",
-    "viewMore": "查看更多",
-    "showMore": "顯示更多"
+    "title": "Kaomoji Directory",
+    "hint": "Browse by mood, character, style, or use. Search categories, tags, or the kaomoji itself.",
+    "searchLabel": "Search kaomoji",
+    "searchPlaceholder": "Enter a kaomoji, category, or keyword, such as birthday",
+    "searchClear": "Clear search",
+    "searchEmpty": "No matching kaomoji.",
+    "browseHint": "Pick a category, or search for the kaomoji you want.",
+    "viewMore": "View more",
+    "showMore": "Show more"
   },
   "saved": {
-    "title": "Saved & Recent",
-    "favorites": "Favorites",
+    "title": "Lab Results",
+    "favorites": "Lab Results",
     "recent": "Recently used",
-    "empty": "Nothing saved yet.",
-    "emptyRecent": "Nothing copied yet.",
-    "load": "Load onto canvas",
+    "empty": "No lab results yet.",
+    "emptyRecent": "Nothing used recently.",
+    "load": "Load onto lab",
     "remove": "Remove"
   },
   "about": {
     "title": "About KaoPop",
-    "intro": "KaoPop is a free kaomoji remix studio and directory. Start from a template, insert parts anywhere on the canvas, stash finds in the tray, and copy without signing in.",
+    "intro": "KaoPop is a free kaomoji remix studio and directory. Insert parts anywhere on the lab, stash finds in the tray, and copy without signing in.",
     "compatTitle": "Cross-platform characters",
     "compatBody": "Some Unicode characters may display as tofu boxes on certain devices. Higher-risk parts will be marked in later steps.",
     "privacyTitle": "Privacy Policy",
-    "privacyBody": "KaoPop does not require an account. Favorites, recent items, and the staging tray stay in your browser localStorage. Advertising partners may use cookies as described by Google AdSense."
+    "privacyBody": "KaoPop does not require an account. Lab results and the tray stay in your browser localStorage. Advertising partners may use cookies as described by Google AdSense."
   },
   "ads": {
     "label": "Advertisement",

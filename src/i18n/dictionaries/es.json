@@ -2,17 +2,20 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | Creador de Kaomoji Gratis y Copiar/Pegar",
-    "homeDescription": "Crea y mezcla tus propios kaomoji insertando ojos, gestos y brillos donde quieras. Diseñado para móvil y listo para copiar en un toque.",
-    "savedTitle": "Kaomoji guardados | KaoPop",
-    "savedDescription": "Consulta tus kaomoji guardados y los usados recientemente. Los datos se quedan en este dispositivo.",
+    "homeDescription": "La herramienta de kaomoji más fácil de usar en el móvil. KaoPop permite armar piezas, insertar caracteres de un solo lado, guardarlos en una bandeja y copiar con avisos de compatibilidad.",
+    "savedTitle": "Resultados | KaoPop",
+    "savedDescription": "Consulta los kaomoji que guardaste. Los datos se quedan en este dispositivo.",
     "aboutTitle": "Acerca de KaoPop",
     "aboutDescription": "Conoce cómo funciona KaoPop, las notas de caracteres multiplataforma y la política de privacidad.",
     "categoryTitle": "Kaomoji de {category} | KaoPop",
-    "categoryDescription": "Copia kaomoji de {category} con un toque o cárgalos en el lienzo de KaoPop para mezclarlos."
+    "categoryDescription": "Copia kaomoji de {category} con un toque, o cárgalos en el laboratorio de KaoPop para mezclarlos.",
+    "directoryTitle": "Directorio de kaomoji | KaoPop",
+    "directoryDescription": "Busca o recorre kaomoji por categoría, y consulta tus resultados."
   },
   "nav": {
     "home": "Inicio",
     "saved": "Guardados",
+    "directory": "Directorio",
     "about": "Acerca de",
     "language": "Idioma"
   },
@@ -23,52 +26,60 @@
     "es": "Español"
   },
   "help": {
-    "open": "查看說明"
+    "open": "Ver ayuda"
   },
   "home": {
-    "canvasTitle": "Lienzo de mezcla",
-    "canvasHint": "Empieza con una plantilla, inserta piezas en el cursor y copia o comparte.",
+    "canvasTitle": "Laboratorio de kaomoji",
+    "canvasHint": "✏︎ ¡Libertad total! Elige la tarjeta de kaomoji que te guste y arrástrala al laboratorio para crear la tuya.",
     "canvasPlaceholder": "( • ‿ • )",
-    "trayTitle": "Bandeja temporal",
-    "trayHint": "Guarda hasta 8 kaomoji. Toca un elemento para insertarlo en el cursor o reemplazar el lienzo.",
-    "trayEmpty": "La bandeja está vacía.",
-    "latestTitle": "最新",
-    "latestHint": "最近新收錄的顏文字，方便看到比較新鮮的組合。",
-    "wallTitle": "Muro de descubrimiento",
-    "wallHint": "Toca una tarjeta para copiarla y guardarla en la bandeja de arriba."
+    "trayTitle": "Bandeja",
+    "trayHint": "✏︎ ¡Siempre lista! Copia una tarjeta de kaomoji para añadirla a la bandeja, hasta 20 elementos.\n✏︎ También puedes arrastrarlos al laboratorio.",
+    "trayEmpty": "La bandeja está vacía. Copia una tarjeta de kaomoji para añadirla.",
+    "latestTitle": "Novedades",
+    "latestHint": "✏︎ Kaomoji añadidos hace poco, para ver combinaciones más nuevas.\n✏︎ Toca para copiar y añadir a la bandeja, o arrástralos al laboratorio.",
+    "wallTitle": "Explorar",
+    "wallHint": "✏︎ Aquí se mezclan clásicos, combinaciones especiales, festividades y estilos para inspirarte.\n✏︎ Toca para copiar y añadir a la bandeja, o arrástralos al laboratorio.",
+    "wallSimilar": "Similares",
+    "wallCopied": "Copiado",
+    "wallSimilarStatus": "Viendo kaomoji similares a {text}",
+    "wallSimilarStatusMobile": "Viendo similares a",
+    "wallSimilarBack": "Volver a {target}",
+    "similarBackSearch": "los resultados",
+    "similarBackDirectory": "directorio",
+    "wallSimilarEmpty": "No se encontraron kaomoji similares."
   },
   "canvas": {
     "copy": "Copiar",
-    "paste": "貼上",
-    "copied": "¡Copiado! ✓",
+    "paste": "Pegar",
+    "copied": "Copiado ✓",
     "save": "Guardar",
     "saved": "Guardado",
     "shuffle": "Aleatorio",
     "share": "Compartir enlace",
     "clear": "Limpiar",
-    "pinCanvas": "固定輔助畫布",
-    "unpinCanvas": "關閉固定",
-    "cursorStart": "跳到最前",
-    "cursorLeft": "←",
-    "cursorRight": "→",
-    "cursorEnd": "跳到最後",
-    "backspace": "⌫",
-    "undo": "↶",
+    "pinCanvas": "Fijar laboratorio auxiliar",
+    "unpinCanvas": "Quitar fijación",
+    "cursorStart": "Ir al inicio",
+    "cursorLeft": "Mover a la izquierda",
+    "cursorRight": "Mover a la derecha",
+    "cursorEnd": "Ir al final",
+    "backspace": "Borrar",
+    "undo": "Deshacer",
     "insertSingle": "Inserción simple",
     "insertSymmetric": "Envoltura simétrica",
     "keyboard": "Teclado",
     "keyboardDone": "Listo",
     "tabs": {
       "frame": "Marco",
-      "ears": "耳朵",
+      "ears": "Orejas",
       "eyes": "Ojos",
-      "cheeks": "臉頰",
+      "cheeks": "Mejillas",
       "mouth": "Boca",
       "arms": "Brazos",
       "decor": "Decoración",
-      "effect": "效果",
-      "symbol": "符號",
-      "object": "物件"
+      "effect": "Efecto",
+      "symbol": "Símbolo",
+      "object": "Objeto"
     },
     "templates": {
       "round": "Cara redonda",
@@ -81,9 +92,9 @@
     "unsafeHint": "Este carácter puede no mostrarse completo en algunos dispositivos"
   },
   "tray": {
-    "clear": "Vaciar bandeja",
+    "clear": "Limpiar",
     "insert": "Insertar en el cursor",
-    "replace": "Reemplazar lienzo",
+    "replace": "Reemplazar laboratorio",
     "close": "Cerrar"
   },
   "categories": {
@@ -93,57 +104,60 @@
     "sad": "Triste",
     "angry": "Enfadado",
     "cat": "Gato",
-    "animal": "動物",
-    "jirai": "地雷系",
-    "ryousan": "量產型",
+    "animal": "Animal",
+    "jirai": "Jirai",
+    "ryousan": "Ryousan",
     "couple": "Pareja",
-    "shrug": "Shrug",
+    "shrug": "Hombros",
     "love": "Amor",
-    "shy": "害羞",
-    "surprised": "驚訝",
-    "sleepy": "想睡",
-    "festival": "節慶",
-    "frame": "姓名框",
-    "coquette": "甜妹風",
-    "hug": "擁抱"
+    "shy": "Tímido",
+    "surprised": "Sorpresa",
+    "sleepy": "Sueño",
+    "festival": "Festival",
+    "frame": "Marco de nombre",
+    "coquette": "Coquette",
+    "hug": "Abrazo"
   },
   "categoryGroups": {
-    "mood": "情緒",
-    "character": "角色",
-    "style": "風格",
-    "usage": "用途"
+    "mood": "Ánimo",
+    "character": "Personaje",
+    "style": "Estilo",
+    "usage": "Uso"
   },
   "categoryPage": {
     "title": "Kaomoji de {category}",
-    "hint": "Esqueleto de la página de categoría para SEO."
+    "hint": "Toca un kaomoji para copiarlo y añadirlo a la bandeja de inicio. También puedes ver resultados similares."
   },
   "breadcrumb": {
-    "label": "目前位置"
+    "label": "Ubicación actual"
   },
   "directory": {
-    "title": "顏文字分類",
-    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
-    "searchLabel": "搜尋顏文字",
-    "searchPlaceholder": "輸入顏文字或分類名稱",
-    "searchEmpty": "沒有符合的顏文字。",
-    "browseHint": "選一個分類，或直接搜尋想用的顏文字。"
+    "title": "Directorio de kaomoji",
+    "hint": "Busca por ánimo, personaje, estilo o uso. También puedes buscar categorías, etiquetas o el propio kaomoji.",
+    "searchLabel": "Buscar kaomoji",
+    "searchPlaceholder": "Escribe un kaomoji, categoría o palabra clave, por ejemplo cumpleaños",
+    "searchClear": "Borrar búsqueda",
+    "searchEmpty": "No hay kaomoji coincidentes.",
+    "browseHint": "Elige una categoría, o busca directamente el kaomoji que quieres.",
+    "viewMore": "Ver más",
+    "showMore": "Mostrar más"
   },
   "saved": {
-    "title": "Guardados y recientes",
-    "favorites": "Favoritos",
+    "title": "Resultados",
+    "favorites": "Resultados",
     "recent": "Usados recientemente",
-    "empty": "Todavía no hay nada guardado.",
+    "empty": "Todavía no hay resultados.",
     "emptyRecent": "Todavía no hay usos recientes.",
-    "load": "Cargar en el lienzo",
+    "load": "Cargar en el laboratorio",
     "remove": "Quitar"
   },
   "about": {
     "title": "Acerca de KaoPop",
-    "intro": "KaoPop es un estudio gratuito para mezclar kaomoji y un directorio. Empieza desde una plantilla, inserta piezas en cualquier punto del lienzo, guarda hallazgos en la bandeja y copia sin iniciar sesión.",
+    "intro": "KaoPop es un estudio gratuito para mezclar kaomoji y un directorio. Inserta piezas en cualquier punto del laboratorio, guarda hallazgos en la bandeja y copia sin iniciar sesión.",
     "compatTitle": "Caracteres multiplataforma",
     "compatBody": "Algunos caracteres Unicode pueden verse como recuadros en ciertos dispositivos. Las piezas de mayor riesgo se marcarán en pasos posteriores.",
     "privacyTitle": "Política de privacidad",
-    "privacyBody": "KaoPop no requiere una cuenta. Los favoritos, el historial reciente y la bandeja temporal se guardan en el localStorage del navegador. Los socios publicitarios pueden usar cookies según se describe en Google AdSense."
+    "privacyBody": "KaoPop no requiere una cuenta. Los resultados y la bandeja se guardan en el localStorage del navegador. Los socios publicitarios pueden usar cookies según se describe en Google AdSense."
   },
   "ads": {
     "label": "Anuncio",

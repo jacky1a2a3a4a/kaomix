@@ -2,17 +2,20 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顔文字メーカー（自由組み合わせ・コピペ）",
-    "homeDescription": "スマホで使いやすい顔文字メーカー。パーツを好きな位置に挿入してオリジナルの可愛い顔文字を作成し、ワンタップでコピー＆共有できます。",
-    "savedTitle": "保存した顔文字 | KaoPop",
-    "savedDescription": "保存した顔文字と最近使った顔文字を確認できます。データはこの端末に保存されます。",
+    "homeDescription": "スマホでも押しやすい顔文字ミックスツール。KaoPopではパーツ組み立て、片側への自由挿入、シャーレへの一時保存、クロスプラットフォーム注意表示付きのワンタップコピーができます。",
+    "savedTitle": "実験結果 | KaoPop",
+    "savedDescription": "保存した実験結果を確認できます。データはこの端末に保存されます。",
     "aboutTitle": "KaoPopについて",
     "aboutDescription": "KaoPopの使い方、クロスプラットフォーム文字の注意点、プライバシーポリシーを確認できます。",
     "categoryTitle": "{category}の顔文字 | KaoPop",
-    "categoryDescription": "{category}の顔文字をワンタップでコピーするか、KaoPopのキャンバスで混ぜて編集できます。"
+    "categoryDescription": "{category}の顔文字をワンタップでコピーするか、KaoPopの実験台で混ぜて調整できます。",
+    "directoryTitle": "顔文字図鑑 | KaoPop",
+    "directoryDescription": "顔文字を検索したり分類から見たりして、実験結果も確認できます。"
   },
   "nav": {
     "home": "ホーム",
     "saved": "保存",
+    "directory": "図鑑",
     "about": "について",
     "language": "言語"
   },
@@ -23,52 +26,60 @@
     "es": "Español"
   },
   "help": {
-    "open": "查看說明"
+    "open": "説明を見る"
   },
   "home": {
-    "canvasTitle": "リミックスキャンバス",
-    "canvasHint": "テンプレートから始めて、カーソル位置にパーツを挿入し、コピーまたは共有できます。",
+    "canvasTitle": "顔文字リミックス実験室",
+    "canvasHint": "✏︎ 超自由！好きな顔文字カードを選んで実験台へドラッグすれば、オリジナルの顔文字が作れます！",
     "canvasPlaceholder": "( • ‿ • )",
-    "trayTitle": "一時トレイ",
-    "trayHint": "最大8件まで一時保存できます。項目をタップすると、カーソル位置への挿入かキャンバス置換を選べます。",
-    "trayEmpty": "トレイは空です。",
+    "trayTitle": "シャーレ",
+    "trayHint": "✏︎ 超準備！顔文字カードをコピーするとシャーレに入り、最大20件まで置けます。\n✏︎ こちらも実験台へドラッグできます。",
+    "trayEmpty": "シャーレは空です。顔文字カードをコピーすると追加されます。",
     "latestTitle": "最新",
-    "latestHint": "最近新收錄的顏文字，方便看到比較新鮮的組合。",
-    "wallTitle": "ディスカバリーウォール",
-    "wallHint": "カードをタップするとコピーし、上のトレイにも追加します。"
+    "latestHint": "✏︎ 最近追加された顔文字です。新しい組み合わせを見つけやすくします。\n✏︎ タップでコピーしてシャーレに入り、ドラッグでも実験台へ置けます。",
+    "wallTitle": "探す",
+    "wallHint": "✏︎ 定番、特殊な組み合わせ、季節もの、いろいろな系統を混ぜて並べ、発想のきっかけにします。\n✏︎ タップでコピーしてシャーレに入り、ドラッグでも実験台へ置けます。",
+    "wallSimilar": "類似",
+    "wallCopied": "コピー済み",
+    "wallSimilarStatus": "{text} に似た顔文字を表示中",
+    "wallSimilarStatusMobile": "次に似た顔文字を表示中",
+    "wallSimilarBack": "{target}に戻る",
+    "similarBackSearch": "検索結果",
+    "similarBackDirectory": "図鑑",
+    "wallSimilarEmpty": "似た顔文字は見つかりませんでした。"
   },
   "canvas": {
     "copy": "コピー",
-    "paste": "貼上",
+    "paste": "貼り付け",
     "copied": "コピーしました ✓",
     "save": "保存",
     "saved": "保存済み",
     "shuffle": "ランダム",
     "share": "リンクを共有",
     "clear": "クリア",
-    "pinCanvas": "固定輔助畫布",
-    "unpinCanvas": "關閉固定",
-    "cursorStart": "跳到最前",
-    "cursorLeft": "←",
-    "cursorRight": "→",
-    "cursorEnd": "跳到最後",
-    "backspace": "⌫",
-    "undo": "↶",
+    "pinCanvas": "補助実験台を固定",
+    "unpinCanvas": "固定を解除",
+    "cursorStart": "先頭へ",
+    "cursorLeft": "左へ",
+    "cursorRight": "右へ",
+    "cursorEnd": "末尾へ",
+    "backspace": "削除",
+    "undo": "元に戻す",
     "insertSingle": "片側挿入",
     "insertSymmetric": "対称ラップ",
     "keyboard": "キーボード入力",
     "keyboardDone": "完了",
     "tabs": {
       "frame": "枠",
-      "ears": "耳朵",
+      "ears": "耳",
       "eyes": "目",
-      "cheeks": "臉頰",
+      "cheeks": "頬",
       "mouth": "口",
       "arms": "手",
       "decor": "装飾",
-      "effect": "效果",
-      "symbol": "符號",
-      "object": "物件"
+      "effect": "効果",
+      "symbol": "記号",
+      "object": "オブジェクト"
     },
     "templates": {
       "round": "丸顔",
@@ -81,9 +92,9 @@
     "unsafeHint": "この文字は一部の端末で欠けて表示されることがあります"
   },
   "tray": {
-    "clear": "トレイを空にする",
+    "clear": "クリア",
     "insert": "カーソル位置に挿入",
-    "replace": "キャンバスを置換",
+    "replace": "実験台を置換",
     "close": "閉じる"
   },
   "categories": {
@@ -95,55 +106,58 @@
     "cat": "猫",
     "animal": "動物",
     "jirai": "地雷系",
-    "ryousan": "量產型",
+    "ryousan": "量産型",
     "couple": "カップル",
-    "shrug": "shrug",
-    "love": "好き",
-    "shy": "害羞",
-    "surprised": "驚訝",
-    "sleepy": "想睡",
-    "festival": "節慶",
-    "frame": "姓名框",
-    "coquette": "甜妹風",
-    "hug": "擁抱"
+    "shrug": "肩すくめ",
+    "love": "ハート",
+    "shy": "照れ",
+    "surprised": "驚き",
+    "sleepy": "眠い",
+    "festival": "お祭り",
+    "frame": "ネーム枠",
+    "coquette": "コケット",
+    "hug": "ハグ"
   },
   "categoryGroups": {
-    "mood": "情緒",
-    "character": "角色",
-    "style": "風格",
+    "mood": "感情",
+    "character": "キャラ",
+    "style": "系統",
     "usage": "用途"
   },
   "categoryPage": {
     "title": "{category}の顔文字",
-    "hint": "SEO用カテゴリページの骨組みです。"
+    "hint": "顔文字をタップするとコピーし、ホームのシャーレにも入ります。類似結果も見られます。"
   },
   "breadcrumb": {
-    "label": "目前位置"
+    "label": "現在位置"
   },
   "directory": {
-    "title": "顏文字分類",
-    "hint": "搜尋顏文字，或進入分類頁瀏覽完整列表。",
-    "searchLabel": "搜尋顏文字",
-    "searchPlaceholder": "輸入顏文字或分類名稱",
-    "searchEmpty": "沒有符合的顏文字。",
-    "browseHint": "選一個分類，或直接搜尋想用的顏文字。"
+    "title": "顔文字図鑑",
+    "hint": "感情、キャラ、系統、用途から探せます。分類、タグ、顔文字そのものも検索できます。",
+    "searchLabel": "顔文字を検索",
+    "searchPlaceholder": "顔文字、分類、キーワードを入力。例：誕生日",
+    "searchClear": "検索をクリア",
+    "searchEmpty": "一致する顔文字はありません。",
+    "browseHint": "分類を選ぶか、使いたい顔文字を直接検索してください。",
+    "viewMore": "もっと見る",
+    "showMore": "さらに表示"
   },
   "saved": {
-    "title": "保存と最近使った項目",
-    "favorites": "お気に入り",
+    "title": "実験結果",
+    "favorites": "実験結果",
     "recent": "最近使った項目",
-    "empty": "まだ保存された顔文字はありません。",
+    "empty": "まだ実験結果はありません。",
     "emptyRecent": "最近使った顔文字はまだありません。",
-    "load": "キャンバスに読み込む",
+    "load": "実験台に読み込む",
     "remove": "削除"
   },
   "about": {
     "title": "KaoPopについて",
-    "intro": "KaoPopは無料の顔文字リミックススタジオ兼カタログです。テンプレートから始めて好きな位置にパーツを挿入し、見つけた顔文字をトレイに仮置きして、ログインなしでコピーできます。",
+    "intro": "KaoPopは無料の顔文字リミックススタジオ兼カタログです。実験台の好きな位置にパーツを挿入し、見つけた顔文字をシャーレに仮置きして、ログインなしでコピーできます。",
     "compatTitle": "クロスプラットフォーム文字について",
     "compatBody": "一部のUnicode文字は端末によって豆腐（□）になることがあります。リスクの高いパーツは後のステップで表示します。",
     "privacyTitle": "プライバシーポリシー",
-    "privacyBody": "KaoPopはアカウント登録が不要です。お気に入り、最近使った項目、一時トレイはブラウザのlocalStorageに保存されます。広告パートナーはGoogle AdSenseの説明に従ってCookieを使用する場合があります。"
+    "privacyBody": "KaoPopはアカウント登録が不要です。実験結果とシャーレはブラウザのlocalStorageに保存されます。広告パートナーはGoogle AdSenseの説明に従ってCookieを使用する場合があります。"
   },
   "ads": {
     "label": "広告",

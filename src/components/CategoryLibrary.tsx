@@ -76,6 +76,9 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
         category: props.dictionary.categories[props.category],
       })
     : props.dictionary.directory.title;
+  const breadcrumbCurrent = props.category
+    ? props.dictionary.categories[props.category]
+    : props.dictionary.directory.title;
   const currentTag = searching
     ? isOverview
       ? "all"
@@ -147,7 +150,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
         locale={props.locale}
         label={props.dictionary.breadcrumb.label}
         homeLabel={props.dictionary.nav.home}
-        current={pageTitle}
+        current={breadcrumbCurrent}
         parents={
           props.category
             ? [

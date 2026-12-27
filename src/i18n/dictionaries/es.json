@@ -59,12 +59,16 @@
     "keyboard": "Teclado",
     "keyboardDone": "Listo",
     "tabs": {
-      "template": "模板",
       "frame": "Marco",
+      "ears": "耳朵",
       "eyes": "Ojos",
+      "cheeks": "臉頰",
       "mouth": "Boca",
       "arms": "Brazos",
-      "decor": "Decoración"
+      "decor": "Decoración",
+      "effect": "效果",
+      "symbol": "符號",
+      "object": "物件"
     },
     "templates": {
       "round": "Cara redonda",
@@ -95,8 +99,13 @@
     "couple": "Pareja",
     "shrug": "Shrug",
     "love": "Amor",
+    "shy": "害羞",
+    "surprised": "驚訝",
+    "sleepy": "想睡",
     "festival": "節慶",
-    "frame": "姓名框"
+    "frame": "姓名框",
+    "coquette": "甜妹風",
+    "hug": "擁抱"
   },
   "categoryGroups": {
     "mood": "情緒",

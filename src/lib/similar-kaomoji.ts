@@ -18,7 +18,11 @@ type FeatureId =
   | "hug"
   | "jirai"
   | "festival"
-  | "frame";
+  | "frame"
+  | "shy"
+  | "surprised"
+  | "sleepy"
+  | "coquette";
 
 // 判斷文字是否包含任一特徵片段
 const hasAny = (text: string, parts: string[]) =>
@@ -84,8 +88,44 @@ const getFeatures = (preset: PresetKaomoji) => {
     features.add("angry");
   }
 
-  if (hasAny(text, ["(つ", "⊃", "つω", "つ≧", "ʕっ"])) {
+  if (
+    preset.category === "hug" ||
+    preset.tags.includes("hug") ||
+    hasAny(text, ["(つ", "⊃", "つω", "つ≧", "ʕっ"])
+  ) {
     features.add("hug");
+  }
+
+  if (
+    preset.category === "shy" ||
+    preset.tags.includes("shy") ||
+    hasAny(text, ["⁄ ⁄", "〃", "*/ω", "•́‿•̀"])
+  ) {
+    features.add("shy");
+  }
+
+  if (
+    preset.category === "surprised" ||
+    preset.tags.includes("surprised") ||
+    hasAny(text, ["゜o゜", "°o°", "⊙_⊙", "□°", "ロ"])
+  ) {
+    features.add("surprised");
+  }
+
+  if (
+    preset.category === "sleepy" ||
+    preset.tags.includes("sleepy") ||
+    hasAny(text, ["zzZ", "˘ω˘", "－ω－", "ᴗ͈"])
+  ) {
+    features.add("sleepy");
+  }
+
+  if (
+    preset.category === "coquette" ||
+    preset.tags.includes("coquette") ||
+    hasAny(text, ["୨୧", "ʚ", "ɞ", "❀", "✿"])
+  ) {
+    features.add("coquette");
   }
 
   if (

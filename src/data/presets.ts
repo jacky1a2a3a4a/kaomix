@@ -1,8 +1,12 @@
 // Types
 import type { PresetKaomoji } from "@/types/kaomoji";
 
+// Utils & Configs
+import { PRESET_KAOMOJI_EXTRA } from "@/data/presets-extra";
+import { PRESET_KAOMOJI_EXTRA_FILL } from "@/data/presets-extra-fill";
+
 // 快速模板、圖鑑與探索牆預設顏文字
-export const PRESET_KAOMOJI: PresetKaomoji[] = [
+const PRESET_KAOMOJI_BASE: PresetKaomoji[] = [
   // Templates
   { id: "tpl-round", text: "( • ‿ • )", category: "happy", tags: ["happy", "cute"], addedAt: "2026-10-15", safe: false, isTemplate: true },
   { id: "tpl-cheer", text: "＼(^o^)／", category: "happy", tags: ["happy", "打招呼", "揮手"], addedAt: "2026-10-15", safe: true, isTemplate: true },
@@ -23,21 +27,21 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "happy-dance", text: "♪(^∇^*)", category: "happy", tags: ["happy", "揮手"], addedAt: "2026-10-15", safe: false },
   { id: "happy-sparkle", text: "☆*:.｡.o(^▽^)o.｡.:*☆", category: "happy", tags: ["happy", "cute", "festival", "慶祝", "星星"], addedAt: "2026-10-15", safe: false },
   { id: "happy-wink", text: "(^_−)☆", category: "happy", tags: ["happy", "星星"], addedAt: "2026-10-15", safe: true },
-  { id: "happy-blush", text: "(*^_^*)", category: "happy", tags: ["happy", "cute", "害羞"], addedAt: "2026-10-15", safe: true },
+  { id: "happy-blush", text: "(*^_^*)", category: "happy", tags: ["happy", "cute", "害羞", "shy"], addedAt: "2026-10-15", safe: true },
   { id: "happy-round", text: "(•‿•)", category: "happy", tags: ["happy", "cute"], addedAt: "2026-10-15", safe: false },
   { id: "happy-cheer", text: "＼(＾▽＾)／", category: "happy", tags: ["happy"], addedAt: "2026-10-15", safe: false },
 
   // Sad
   { id: "sad-classic", text: "(T_T)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
   { id: "sad-soft", text: "(;_;)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
-  { id: "sad-jp", text: "(´；ω；`)", category: "sad", tags: ["sad", "害羞"], addedAt: "2026-10-15", safe: true },
+  { id: "sad-jp", text: "(´；ω；`)", category: "sad", tags: ["sad", "害羞", "shy"], addedAt: "2026-10-15", safe: true },
   { id: "sad-down", text: "(._.)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
   { id: "sad-sigh", text: "(´-ω-`)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
   { id: "sad-cry", text: "(ToT)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
   { id: "sad-tears", text: "(つ﹏⊂)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: false },
   { id: "sad-gloom", text: "(´･_･`)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
   { id: "sad-quiet", text: "(´-`)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
-  { id: "sad-hug", text: "(つω`｡)", category: "sad", tags: ["sad", "擁抱"], addedAt: "2026-10-15", safe: true },
+  { id: "sad-hug", text: "(つω`｡)", category: "sad", tags: ["sad", "擁抱", "hug"], addedAt: "2026-10-15", safe: true },
   { id: "sad-rain", text: "(´；д；`)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
   { id: "sad-small", text: "(´･ω･`)", category: "sad", tags: ["sad"], addedAt: "2026-10-15", safe: true },
 
@@ -60,7 +64,7 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "cat-dot", text: "(=^‥^=)", category: "cat", tags: ["cat", "animal"], addedAt: "2026-10-15", safe: true },
   { id: "cat-smile", text: "(=｀ω´=)", category: "cat", tags: ["cat", "animal"], addedAt: "2026-10-15", safe: true },
   { id: "cat-happy", text: "(=^▽^=)", category: "cat", tags: ["cat", "animal", "happy"], addedAt: "2026-10-15", safe: false },
-  { id: "cat-sleep", text: "(=-ω-=)", category: "cat", tags: ["cat", "animal", "想睡"], addedAt: "2026-10-15", safe: true },
+  { id: "cat-sleep", text: "(=-ω-=)", category: "cat", tags: ["cat", "animal", "想睡", "sleepy"], addedAt: "2026-10-15", safe: true },
   { id: "cat-wink", text: "(=^・ω・^)", category: "cat", tags: ["cat", "animal"], addedAt: "2026-10-15", safe: true },
   { id: "cat-paw", text: "(=①ω①=)", category: "cat", tags: ["cat", "animal"], addedAt: "2026-10-15", safe: false },
   { id: "cat-soft", text: "(^・ω・^ )", category: "cat", tags: ["cat", "animal", "cute"], addedAt: "2026-10-15", safe: true },
@@ -74,8 +78,8 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "love-heart-eyes", text: "(♥_♥)", category: "love", tags: ["love", "愛心"], addedAt: "2026-10-15", safe: false },
   { id: "love-soft", text: "(´♡‿♡`)", category: "love", tags: ["love", "cute", "愛心"], addedAt: "2026-10-15", safe: false },
   { id: "love-kiss", text: "(^ε^)-☆Chu!!", category: "love", tags: ["love", "愛心", "星星"], addedAt: "2026-10-15", safe: true },
-  { id: "love-shy", text: "(*/ω＼*)", category: "love", tags: ["love", "cute", "害羞"], addedAt: "2026-10-15", safe: true },
-  { id: "love-hug", text: "(つ≧▽≦)つ", category: "love", tags: ["love", "擁抱"], addedAt: "2026-10-15", safe: false },
+  { id: "love-shy", text: "(*/ω＼*)", category: "love", tags: ["love", "cute", "害羞", "shy"], addedAt: "2026-10-15", safe: true },
+  { id: "love-hug", text: "(つ≧▽≦)つ", category: "love", tags: ["love", "擁抱", "hug"], addedAt: "2026-10-15", safe: false },
   { id: "love-star", text: "(♡μ_μ)", category: "love", tags: ["love", "愛心"], addedAt: "2026-10-15", safe: false },
   { id: "love-jp", text: "(´ε｀ )♡", category: "love", tags: ["love", "愛心"], addedAt: "2026-10-15", safe: true },
   { id: "love-spark", text: "♡＼(￣▽￣)／♡", category: "love", tags: ["love", "happy", "愛心"], addedAt: "2026-10-15", safe: false },
@@ -99,7 +103,7 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "couple-hold", text: "(•ө•)♡", category: "couple", tags: ["couple", "love", "愛心"], addedAt: "2026-10-15", safe: false },
   { id: "couple-pair", text: "(●´ω｀●)♡", category: "couple", tags: ["couple", "love", "愛心"], addedAt: "2026-10-15", safe: false },
   { id: "couple-happy", text: "(≧◡≦)♡(≧◡≦)", category: "couple", tags: ["couple", "love", "happy", "愛心"], addedAt: "2026-10-15", safe: false },
-  { id: "couple-hug", text: "(⊃｡•́‿•̀｡)⊃", category: "couple", tags: ["couple", "love", "擁抱"], addedAt: "2026-10-15", safe: false },
+  { id: "couple-hug", text: "(⊃｡•́‿•̀｡)⊃", category: "couple", tags: ["couple", "love", "擁抱", "hug"], addedAt: "2026-10-15", safe: false },
   { id: "couple-walk", text: "(´｡• ᵕ •｡`) ♡", category: "couple", tags: ["couple", "love", "cute", "愛心"], addedAt: "2026-10-15", safe: false },
   { id: "couple-plain", text: "(^_^)♡(^_^)", category: "couple", tags: ["couple", "love", "愛心"], addedAt: "2026-10-15", safe: true },
   { id: "couple-soft", text: "(´∀`)♡(´∀`)", category: "couple", tags: ["couple", "love", "愛心"], addedAt: "2026-10-15", safe: true },
@@ -109,7 +113,7 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "animal-bear", text: "ʕ•ᴥ•ʔ", category: "animal", tags: ["animal", "熊", "bear"], addedAt: "2026-12-20", safe: false },
   { id: "animal-bear-happy", text: "ʕ≧ᴥ≦ʔ", category: "animal", tags: ["animal", "happy", "熊"], addedAt: "2026-12-20", safe: false },
   { id: "animal-bear-wave", text: "ʕ•ᴥ•ʔﾉ", category: "animal", tags: ["animal", "熊", "打招呼", "揮手"], addedAt: "2026-12-20", safe: false },
-  { id: "animal-bear-hug", text: "ʕっ•ᴥ•ʔっ", category: "animal", tags: ["animal", "love", "熊", "擁抱"], addedAt: "2026-12-20", safe: false },
+  { id: "animal-bear-hug", text: "ʕっ•ᴥ•ʔっ", category: "animal", tags: ["animal", "love", "熊", "擁抱", "hug"], addedAt: "2026-12-20", safe: false },
   { id: "animal-rabbit", text: "∪･ω･∪", category: "animal", tags: ["animal", "兔", "rabbit", "cute"], addedAt: "2026-12-20", safe: false },
   { id: "animal-rabbit-happy", text: "U^ｪ^U", category: "animal", tags: ["animal", "兔", "happy"], addedAt: "2026-12-20", safe: true },
   { id: "animal-dog", text: "U・ᴥ・U", category: "animal", tags: ["animal", "狗", "dog"], addedAt: "2026-12-20", safe: false },
@@ -119,9 +123,9 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
 
   // Cute
   { id: "cute-sparkle", text: "✧(•‿•)✧", category: "cute", tags: ["cute", "happy", "星星"], addedAt: "2026-12-20", safe: false },
-  { id: "cute-flower", text: "(◕‿◕✿)", category: "cute", tags: ["cute", "happy"], addedAt: "2026-12-20", safe: false },
+  { id: "cute-flower", text: "(◕‿◕✿)", category: "cute", tags: ["cute", "happy", "coquette"], addedAt: "2026-12-20", safe: false },
   { id: "cute-soft", text: "(´｡• ᵕ •｡`)", category: "cute", tags: ["cute"], addedAt: "2026-12-20", safe: false },
-  { id: "cute-blush", text: "(｡•́‿•̀｡)", category: "cute", tags: ["cute", "害羞"], addedAt: "2026-12-20", safe: false },
+  { id: "cute-blush", text: "(｡•́‿•̀｡)", category: "cute", tags: ["cute", "害羞", "shy"], addedAt: "2026-12-20", safe: false },
   { id: "cute-star-eyes", text: "(★ω★)", category: "cute", tags: ["cute", "happy", "星星"], addedAt: "2026-12-20", safe: true },
   { id: "cute-music", text: "♪(´▽｀)", category: "cute", tags: ["cute", "happy"], addedAt: "2026-12-20", safe: false },
   { id: "cute-hearts", text: "(´♡ω♡`)", category: "cute", tags: ["cute", "love", "愛心"], addedAt: "2026-12-20", safe: false },
@@ -134,9 +138,9 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   // Jirai
   { id: "jirai-cross", text: "✞(´；ω；｀)✞", category: "jirai", tags: ["jirai", "sad", "地雷", "地雷系"], addedAt: "2026-12-20", safe: false },
   { id: "jirai-tear", text: "(╥﹏╥)✞", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-20", safe: false },
-  { id: "jirai-ribbon", text: "୨୧(´；ω；｀)୨୧", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-20", safe: false },
+  { id: "jirai-ribbon", text: "୨୧(´；ω；｀)୨୧", category: "jirai", tags: ["jirai", "sad", "地雷系", "coquette"], addedAt: "2026-12-20", safe: false },
   { id: "jirai-heart", text: "♡̶(´；ω；｀)♡̶", category: "jirai", tags: ["jirai", "sad", "地雷系", "愛心"], addedAt: "2026-12-20", safe: false },
-  { id: "jirai-wing", text: "ʚ(´；ω；｀)ɞ", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-20", safe: false },
+  { id: "jirai-wing", text: "ʚ(´；ω；｀)ɞ", category: "jirai", tags: ["jirai", "sad", "地雷系", "coquette"], addedAt: "2026-12-20", safe: false },
   { id: "jirai-cross-happy", text: "✞(´；▽；｀)✞", category: "jirai", tags: ["jirai", "地雷系"], addedAt: "2026-12-20", safe: false },
   { id: "jirai-small", text: "(´；︵；｀)✝︎", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-20", safe: false },
   { id: "jirai-frame", text: "꒰ঌ(´；ω；｀)໒꒱", category: "jirai", tags: ["jirai", "sad", "地雷系", "frame"], addedAt: "2026-12-20", safe: false },
@@ -146,12 +150,12 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   // Ryousan
   { id: "ryousan-star", text: "☆彡(★ω★)彡☆", category: "ryousan", tags: ["ryousan", "cute", "happy", "量產", "量產型", "星星"], addedAt: "2026-12-20", safe: true },
   { id: "ryousan-wing", text: "꒰ঌ(^▽^)໒꒱", category: "ryousan", tags: ["ryousan", "cute", "happy", "量產型"], addedAt: "2026-12-20", safe: false },
-  { id: "ryousan-ribbon", text: "୨୧(≧▽≦)୨୧", category: "ryousan", tags: ["ryousan", "cute", "happy", "量產型"], addedAt: "2026-12-20", safe: false },
+  { id: "ryousan-ribbon", text: "୨୧(≧▽≦)୨୧", category: "ryousan", tags: ["ryousan", "cute", "happy", "量產型", "coquette"], addedAt: "2026-12-20", safe: false },
   { id: "ryousan-spark", text: "✧･ﾟ(★▽★)･ﾟ✧", category: "ryousan", tags: ["ryousan", "cute", "量產型", "星星"], addedAt: "2026-12-20", safe: false },
   { id: "ryousan-heart", text: "♡⃛(★ω★)♡⃛", category: "ryousan", tags: ["ryousan", "love", "量產型", "愛心", "星星"], addedAt: "2026-12-20", safe: false },
   { id: "ryousan-frame", text: "⋆｡˚꒰ঌ(´▽`)໒꒱˚｡⋆", category: "ryousan", tags: ["ryousan", "cute", "量產型", "frame"], addedAt: "2026-12-20", safe: false },
   { id: "ryousan-wink", text: "☆彡(^_−)☆彡☆", category: "ryousan", tags: ["ryousan", "happy", "量產型", "星星"], addedAt: "2026-12-20", safe: true },
-  { id: "ryousan-cheer", text: "୨୧＼(^o^)／୨୧", category: "ryousan", tags: ["ryousan", "happy", "量產型", "打招呼", "揮手"], addedAt: "2026-12-20", safe: false },
+  { id: "ryousan-cheer", text: "୨୧＼(^o^)／୨୧", category: "ryousan", tags: ["ryousan", "happy", "量產型", "打招呼", "揮手", "coquette"], addedAt: "2026-12-20", safe: false },
   { id: "ryousan-bow", text: "⋆｡°✩(★‿★)✩°｡⋆", category: "ryousan", tags: ["ryousan", "cute", "量產型", "星星"], addedAt: "2026-12-20", safe: false },
   { id: "ryousan-double", text: "☆彡☆彡(≧▽≦)☆彡☆彡", category: "ryousan", tags: ["ryousan", "happy", "量產型", "星星"], addedAt: "2026-12-20", safe: true },
 
@@ -174,9 +178,9 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "frame-wing", text: "꒰ঌ ___ ໒꒱", category: "frame", tags: ["frame", "姓名", "裝飾", "框"], addedAt: "2026-12-20", safe: false },
   { id: "frame-heart", text: "♡ ___ ♡", category: "frame", tags: ["frame", "love", "姓名", "框", "愛心"], addedAt: "2026-12-20", safe: true },
   { id: "frame-moon", text: "⋆｡˚ ☾ ___ ☽ ˚｡⋆", category: "frame", tags: ["frame", "姓名", "裝飾", "框"], addedAt: "2026-12-20", safe: false },
-  { id: "frame-soft", text: "ʚ ___ ɞ", category: "frame", tags: ["frame", "姓名", "框"], addedAt: "2026-12-20", safe: false },
-  { id: "frame-ribbon", text: "୨୧ ___ ୨୧", category: "frame", tags: ["frame", "姓名", "裝飾", "框"], addedAt: "2026-12-20", safe: false },
-  { id: "frame-flower", text: "✿ ___ ✿", category: "frame", tags: ["frame", "cute", "姓名", "框"], addedAt: "2026-12-20", safe: false },
+  { id: "frame-soft", text: "ʚ ___ ɞ", category: "frame", tags: ["frame", "姓名", "框", "coquette"], addedAt: "2026-12-20", safe: false },
+  { id: "frame-ribbon", text: "୨୧ ___ ୨୧", category: "frame", tags: ["frame", "姓名", "裝飾", "框", "coquette"], addedAt: "2026-12-20", safe: false },
+  { id: "frame-flower", text: "✿ ___ ✿", category: "frame", tags: ["frame", "cute", "姓名", "框", "coquette"], addedAt: "2026-12-20", safe: false },
   { id: "frame-spark", text: "⋆｡°✩ ___ ✩°｡⋆", category: "frame", tags: ["frame", "姓名", "裝飾", "框", "星星"], addedAt: "2026-12-20", safe: false },
   { id: "frame-plain", text: "【 ___ 】", category: "frame", tags: ["frame", "姓名", "框"], addedAt: "2026-12-20", safe: true },
   { id: "frame-dot", text: "・:*:・ ___ ・:*:・", category: "frame", tags: ["frame", "姓名", "框"], addedAt: "2026-12-20", safe: true },
@@ -189,18 +193,18 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "happy-beam", text: "(◕‿◕)", category: "happy", tags: ["happy", "cute"], addedAt: "2026-12-26", safe: false },
   { id: "happy-jump", text: "ヾ(≧▽≦*)o", category: "happy", tags: ["happy", "打招呼", "揮手"], addedAt: "2026-12-26", safe: false },
   { id: "happy-hello", text: "(^-^)ノ", category: "happy", tags: ["happy", "打招呼", "揮手"], addedAt: "2026-12-26", safe: true },
-  { id: "happy-surprise", text: "(゜o゜)", category: "happy", tags: ["happy", "驚訝"], addedAt: "2026-12-26", safe: true },
+  { id: "happy-surprise", text: "(゜o゜)", category: "happy", tags: ["happy", "驚訝", "surprised"], addedAt: "2026-12-26", safe: true },
 
   // Sad extras
   { id: "sad-cry-loud", text: "｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡", category: "sad", tags: ["sad"], addedAt: "2026-12-26", safe: true },
   { id: "sad-wave", text: "(´；ω；｀)ノ", category: "sad", tags: ["sad", "打招呼", "揮手"], addedAt: "2026-12-26", safe: true },
-  { id: "sad-hug-ask", text: "(つд⊂)", category: "sad", tags: ["sad", "擁抱"], addedAt: "2026-12-26", safe: false },
-  { id: "sad-sleepy", text: "(´-ι_-｀)", category: "sad", tags: ["sad", "想睡"], addedAt: "2026-12-26", safe: true },
+  { id: "sad-hug-ask", text: "(つд⊂)", category: "sad", tags: ["sad", "擁抱", "hug"], addedAt: "2026-12-26", safe: false },
+  { id: "sad-sleepy", text: "(´-ι_-｀)", category: "sad", tags: ["sad", "想睡", "sleepy"], addedAt: "2026-12-26", safe: true },
   { id: "sad-shock", text: "(´。＿。｀)", category: "sad", tags: ["sad"], addedAt: "2026-12-26", safe: true },
   { id: "sad-down-look", text: "(ノ_<。)", category: "sad", tags: ["sad"], addedAt: "2026-12-26", safe: true },
   { id: "sad-blank", text: "(个_个)", category: "sad", tags: ["sad"], addedAt: "2026-12-26", safe: true },
   { id: "sad-pout", text: "(´；︵；`)", category: "sad", tags: ["sad"], addedAt: "2026-12-26", safe: true },
-  { id: "sad-shy", text: "(´；д；｀)", category: "sad", tags: ["sad", "害羞"], addedAt: "2026-12-26", safe: true },
+  { id: "sad-shy", text: "(´；д；｀)", category: "sad", tags: ["sad", "害羞", "shy"], addedAt: "2026-12-26", safe: true },
 
   // Angry extras
   { id: "angry-hash", text: "(#｀皿´)", category: "angry", tags: ["angry"], addedAt: "2026-12-26", safe: false },
@@ -214,8 +218,8 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "angry-mad-box", text: "(╬▔皿▔)", category: "angry", tags: ["angry"], addedAt: "2026-12-26", safe: false },
 
   // Love extras
-  { id: "love-hug-soft", text: "(つ≧▽≦)つ♡", category: "love", tags: ["love", "擁抱", "愛心"], addedAt: "2026-12-26", safe: false },
-  { id: "love-shy-blush", text: "(⁄ ⁄•⁄ω⁄•⁄ ⁄)", category: "love", tags: ["love", "害羞"], addedAt: "2026-12-26", safe: false },
+  { id: "love-hug-soft", text: "(つ≧▽≦)つ♡", category: "love", tags: ["love", "擁抱", "愛心", "hug"], addedAt: "2026-12-26", safe: false },
+  { id: "love-shy-blush", text: "(⁄ ⁄•⁄ω⁄•⁄ ⁄)", category: "love", tags: ["love", "害羞", "shy"], addedAt: "2026-12-26", safe: false },
   { id: "love-heart-face", text: "(♡˙︶˙♡)ノ", category: "love", tags: ["love", "cute", "愛心", "揮手"], addedAt: "2026-12-26", safe: false },
   { id: "love-kiss-heart", text: "(´ε｀)♡", category: "love", tags: ["love", "愛心"], addedAt: "2026-12-26", safe: true },
   { id: "love-star-heart", text: "(♡μ_μ)☆", category: "love", tags: ["love", "愛心", "星星"], addedAt: "2026-12-26", safe: false },
@@ -223,9 +227,9 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "love-wink", text: "(^_~)♡", category: "love", tags: ["love", "愛心"], addedAt: "2026-12-26", safe: true },
   { id: "love-small", text: "(´♡‿♡`)ノ", category: "love", tags: ["love", "cute", "愛心", "揮手"], addedAt: "2026-12-26", safe: false },
   { id: "love-bear", text: "ʕ•ᴥ•ʔ♡ノ", category: "love", tags: ["love", "animal", "熊", "愛心", "揮手"], addedAt: "2026-12-26", safe: false },
-  { id: "love-shy-hand", text: "(*/ω＼*)♡", category: "love", tags: ["love", "害羞", "愛心"], addedAt: "2026-12-26", safe: true },
+  { id: "love-shy-hand", text: "(*/ω＼*)♡", category: "love", tags: ["love", "害羞", "愛心", "shy"], addedAt: "2026-12-26", safe: true },
   { id: "love-valentine", text: "♡＼(￣▽￣)／♡♡", category: "love", tags: ["love", "happy", "情人節", "愛心"], addedAt: "2026-12-26", safe: false },
-  { id: "love-hold", text: "(つ´∀｀)つ♡", category: "love", tags: ["love", "擁抱", "愛心"], addedAt: "2026-12-26", safe: true },
+  { id: "love-hold", text: "(つ´∀｀)つ♡", category: "love", tags: ["love", "擁抱", "愛心", "hug"], addedAt: "2026-12-26", safe: true },
 
   // Shrug extras
   { id: "shrug-happy", text: "╮(＾▽＾)╭♪", category: "shrug", tags: ["shrug", "happy"], addedAt: "2026-12-26", safe: false },
@@ -234,29 +238,29 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "shrug-plain-jp", text: "┐(￣ヘ￣;)┌", category: "shrug", tags: ["shrug"], addedAt: "2026-12-26", safe: false },
   { id: "shrug-cute", text: "乁( • ω • )ㄏ", category: "shrug", tags: ["shrug", "cute"], addedAt: "2026-12-26", safe: false },
   { id: "shrug-star", text: "¯\\_(ツ)_/¯☆", category: "shrug", tags: ["shrug", "星星"], addedAt: "2026-12-26", safe: true },
-  { id: "shrug-why-soft", text: "乁( •_• )ㄏ？", category: "shrug", tags: ["shrug", "驚訝"], addedAt: "2026-12-26", safe: false },
+  { id: "shrug-why-soft", text: "乁( •_• )ㄏ？", category: "shrug", tags: ["shrug", "驚訝", "surprised"], addedAt: "2026-12-26", safe: false },
   { id: "shrug-bored-jp", text: "┐(´д`；)┌", category: "shrug", tags: ["shrug"], addedAt: "2026-12-26", safe: false },
   { id: "shrug-love", text: "╮(╯_╰)╭♡", category: "shrug", tags: ["shrug", "love", "愛心"], addedAt: "2026-12-26", safe: false },
-  { id: "shrug-night", text: "┐(￣ー￣)┌zzZ", category: "shrug", tags: ["shrug", "想睡"], addedAt: "2026-12-26", safe: false },
+  { id: "shrug-night", text: "┐(￣ー￣)┌zzZ", category: "shrug", tags: ["shrug", "想睡", "sleepy"], addedAt: "2026-12-26", safe: false },
 
   // Cat extras
   { id: "cat-hello", text: "(=^･^=)ノ", category: "cat", tags: ["cat", "animal", "打招呼", "揮手"], addedAt: "2026-12-26", safe: true },
-  { id: "cat-night", text: "(=-ω-=)zzZ", category: "cat", tags: ["cat", "animal", "想睡"], addedAt: "2026-12-26", safe: true },
-  { id: "cat-shy", text: "(=｀ェ´=；)", category: "cat", tags: ["cat", "animal", "害羞"], addedAt: "2026-12-26", safe: true },
-  { id: "cat-surprise", text: "(=ﾟωﾟ=)", category: "cat", tags: ["cat", "animal", "驚訝"], addedAt: "2026-12-26", safe: true },
-  { id: "cat-hug", text: "(=^・^=)つ", category: "cat", tags: ["cat", "animal", "擁抱"], addedAt: "2026-12-26", safe: true },
+  { id: "cat-night", text: "(=-ω-=)zzZ", category: "cat", tags: ["cat", "animal", "想睡", "sleepy"], addedAt: "2026-12-26", safe: true },
+  { id: "cat-shy", text: "(=｀ェ´=；)", category: "cat", tags: ["cat", "animal", "害羞", "shy"], addedAt: "2026-12-26", safe: true },
+  { id: "cat-surprise", text: "(=ﾟωﾟ=)", category: "cat", tags: ["cat", "animal", "驚訝", "surprised"], addedAt: "2026-12-26", safe: true },
+  { id: "cat-hug", text: "(=^・^=)つ", category: "cat", tags: ["cat", "animal", "擁抱", "hug"], addedAt: "2026-12-26", safe: true },
   { id: "cat-star", text: "(=★ω★=)", category: "cat", tags: ["cat", "animal", "星星"], addedAt: "2026-12-26", safe: true },
   { id: "cat-heart", text: "(=♡ェ♡=)", category: "cat", tags: ["cat", "animal", "love", "愛心"], addedAt: "2026-12-26", safe: true },
   { id: "cat-dance", text: "♪(=^・^=)ノ", category: "cat", tags: ["cat", "animal", "揮手"], addedAt: "2026-12-26", safe: true },
   { id: "cat-soft-love", text: "(^・ω・^)♡", category: "cat", tags: ["cat", "animal", "cute", "愛心"], addedAt: "2026-12-26", safe: true },
 
   // Animal extras
-  { id: "animal-bear-sleep", text: "ʕ•ᴥ•ʔzzZ", category: "animal", tags: ["animal", "熊", "想睡"], addedAt: "2026-12-26", safe: false },
-  { id: "animal-bear-shy", text: "ʕ•ᴥ•ʔ；", category: "animal", tags: ["animal", "熊", "害羞"], addedAt: "2026-12-26", safe: false },
+  { id: "animal-bear-sleep", text: "ʕ•ᴥ•ʔzzZ", category: "animal", tags: ["animal", "熊", "想睡", "sleepy"], addedAt: "2026-12-26", safe: false },
+  { id: "animal-bear-shy", text: "ʕ•ᴥ•ʔ；", category: "animal", tags: ["animal", "熊", "害羞", "shy"], addedAt: "2026-12-26", safe: false },
   { id: "animal-rabbit-love", text: "∪･ω･∪♡", category: "animal", tags: ["animal", "兔", "love", "愛心"], addedAt: "2026-12-26", safe: false },
   { id: "animal-rabbit-wave", text: "∪･ω･∪ﾉ", category: "animal", tags: ["animal", "兔", "打招呼", "揮手"], addedAt: "2026-12-26", safe: false },
   { id: "animal-dog-love", text: "U・ᴥ・U♡", category: "animal", tags: ["animal", "狗", "love", "愛心"], addedAt: "2026-12-26", safe: false },
-  { id: "animal-dog-sleep", text: "U・ᴥ・UzzZ", category: "animal", tags: ["animal", "狗", "想睡"], addedAt: "2026-12-26", safe: false },
+  { id: "animal-dog-sleep", text: "U・ᴥ・UzzZ", category: "animal", tags: ["animal", "狗", "想睡", "sleepy"], addedAt: "2026-12-26", safe: false },
   { id: "animal-fox", text: "(^・ω・^ฅ)", category: "animal", tags: ["animal", "cute"], addedAt: "2026-12-26", safe: false },
   { id: "animal-panda", text: "(・(ｪ)・)", category: "animal", tags: ["animal"], addedAt: "2026-12-26", safe: true },
   { id: "animal-bird", text: "(・⊝・)", category: "animal", tags: ["animal"], addedAt: "2026-12-26", safe: false },
@@ -266,26 +270,26 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
 
   // Cute extras
   { id: "cute-hello", text: "(◕‿◕)ノ", category: "cute", tags: ["cute", "打招呼", "揮手"], addedAt: "2026-12-26", safe: false },
-  { id: "cute-shy", text: "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)", category: "cute", tags: ["cute", "害羞"], addedAt: "2026-12-26", safe: false },
-  { id: "cute-sleep", text: "(˘ω˘)zzZ", category: "cute", tags: ["cute", "想睡"], addedAt: "2026-12-26", safe: false },
-  { id: "cute-surprise", text: "(°o°)", category: "cute", tags: ["cute", "驚訝"], addedAt: "2026-12-26", safe: true },
-  { id: "cute-hug", text: "(つ•‿•)つ", category: "cute", tags: ["cute", "擁抱"], addedAt: "2026-12-26", safe: false },
+  { id: "cute-shy", text: "(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)", category: "cute", tags: ["cute", "害羞", "shy"], addedAt: "2026-12-26", safe: false },
+  { id: "cute-sleep", text: "(˘ω˘)zzZ", category: "cute", tags: ["cute", "想睡", "sleepy"], addedAt: "2026-12-26", safe: false },
+  { id: "cute-surprise", text: "(°o°)", category: "cute", tags: ["cute", "驚訝", "surprised"], addedAt: "2026-12-26", safe: true },
+  { id: "cute-hug", text: "(つ•‿•)つ", category: "cute", tags: ["cute", "擁抱", "hug"], addedAt: "2026-12-26", safe: false },
   { id: "cute-star-hands", text: "☆*：(⌒▽⌒*)", category: "cute", tags: ["cute", "happy", "星星"], addedAt: "2026-12-26", safe: false },
-  { id: "cute-flower-love", text: "(◕‿◕✿)♡", category: "cute", tags: ["cute", "love", "愛心"], addedAt: "2026-12-26", safe: false },
+  { id: "cute-flower-love", text: "(◕‿◕✿)♡", category: "cute", tags: ["cute", "love", "愛心", "coquette"], addedAt: "2026-12-26", safe: false },
   { id: "cute-soft-wave", text: "(´｡• ᵕ •｡`)ノ", category: "cute", tags: ["cute", "打招呼", "揮手"], addedAt: "2026-12-26", safe: false },
   { id: "cute-moon-star", text: "(☾‿☾)☆", category: "cute", tags: ["cute", "星星"], addedAt: "2026-12-26", safe: false },
   { id: "cute-small-love", text: "(•ө•)♡ノ", category: "cute", tags: ["cute", "love", "愛心", "揮手"], addedAt: "2026-12-26", safe: false },
   { id: "cute-spark-heart", text: "✧(•‿•)✧♡", category: "cute", tags: ["cute", "love", "星星", "愛心"], addedAt: "2026-12-26", safe: false },
-  { id: "cute-blush-star", text: "(｡•́‿•̀｡)☆", category: "cute", tags: ["cute", "害羞", "星星"], addedAt: "2026-12-26", safe: false },
+  { id: "cute-blush-star", text: "(｡•́‿•̀｡)☆", category: "cute", tags: ["cute", "害羞", "星星", "shy"], addedAt: "2026-12-26", safe: false },
 
   // Jirai extras
   { id: "jirai-hello", text: "✞(´；ω；｀)ノ", category: "jirai", tags: ["jirai", "sad", "地雷系", "打招呼", "揮手"], addedAt: "2026-12-26", safe: false },
-  { id: "jirai-hug", text: "✞(つ；ω；)つ", category: "jirai", tags: ["jirai", "sad", "地雷系", "擁抱"], addedAt: "2026-12-26", safe: false },
-  { id: "jirai-sleep", text: "✞(´-ω-`)zzZ", category: "jirai", tags: ["jirai", "地雷系", "想睡"], addedAt: "2026-12-26", safe: false },
-  { id: "jirai-shy", text: "♡̶(⁄ ⁄•⁄ω⁄•⁄ ⁄)♡̶", category: "jirai", tags: ["jirai", "地雷系", "害羞", "愛心"], addedAt: "2026-12-26", safe: false },
+  { id: "jirai-hug", text: "✞(つ；ω；)つ", category: "jirai", tags: ["jirai", "sad", "地雷系", "擁抱", "hug"], addedAt: "2026-12-26", safe: false },
+  { id: "jirai-sleep", text: "✞(´-ω-`)zzZ", category: "jirai", tags: ["jirai", "地雷系", "想睡", "sleepy"], addedAt: "2026-12-26", safe: false },
+  { id: "jirai-shy", text: "♡̶(⁄ ⁄•⁄ω⁄•⁄ ⁄)♡̶", category: "jirai", tags: ["jirai", "地雷系", "害羞", "愛心", "shy"], addedAt: "2026-12-26", safe: false },
   { id: "jirai-star", text: "✞(╥﹏╥)☆", category: "jirai", tags: ["jirai", "sad", "地雷系", "星星"], addedAt: "2026-12-26", safe: false },
-  { id: "jirai-ribbon-cross", text: "୨୧✞(´；ω；｀)✞୨୧", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-26", safe: false },
-  { id: "jirai-wing-cross", text: "ʚ✞(´；ω；｀)✞ɞ", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-26", safe: false },
+  { id: "jirai-ribbon-cross", text: "୨୧✞(´；ω；｀)✞୨୧", category: "jirai", tags: ["jirai", "sad", "地雷系", "coquette"], addedAt: "2026-12-26", safe: false },
+  { id: "jirai-wing-cross", text: "ʚ✞(´；ω；｀)✞ɞ", category: "jirai", tags: ["jirai", "sad", "地雷系", "coquette"], addedAt: "2026-12-26", safe: false },
   { id: "jirai-frame-heart", text: "꒰ঌ♡̶(´；ω；｀)♡̶໒꒱", category: "jirai", tags: ["jirai", "sad", "地雷系", "frame", "愛心"], addedAt: "2026-12-26", safe: false },
   { id: "jirai-dot-cross", text: "·̩͙✞(╥﹏╥)✞·̩͙", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-26", safe: false },
   { id: "jirai-small-cross", text: "✝︎(´；︵；｀)✝︎", category: "jirai", tags: ["jirai", "sad", "地雷系"], addedAt: "2026-12-26", safe: false },
@@ -294,24 +298,24 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
 
   // Ryousan extras
   { id: "ryousan-hello", text: "☆彡(^o^)ノ彡☆", category: "ryousan", tags: ["ryousan", "happy", "量產型", "打招呼", "揮手", "星星"], addedAt: "2026-12-26", safe: true },
-  { id: "ryousan-hug", text: "꒰ঌ(つ≧▽≦)つ໒꒱", category: "ryousan", tags: ["ryousan", "love", "量產型", "擁抱"], addedAt: "2026-12-26", safe: false },
-  { id: "ryousan-shy", text: "୨୧(⁄ ⁄•⁄ω⁄•⁄ ⁄)୨୧", category: "ryousan", tags: ["ryousan", "量產型", "害羞"], addedAt: "2026-12-26", safe: false },
-  { id: "ryousan-sleep", text: "☆彡(˘ω˘)zzZ彡☆", category: "ryousan", tags: ["ryousan", "量產型", "想睡", "星星"], addedAt: "2026-12-26", safe: false },
-  { id: "ryousan-surprise", text: "✧･ﾟ(゜o゜)･ﾟ✧", category: "ryousan", tags: ["ryousan", "量產型", "驚訝", "星星"], addedAt: "2026-12-26", safe: false },
+  { id: "ryousan-hug", text: "꒰ঌ(つ≧▽≦)つ໒꒱", category: "ryousan", tags: ["ryousan", "love", "量產型", "擁抱", "hug"], addedAt: "2026-12-26", safe: false },
+  { id: "ryousan-shy", text: "୨୧(⁄ ⁄•⁄ω⁄•⁄ ⁄)୨୧", category: "ryousan", tags: ["ryousan", "量產型", "害羞", "shy", "coquette"], addedAt: "2026-12-26", safe: false },
+  { id: "ryousan-sleep", text: "☆彡(˘ω˘)zzZ彡☆", category: "ryousan", tags: ["ryousan", "量產型", "想睡", "星星", "sleepy"], addedAt: "2026-12-26", safe: false },
+  { id: "ryousan-surprise", text: "✧･ﾟ(゜o゜)･ﾟ✧", category: "ryousan", tags: ["ryousan", "量產型", "驚訝", "星星", "surprised"], addedAt: "2026-12-26", safe: false },
   { id: "ryousan-love", text: "♡⃛(≧▽≦)♡⃛", category: "ryousan", tags: ["ryousan", "love", "量產型", "愛心"], addedAt: "2026-12-26", safe: false },
   { id: "ryousan-cat", text: "☆彡(=^・^=)彡☆", category: "ryousan", tags: ["ryousan", "cat", "量產型", "星星"], addedAt: "2026-12-26", safe: true },
   { id: "ryousan-bear", text: "꒰ঌʕ•ᴥ•ʔ໒꒱", category: "ryousan", tags: ["ryousan", "animal", "熊", "量產型"], addedAt: "2026-12-26", safe: false },
   { id: "ryousan-frame-star", text: "⋆｡˚꒰ঌ(★ω★)໒꒱˚｡⋆", category: "ryousan", tags: ["ryousan", "cute", "量產型", "frame", "星星"], addedAt: "2026-12-26", safe: false },
-  { id: "ryousan-ribbon-heart", text: "୨୧♡(´▽`)♡୨୧", category: "ryousan", tags: ["ryousan", "love", "量產型", "愛心"], addedAt: "2026-12-26", safe: false },
+  { id: "ryousan-ribbon-heart", text: "୨୧♡(´▽`)♡୨୧", category: "ryousan", tags: ["ryousan", "love", "量產型", "愛心", "coquette"], addedAt: "2026-12-26", safe: false },
   { id: "ryousan-bow-heart", text: "⋆｡°✩(♡˙︶˙♡)✩°｡⋆", category: "ryousan", tags: ["ryousan", "love", "量產型", "星星", "愛心"], addedAt: "2026-12-26", safe: false },
   { id: "ryousan-double-heart", text: "☆彡☆彡(♡μ_μ)☆彡☆彡", category: "ryousan", tags: ["ryousan", "love", "量產型", "星星", "愛心"], addedAt: "2026-12-26", safe: false },
 
   // Couple extras
   { id: "couple-hello", text: "(^_^)ノ♡(^_^)ノ", category: "couple", tags: ["couple", "love", "打招呼", "揮手", "愛心"], addedAt: "2026-12-26", safe: true },
-  { id: "couple-shy", text: "(*/ω＼*)人(*/ω＼*)", category: "couple", tags: ["couple", "love", "害羞"], addedAt: "2026-12-26", safe: true },
-  { id: "couple-sleep", text: "(´-ω-`)♡(´-ω-`)", category: "couple", tags: ["couple", "love", "想睡", "愛心"], addedAt: "2026-12-26", safe: true },
+  { id: "couple-shy", text: "(*/ω＼*)人(*/ω＼*)", category: "couple", tags: ["couple", "love", "害羞", "shy"], addedAt: "2026-12-26", safe: true },
+  { id: "couple-sleep", text: "(´-ω-`)♡(´-ω-`)", category: "couple", tags: ["couple", "love", "想睡", "愛心", "sleepy"], addedAt: "2026-12-26", safe: true },
   { id: "couple-star-two", text: "(★‿★)♡(★‿★)", category: "couple", tags: ["couple", "love", "星星", "愛心"], addedAt: "2026-12-26", safe: false },
-  { id: "couple-hug-two", text: "(つ≧▽≦)つ♡(つ≧▽≦)つ", category: "couple", tags: ["couple", "love", "擁抱", "愛心"], addedAt: "2026-12-26", safe: false },
+  { id: "couple-hug-two", text: "(つ≧▽≦)つ♡(つ≧▽≦)つ", category: "couple", tags: ["couple", "love", "擁抱", "愛心", "hug"], addedAt: "2026-12-26", safe: false },
   { id: "couple-cat", text: "(=^・^=)♡(=^・^=)", category: "couple", tags: ["couple", "cat", "love", "愛心"], addedAt: "2026-12-26", safe: true },
   { id: "couple-bear", text: "ʕ•ᴥ•ʔ♡ʕ•ᴥ•ʔ", category: "couple", tags: ["couple", "animal", "熊", "愛心"], addedAt: "2026-12-26", safe: false },
   { id: "couple-valentine", text: "♡(´∀`)♡(´∀`)♡", category: "couple", tags: ["couple", "love", "情人節", "愛心"], addedAt: "2026-12-26", safe: true },
@@ -345,7 +349,14 @@ export const PRESET_KAOMOJI: PresetKaomoji[] = [
   { id: "frame-music", text: "♪ ___ ♪", category: "frame", tags: ["frame", "姓名", "框"], addedAt: "2026-12-26", safe: true },
   { id: "frame-wave", text: "～ ___ ～", category: "frame", tags: ["frame", "姓名", "框"], addedAt: "2026-12-26", safe: true },
   { id: "frame-dot-heart", text: "・:*:・♡ ___ ♡・:*:・", category: "frame", tags: ["frame", "love", "姓名", "框", "愛心"], addedAt: "2026-12-26", safe: true },
-  { id: "frame-soft-star", text: "ʚ ✧ ___ ✧ ɞ", category: "frame", tags: ["frame", "姓名", "裝飾", "框", "星星"], addedAt: "2026-12-26", safe: false },
+  { id: "frame-soft-star", text: "ʚ ✧ ___ ✧ ɞ", category: "frame", tags: ["frame", "姓名", "裝飾", "框", "星星", "coquette"], addedAt: "2026-12-26", safe: false },
+];
+
+// 合併原始收錄與第一階段擴充
+export const PRESET_KAOMOJI: PresetKaomoji[] = [
+  ...PRESET_KAOMOJI_BASE,
+  ...PRESET_KAOMOJI_EXTRA,
+  ...PRESET_KAOMOJI_EXTRA_FILL,
 ];
 
 // 探索牆混排順序：定番、特殊組合、節慶、風格與姓名框交錯出現
@@ -402,6 +413,14 @@ export const EXPLORE_PRESET_IDS = [
   "ryousan-frame",
   "animal-bear-love",
   "cute-hands",
+  "happy-soft-modern",
+  "cute-modern",
+  "cat-modern",
+  "animal-bunny-soft",
+  "coquette-soft",
+  "love-soft-modern",
+  "sad-cry-soft",
+  "ryousan-fill-soft",
 ] as const;
 
 // 取出工作台快速模板

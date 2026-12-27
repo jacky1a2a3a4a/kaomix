@@ -1,6 +1,16 @@
 export type Locale = "en" | "zh-tw" | "ja" | "es";
 
-export type PartCategory = "frame" | "eyes" | "mouth" | "arms" | "decor";
+export type PartCategory =
+  | "frame"
+  | "ears"
+  | "eyes"
+  | "cheeks"
+  | "mouth"
+  | "arms"
+  | "decor"
+  | "effect"
+  | "symbol"
+  | "object";
 
 export type PresetCategory =
   | "happy"
@@ -8,14 +18,19 @@ export type PresetCategory =
   | "angry"
   | "love"
   | "shrug"
+  | "shy"
+  | "surprised"
+  | "sleepy"
   | "cat"
   | "animal"
   | "cute"
   | "jirai"
   | "ryousan"
+  | "coquette"
   | "couple"
   | "festival"
-  | "frame";
+  | "frame"
+  | "hug";
 
 export type CategoryGroupId = "mood" | "character" | "style" | "usage";
 
@@ -41,5 +56,5 @@ export type PresetKaomoji = {
   tags: string[];
   safe: boolean;
   addedAt: string; // 收錄日期，供首頁「最新」排序
-  isTemplate?: boolean; // true 代表可出現在零件區的「模板」分頁
+  isTemplate?: boolean; // true 代表可當空白畫布 placeholder，且不列入最新
 };

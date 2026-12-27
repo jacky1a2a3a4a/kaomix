@@ -104,14 +104,6 @@ const HomeStudio = (props: HomeStudioProps) => {
     onDrop: handleCanvasDrop,
   });
 
-  // 模板開始按下，準備拖移放入畫布
-  const handleTemplatePointerDown = (
-    text: string,
-    event: PointerEvent<HTMLButtonElement>,
-  ) => {
-    drag.bindSource({ kind: "template", text, label: text }).onPointerDown(event);
-  };
-
   // 零件開始按下，準備短按或拖移
   const handlePartPointerDown = (
     part: KaomojiPart,
@@ -152,7 +144,6 @@ const HomeStudio = (props: HomeStudioProps) => {
         onToggleSave={handleToggleSave}
         onCanvasApiChange={handleCanvasApiChange}
         onPartPointerDown={handlePartPointerDown}
-        onTemplatePointerDown={handleTemplatePointerDown}
         consumeDragClick={drag.consumeClickSuppression}
       />
 

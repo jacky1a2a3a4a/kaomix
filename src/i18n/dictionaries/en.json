@@ -68,12 +68,16 @@
     "keyboard": "Keyboard",
     "keyboardDone": "Done",
     "tabs": {
-      "template": "模板",
       "frame": "Frame",
+      "ears": "Ears",
       "eyes": "Eyes",
+      "cheeks": "Cheeks",
       "mouth": "Mouth",
       "arms": "Arms",
-      "decor": "Decor"
+      "decor": "Decor",
+      "effect": "Effect",
+      "symbol": "Symbol",
+      "object": "Object"
     },
     "templates": {
       "round": "Round",
@@ -104,8 +108,13 @@
     "couple": "Couple",
     "shrug": "Shrug",
     "love": "Love",
+    "shy": "害羞",
+    "surprised": "驚訝",
+    "sleepy": "想睡",
     "festival": "節慶",
-    "frame": "姓名框"
+    "frame": "姓名框",
+    "coquette": "甜妹風",
+    "hug": "擁抱"
   },
   "categoryGroups": {
     "mood": "情緒",

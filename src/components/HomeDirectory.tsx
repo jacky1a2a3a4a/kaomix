@@ -25,7 +25,7 @@ import { getSimilarPresets } from "@/lib/similar-kaomoji";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale, PresetCategory, PresetKaomoji } from "@/types/kaomoji";
 
-const SEARCH_PAGE_SIZE = 48;
+const LIST_PAGE_SIZE = 48;
 
 type HomeDirectoryProps = {
   locale: Locale;
@@ -41,7 +41,7 @@ type HomeDirectoryProps = {
 const HomeDirectory = (props: HomeDirectoryProps) => {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryNavCurrent>("all");
-  const [searchVisibleCount, setSearchVisibleCount] = useState(SEARCH_PAGE_SIZE);
+  const [listVisibleCount, setListVisibleCount] = useState(LIST_PAGE_SIZE);
   const similar = useSimilarBrowse({ offsetForCanvas: true });
   const copied = useCopiedFeedback<string>();
   const searching = query.trim().length > 0;
@@ -55,28 +55,38 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
     }
 
     if (searching) {
-      return searchResults.slice(0, searchVisibleCount);
+      return searchResults.slice(0, listVisibleCount);
     }
 
     if (category === "all") {
       return [];
     }
 
-    return props.presets.filter((preset) => presetInCategory(preset, category));
+    return props.presets
+      .filter((preset) => presetInCategory(preset, category))
+      .slice(0, listVisibleCount);
   }, [
     category,
+    listVisibleCount,
     props.presets,
     searchResults,
-    searchVisibleCount,
     searching,
     similar.similarSource,
   ]);
+  const categoryResults = useMemo(() => {
+    if (searching || category === "all" || similar.similarSource) {
+      return [];
+    }
+
+    return props.presets.filter((preset) => presetInCategory(preset, category));
+  }, [category, props.presets, searching, similar.similarSource]);
   const showOverviewSections =
     category === "all" && !searching && !similar.similarSource;
-  const hasMoreSearchResults =
-    searching &&
+  const hasMoreResults =
     !similar.similarSource &&
-    searchResults.length > searchVisibleCount;
+    (searching
+      ? searchResults.length > listVisibleCount
+      : category !== "all" && categoryResults.length > listVisibleCount);
   const currentTag = searching ? "all" : category;
   const similarBackLabel = searching
     ? getSimilarBackLabel(props.dictionary, props.dictionary.home.similarBackSearch)
@@ -107,7 +117,7 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
   // 更新搜尋關鍵字，並離開相似結果
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    setSearchVisibleCount(SEARCH_PAGE_SIZE);
+    setListVisibleCount(LIST_PAGE_SIZE);
     similar.backToList();
   };
 
@@ -115,6 +125,7 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
   const handleCategoryChange = (nextCategory: CategoryNavCurrent) => {
     setCategory(nextCategory);
     setQuery("");
+    setListVisibleCount(LIST_PAGE_SIZE);
     similar.backToList();
   };
 
@@ -128,9 +139,9 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
     similar.showSimilar(preset);
   };
 
-  // 搜尋結果再多顯示一批
-  const handleShowMoreSearch = () => {
-    setSearchVisibleCount((count) => count + SEARCH_PAGE_SIZE);
+  // 搜尋或分類列表再多顯示一批
+  const handleShowMore = () => {
+    setListVisibleCount((count) => count + LIST_PAGE_SIZE);
   };
 
   return (
@@ -183,10 +194,10 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
             onSimilar={handleShowSimilar}
             onItemPointerDown={props.onItemPointerDown}
           />
-          {hasMoreSearchResults ? (
+          {hasMoreResults ? (
             <button
               type="button"
-              onClick={handleShowMoreSearch}
+              onClick={handleShowMore}
               className="mt-4 min-h-11 border border-neutral-400 px-3 text-sm"
             >
               {props.dictionary.directory.showMore}

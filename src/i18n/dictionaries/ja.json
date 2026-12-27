@@ -59,12 +59,16 @@
     "keyboard": "キーボード入力",
     "keyboardDone": "完了",
     "tabs": {
-      "template": "模板",
       "frame": "枠",
+      "ears": "耳朵",
       "eyes": "目",
+      "cheeks": "臉頰",
       "mouth": "口",
       "arms": "手",
-      "decor": "装飾"
+      "decor": "装飾",
+      "effect": "效果",
+      "symbol": "符號",
+      "object": "物件"
     },
     "templates": {
       "round": "丸顔",
@@ -95,8 +99,13 @@
     "couple": "カップル",
     "shrug": "shrug",
     "love": "好き",
+    "shy": "害羞",
+    "surprised": "驚訝",
+    "sleepy": "想睡",
     "festival": "節慶",
-    "frame": "姓名框"
+    "frame": "姓名框",
+    "coquette": "甜妹風",
+    "hug": "擁抱"
   },
   "categoryGroups": {
     "mood": "情緒",

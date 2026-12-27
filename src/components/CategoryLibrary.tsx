@@ -1,7 +1,7 @@
 "use client";
 
 // React
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 // Components
 import CategoryDirectory from "@/components/CategoryDirectory";
@@ -29,7 +29,7 @@ import { prependUnique, STORAGE_KEYS, TRAY_LIMIT } from "@/lib/storage";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale, PresetCategory, PresetKaomoji } from "@/types/kaomoji";
 
-const SEARCH_PAGE_SIZE = 48;
+const LIST_PAGE_SIZE = 48;
 
 type CategoryLibraryProps = {
   locale: Locale;
@@ -44,7 +44,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
   const [favorites, setFavorites] = useStoredList(STORAGE_KEYS.favorites);
   const [tray, setTray] = useStoredList(STORAGE_KEYS.tray);
   const [query, setQuery] = useState("");
-  const [searchVisibleCount, setSearchVisibleCount] = useState(SEARCH_PAGE_SIZE);
+  const [listVisibleCount, setListVisibleCount] = useState(LIST_PAGE_SIZE);
   const similar = useSimilarBrowse();
   const copied = useCopiedFeedback<string>();
   const searching = query.trim().length > 0;
@@ -59,15 +59,15 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
     }
 
     if (searching) {
-      return searchResults.slice(0, searchVisibleCount);
+      return searchResults.slice(0, listVisibleCount);
     }
 
-    return props.presets;
+    return props.presets.slice(0, listVisibleCount);
   }, [
+    listVisibleCount,
     props.allPresets,
     props.presets,
     searchResults,
-    searchVisibleCount,
     searching,
     similar.similarSource,
   ]);
@@ -91,10 +91,11 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
       : getSimilarBackLabel(props.dictionary, props.dictionary.categories.all);
   const showOverviewSections =
     isOverview && !searching && !similar.similarSource;
-  const hasMoreSearchResults =
-    searching &&
+  const hasMoreResults =
     !similar.similarSource &&
-    searchResults.length > searchVisibleCount;
+    (searching
+      ? searchResults.length > listVisibleCount
+      : Boolean(props.category) && props.presets.length > listVisibleCount);
 
   // 從收藏夾移除一筆
   const handleRemoveFavorite = (text: string) => {
@@ -121,7 +122,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
   // 更新搜尋關鍵字，並離開相似結果
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    setSearchVisibleCount(SEARCH_PAGE_SIZE);
+    setListVisibleCount(LIST_PAGE_SIZE);
     similar.backToList();
   };
 
@@ -130,10 +131,15 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
     similar.showSimilar(preset);
   };
 
-  // 搜尋結果再多顯示一批
-  const handleShowMoreSearch = () => {
-    setSearchVisibleCount((count) => count + SEARCH_PAGE_SIZE);
+  // 搜尋或分類列表再多顯示一批
+  const handleShowMore = () => {
+    setListVisibleCount((count) => count + LIST_PAGE_SIZE);
   };
+
+  // 換分類時回到第一批卡片
+  useEffect(() => {
+    setListVisibleCount(LIST_PAGE_SIZE);
+  }, [props.category]);
 
   return (
     <main className="flex flex-col gap-4">
@@ -202,10 +208,10 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
               onCopy={handleCardClick}
               onSimilar={handleShowSimilar}
             />
-            {hasMoreSearchResults ? (
+            {hasMoreResults ? (
               <button
                 type="button"
-                onClick={handleShowMoreSearch}
+                onClick={handleShowMore}
                 className="mt-4 min-h-11 border border-neutral-400 px-3 text-sm"
               >
                 {props.dictionary.directory.showMore}

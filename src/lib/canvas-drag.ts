@@ -7,8 +7,7 @@ export const DRAG_HOLD_MS = 280;
 export type CanvasDragPayload =
   | { kind: "part"; part: KaomojiPart; label: string }
   | { kind: "tray"; text: string; label: string }
-  | { kind: "wall"; text: string; label: string }
-  | { kind: "template"; text: string; label: string };
+  | { kind: "wall"; text: string; label: string };
 
 export type CanvasDropPreview = {
   cursorPos: number;

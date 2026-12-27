@@ -66,7 +66,7 @@ const StagingTray = (props: StagingTrayProps) => {
           {props.dictionary.home.trayEmpty}
         </div>
       ) : (
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="mt-4 flex flex-wrap justify-center gap-2">
           {props.items.map((item) => {
             const copiedActive = copied.isActive(item);
 

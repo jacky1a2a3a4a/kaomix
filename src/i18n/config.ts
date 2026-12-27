@@ -9,7 +9,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const KAOMOJI_CATEGORY_GROUPS = [
   {
     id: "mood",
-    categories: ["happy", "sad", "angry", "love", "shrug"],
+    categories: ["happy", "sad", "angry", "love", "shrug", "shy", "surprised", "sleepy"],
   },
   {
     id: "character",
@@ -17,11 +17,11 @@ export const KAOMOJI_CATEGORY_GROUPS = [
   },
   {
     id: "style",
-    categories: ["cute", "jirai", "ryousan"],
+    categories: ["cute", "jirai", "ryousan", "coquette"],
   },
   {
     id: "usage",
-    categories: ["couple", "festival", "frame"],
+    categories: ["couple", "festival", "frame", "hug"],
   },
 ] as const satisfies readonly {
   id: CategoryGroupId;

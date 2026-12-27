@@ -94,7 +94,7 @@ const DiscoveryWall = (props: DiscoveryWallProps) => {
           {props.dictionary.home.wallSimilarEmpty}
         </p>
       ) : (
-        <ul className="relative mt-4 flex flex-wrap gap-3">
+        <ul className="relative mt-4 flex flex-wrap justify-center gap-3">
           <AnimatePresence mode="popLayout">
             {visiblePresets.map((item) => {
               const copiedActive = copied.isActive(item.id);

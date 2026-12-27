@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顏文字自由拼貼產生器 & 一鍵複製",
-    "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供基礎模板、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
+    "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
     "savedTitle": "實驗成果 | KaoPop",
     "savedDescription": "查看你保存的實驗成果，資料保存在此裝置。",
     "aboutTitle": "關於 KaoPop",
@@ -68,12 +68,16 @@
     "keyboard": "鍵盤輸入",
     "keyboardDone": "完成",
     "tabs": {
-      "template": "模板",
       "frame": "臉框",
+      "ears": "耳朵",
       "eyes": "眼睛",
+      "cheeks": "臉頰",
       "mouth": "嘴巴",
       "arms": "手勢",
-      "decor": "裝飾"
+      "decor": "裝飾",
+      "effect": "效果",
+      "symbol": "符號",
+      "object": "物件"
     },
     "templates": {
       "round": "圓臉",
@@ -104,8 +108,13 @@
     "couple": "情侶",
     "shrug": "聳肩",
     "love": "愛心",
+    "shy": "害羞",
+    "surprised": "驚訝",
+    "sleepy": "想睡",
     "festival": "節慶",
-    "frame": "姓名框"
+    "frame": "姓名框",
+    "coquette": "甜妹風",
+    "hug": "擁抱"
   },
   "categoryGroups": {
     "mood": "情緒",
@@ -142,7 +151,7 @@
   },
   "about": {
     "title": "關於 KaoPop",
-    "intro": "KaoPop 是免費的顏文字混搭工作室與分類目錄。你可以從模板起手、在實驗台任意位置插入零件、把喜歡的字暫存在培養皿，並直接複製分享，無需登入。",
+    "intro": "KaoPop 是免費的顏文字混搭工作室與分類目錄。你可以在實驗台任意位置插入零件、把喜歡的字暫存在培養皿，並直接複製分享，無需登入。",
     "compatTitle": "跨平台字元說明",
     "compatBody": "部分 Unicode 字元在某些裝置上可能顯示成方框。後續步驟會標示較高風險的零件。",
     "privacyTitle": "隱私權政策",

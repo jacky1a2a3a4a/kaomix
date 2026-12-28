@@ -77,18 +77,6 @@ const CANVAS_ICON_BUTTON_CLASS =
 const COPIED_MS = 1600;
 const DESKTOP_CANVAS_QUERY = "(min-width: 768px)";
 
-// 訂閱瀏覽器上一頁／下一頁造成的網址變化
-const subscribeToLocation = (onStoreChange: () => void) => {
-  window.addEventListener("popstate", onStoreChange);
-  return () => window.removeEventListener("popstate", onStoreChange);
-};
-
-// 讀取分享參數 ?k=
-const getSharedKaomoji = () => new URLSearchParams(window.location.search).get("k");
-
-// 伺服器端沒有網址參數
-const getServerSharedKaomoji = () => null;
-
 type CanvasSnapshot = {
   text: string;
   cursorPos: number;
@@ -137,7 +125,7 @@ const renderCanvasText = (
   );
 };
 
-// 雙軌混合工作台：游標插入、複製與 URL 還原
+// 雙軌混合工作台：游標插入與複製
 const RemixCanvas = (props: RemixCanvasProps) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
@@ -158,11 +146,6 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     applyTextDrop: () => undefined,
   });
 
-  const sharedFromUrl = useSyncExternalStore(
-    subscribeToLocation,
-    getSharedKaomoji,
-    getServerSharedKaomoji,
-  );
   const [edited, setEdited] = useState<CanvasSnapshot | null>(null);
   const [activeTab, setActiveTab] = useState<PartCategory>("frame");
   const [canvasPlaceholder, setCanvasPlaceholder] = useState(
@@ -179,7 +162,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     () => true,
   );
 
-  const text = edited?.text ?? sharedFromUrl ?? "";
+  const text = edited?.text ?? "";
   const cursorPos = edited?.cursorPos ?? text.length;
   const visibleParts = props.parts.filter((part) => part.category === activeTab);
   const onCanvasTextChange = props.onCanvasTextChange;

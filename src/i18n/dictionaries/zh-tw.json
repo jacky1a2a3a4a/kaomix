@@ -3,8 +3,6 @@
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顏文字自由拼貼產生器 & 一鍵複製",
     "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
-    "savedTitle": "實驗成果 | KaoPop",
-    "savedDescription": "查看你保存的實驗成果，資料保存在此裝置。",
     "aboutTitle": "關於 KaoPop",
     "aboutDescription": "了解 KaoPop 的使用方式、跨平台字元說明，以及本機儲存、廣告 Cookie 與技術紀錄相關的隱私權政策。",
     "categoryTitle": "{category}顏文字 | KaoPop",
@@ -14,7 +12,6 @@
   },
   "nav": {
     "home": "首頁",
-    "saved": "保存",
     "directory": "圖鑑",
     "about": "關於",
     "language": "語言"
@@ -51,11 +48,8 @@
   "canvas": {
     "copy": "複製",
     "paste": "貼上",
-    "copied": "已複製 ✓",
     "save": "保存",
     "saved": "已保存",
-    "shuffle": "隨機",
-    "share": "分享連結",
     "clear": "清空",
     "pinCanvas": "固定輔助實驗台",
     "unpinCanvas": "關閉固定",
@@ -79,21 +73,10 @@
       "symbol": "符號",
       "object": "物件"
     },
-    "templates": {
-      "round": "圓臉",
-      "cheer": "舉手",
-      "lie": "趴著",
-      "flip": "翻桌",
-      "cat": "貓咪",
-      "couple": "情侶"
-    },
     "unsafeHint": "此字元在部分裝置上可能顯示不完整"
   },
   "tray": {
-    "clear": "清空",
-    "insert": "插入游標處",
-    "replace": "替換實驗台",
-    "close": "關閉"
+    "clear": "清空"
   },
   "categories": {
     "all": "全部",
@@ -141,12 +124,8 @@
     "showMore": "顯示更多"
   },
   "saved": {
-    "title": "實驗成果",
     "favorites": "實驗成果",
-    "recent": "最近使用",
     "empty": "目前還沒有實驗成果。",
-    "emptyRecent": "目前還沒有最近使用。",
-    "load": "帶入實驗台",
     "remove": "刪除"
   },
   "about": {

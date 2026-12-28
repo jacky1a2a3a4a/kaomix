@@ -3,8 +3,6 @@
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | 顔文字メーカー（自由組み合わせ・コピペ）",
     "homeDescription": "スマホでも押しやすい顔文字ミックスツール。KaoPopではパーツ組み立て、片側への自由挿入、シャーレへの一時保存、クロスプラットフォーム注意表示付きのワンタップコピーができます。",
-    "savedTitle": "実験結果 | KaoPop",
-    "savedDescription": "保存した実験結果を確認できます。データはこの端末に保存されます。",
     "aboutTitle": "KaoPopについて",
     "aboutDescription": "KaoPopの使い方、クロスプラットフォーム文字の注意点、端末内保存・広告Cookie・技術記録に関するプライバシーポリシーを確認できます。",
     "categoryTitle": "{category}の顔文字 | KaoPop",
@@ -14,7 +12,6 @@
   },
   "nav": {
     "home": "ホーム",
-    "saved": "保存",
     "directory": "図鑑",
     "about": "について",
     "language": "言語"
@@ -51,11 +48,8 @@
   "canvas": {
     "copy": "コピー",
     "paste": "貼り付け",
-    "copied": "コピーしました ✓",
     "save": "保存",
     "saved": "保存済み",
-    "shuffle": "ランダム",
-    "share": "リンクを共有",
     "clear": "クリア",
     "pinCanvas": "補助実験台を固定",
     "unpinCanvas": "固定を解除",
@@ -65,8 +59,6 @@
     "cursorEnd": "末尾へ",
     "backspace": "削除",
     "undo": "元に戻す",
-    "insertSingle": "片側挿入",
-    "insertSymmetric": "対称ラップ",
     "keyboard": "キーボード入力",
     "keyboardDone": "完了",
     "tabs": {
@@ -81,21 +73,10 @@
       "symbol": "記号",
       "object": "オブジェクト"
     },
-    "templates": {
-      "round": "丸顔",
-      "cheer": "ばんざい",
-      "lie": "ねそべり",
-      "flip": "ちゃぶ台",
-      "cat": "猫",
-      "couple": "カップル"
-    },
     "unsafeHint": "この文字は一部の端末で欠けて表示されることがあります"
   },
   "tray": {
-    "clear": "クリア",
-    "insert": "カーソル位置に挿入",
-    "replace": "実験台を置換",
-    "close": "閉じる"
+    "clear": "クリア"
   },
   "categories": {
     "all": "すべて",
@@ -143,12 +124,8 @@
     "showMore": "さらに表示"
   },
   "saved": {
-    "title": "実験結果",
     "favorites": "実験結果",
-    "recent": "最近使った項目",
     "empty": "まだ実験結果はありません。",
-    "emptyRecent": "最近使った顔文字はまだありません。",
-    "load": "実験台に読み込む",
     "remove": "削除"
   },
   "about": {

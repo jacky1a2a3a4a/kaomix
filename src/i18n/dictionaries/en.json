@@ -3,8 +3,6 @@
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | Free Kaomoji Maker & Copy Paste",
     "homeDescription": "The easiest kaomoji mixer on mobile. KaoPop lets you assemble parts, insert characters on one side, stash finds in a tray, and copy with cross-platform safety hints.",
-    "savedTitle": "Lab Results | KaoPop",
-    "savedDescription": "View the kaomoji you saved. Data stays on this device.",
     "aboutTitle": "About KaoPop",
     "aboutDescription": "Learn how to use KaoPop, cross-platform character notes, and the privacy policy covering local storage, ad cookies, and technical logs.",
     "categoryTitle": "{category} Kaomoji | KaoPop",
@@ -14,7 +12,6 @@
   },
   "nav": {
     "home": "Home",
-    "saved": "Saved",
     "directory": "Directory",
     "about": "About",
     "language": "Language"
@@ -51,11 +48,8 @@
   "canvas": {
     "copy": "Copy",
     "paste": "Paste",
-    "copied": "Copied ✓",
     "save": "Save",
     "saved": "Saved",
-    "shuffle": "Shuffle",
-    "share": "Share URL",
     "clear": "Clear",
     "pinCanvas": "Pin helper lab",
     "unpinCanvas": "Unpin",
@@ -79,21 +73,10 @@
       "symbol": "Symbol",
       "object": "Object"
     },
-    "templates": {
-      "round": "Round",
-      "cheer": "Cheer",
-      "lie": "Lie down",
-      "flip": "Table flip",
-      "cat": "Cat",
-      "couple": "Couple"
-    },
     "unsafeHint": "This character may not display fully on some devices"
   },
   "tray": {
-    "clear": "Clear",
-    "insert": "Insert at cursor",
-    "replace": "Replace lab",
-    "close": "Close"
+    "clear": "Clear"
   },
   "categories": {
     "all": "All",
@@ -141,12 +124,8 @@
     "showMore": "Show more"
   },
   "saved": {
-    "title": "Lab Results",
     "favorites": "Lab Results",
-    "recent": "Recently used",
     "empty": "No lab results yet.",
-    "emptyRecent": "Nothing used recently.",
-    "load": "Load onto lab",
     "remove": "Remove"
   },
   "about": {

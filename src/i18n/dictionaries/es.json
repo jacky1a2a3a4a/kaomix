@@ -3,8 +3,6 @@
     "siteName": "KaoPop",
     "homeTitle": "KaoPop | Creador de Kaomoji Gratis y Copiar/Pegar",
     "homeDescription": "La herramienta de kaomoji más fácil de usar en el móvil. KaoPop permite armar piezas, insertar caracteres de un solo lado, guardarlos en una bandeja y copiar con avisos de compatibilidad.",
-    "savedTitle": "Resultados | KaoPop",
-    "savedDescription": "Consulta los kaomoji que guardaste. Los datos se quedan en este dispositivo.",
     "aboutTitle": "Acerca de KaoPop",
     "aboutDescription": "Conoce cómo usar KaoPop, las notas de caracteres multiplataforma y la política de privacidad sobre almacenamiento local, cookies de anuncios y registros técnicos.",
     "categoryTitle": "Kaomoji de {category} | KaoPop",
@@ -14,7 +12,6 @@
   },
   "nav": {
     "home": "Inicio",
-    "saved": "Guardados",
     "directory": "Directorio",
     "about": "Acerca de",
     "language": "Idioma"
@@ -51,11 +48,8 @@
   "canvas": {
     "copy": "Copiar",
     "paste": "Pegar",
-    "copied": "Copiado ✓",
     "save": "Guardar",
     "saved": "Guardado",
-    "shuffle": "Aleatorio",
-    "share": "Compartir enlace",
     "clear": "Limpiar",
     "pinCanvas": "Fijar laboratorio auxiliar",
     "unpinCanvas": "Quitar fijación",
@@ -65,8 +59,6 @@
     "cursorEnd": "Ir al final",
     "backspace": "Borrar",
     "undo": "Deshacer",
-    "insertSingle": "Inserción simple",
-    "insertSymmetric": "Envoltura simétrica",
     "keyboard": "Teclado",
     "keyboardDone": "Listo",
     "tabs": {
@@ -81,21 +73,10 @@
       "symbol": "Símbolo",
       "object": "Objeto"
     },
-    "templates": {
-      "round": "Cara redonda",
-      "cheer": "Brazos arriba",
-      "lie": "Tumbado",
-      "flip": "Mesa volteada",
-      "cat": "Gato",
-      "couple": "Pareja"
-    },
     "unsafeHint": "Este carácter puede no mostrarse completo en algunos dispositivos"
   },
   "tray": {
-    "clear": "Limpiar",
-    "insert": "Insertar en el cursor",
-    "replace": "Reemplazar laboratorio",
-    "close": "Cerrar"
+    "clear": "Limpiar"
   },
   "categories": {
     "all": "Todos",
@@ -143,12 +124,8 @@
     "showMore": "Mostrar más"
   },
   "saved": {
-    "title": "Resultados",
     "favorites": "Resultados",
-    "recent": "Usados recientemente",
     "empty": "Todavía no hay resultados.",
-    "emptyRecent": "Todavía no hay usos recientes.",
-    "load": "Cargar en el laboratorio",
     "remove": "Quitar"
   },
   "about": {

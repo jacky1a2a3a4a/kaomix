@@ -23,9 +23,16 @@ const SiteHeader = (props: SiteHeaderProps) => (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <Link
           href={getLocalizedPath(props.locale)}
-          className="text-xl font-semibold text-neutral-900 sm:text-lg"
+          aria-label={props.dictionary.meta.siteName}
+          className="inline-flex min-h-11 items-center"
         >
-          {props.dictionary.meta.siteName}
+          <img
+            src="/brand/kaopop-lockup.svg"
+            alt=""
+            width={164}
+            height={32}
+            className="h-8 w-auto"
+          />
         </Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link

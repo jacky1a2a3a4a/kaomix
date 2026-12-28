@@ -1,4 +1,5 @@
 // Next.js
+import Image from "next/image";
 import Link from "next/link";
 
 // Components
@@ -26,12 +27,14 @@ const SiteHeader = (props: SiteHeaderProps) => (
           aria-label={props.dictionary.meta.siteName}
           className="inline-flex min-h-11 items-center"
         >
-          <img
+          <Image
             src="/brand/kaopop-lockup.svg"
             alt=""
             width={164}
             height={32}
             className="h-8 w-auto"
+            loading="eager"
+            unoptimized
           />
         </Link>
         <nav className="flex items-center gap-3 text-sm">

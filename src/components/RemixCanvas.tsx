@@ -77,6 +77,22 @@ const CANVAS_ICON_BUTTON_CLASS =
 const COPIED_MS = 1600;
 const DESKTOP_CANVAS_QUERY = "(min-width: 768px)";
 
+// placeholder 只在客戶端讀一次，不訂閱後續變化
+const subscribeToCanvasPlaceholder = () => () => undefined;
+
+// 從模板中隨機挑一組空白畫布提示
+const pickCanvasPlaceholder = (
+  templates: PresetKaomoji[],
+  fallback: string,
+) => {
+  if (templates.length === 0) {
+    return fallback;
+  }
+
+  const index = Math.floor(Math.random() * templates.length);
+  return templates[index]?.text ?? fallback;
+};
+
 type CanvasSnapshot = {
   text: string;
   cursorPos: number;
@@ -146,10 +162,24 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     applyTextDrop: () => undefined,
   });
 
+  const canvasPlaceholderRef = useRef<string | null>(null);
   const [edited, setEdited] = useState<CanvasSnapshot | null>(null);
   const [activeTab, setActiveTab] = useState<PartCategory>("frame");
-  const [canvasPlaceholder, setCanvasPlaceholder] = useState(
-    props.templates[0]?.text ?? props.dictionary.home.canvasPlaceholder,
+  const canvasPlaceholderFallback =
+    props.templates[0]?.text ?? props.dictionary.home.canvasPlaceholder;
+  const canvasPlaceholder = useSyncExternalStore(
+    subscribeToCanvasPlaceholder,
+    () => {
+      if (canvasPlaceholderRef.current == null) {
+        canvasPlaceholderRef.current = pickCanvasPlaceholder(
+          props.templates,
+          props.dictionary.home.canvasPlaceholder,
+        );
+      }
+
+      return canvasPlaceholderRef.current ?? canvasPlaceholderFallback;
+    },
+    () => canvasPlaceholderFallback,
   );
   const [history, setHistory] = useState<CanvasSnapshot[]>([]);
   const [copied, setCopied] = useState(false);
@@ -417,19 +447,6 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   useEffect(() => {
     onCanvasTextChange?.(text);
   }, [onCanvasTextChange, text]);
-
-  // 空白畫布從模板中隨機挑一個當 placeholder
-  useEffect(() => {
-    if (props.templates.length === 0) {
-      setCanvasPlaceholder(props.dictionary.home.canvasPlaceholder);
-      return;
-    }
-
-    const index = Math.floor(Math.random() * props.templates.length);
-    setCanvasPlaceholder(
-      props.templates[index]?.text ?? props.dictionary.home.canvasPlaceholder,
-    );
-  }, [props.dictionary.home.canvasPlaceholder, props.templates]);
 
   // 依內容與可視寬度調整桌機畫布高度，避免空白列或裁切
   useLayoutEffect(() => {

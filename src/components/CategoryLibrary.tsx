@@ -1,7 +1,7 @@
 "use client";
 
 // React
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 // Components
 import CategoryDirectory from "@/components/CategoryDirectory";
@@ -45,10 +45,17 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
   const [tray, setTray] = useStoredList(STORAGE_KEYS.tray);
   const [query, setQuery] = useState("");
   const [listVisibleCount, setListVisibleCount] = useState(LIST_PAGE_SIZE);
+  const [visibleCountCategory, setVisibleCountCategory] = useState(props.category);
   const similar = useSimilarBrowse();
   const copied = useCopiedFeedback<string>();
   const searching = query.trim().length > 0;
   const isOverview = !props.category;
+
+  // 換分類時回到第一批卡片
+  if (visibleCountCategory !== props.category) {
+    setVisibleCountCategory(props.category);
+    setListVisibleCount(LIST_PAGE_SIZE);
+  }
   const searchResults = useMemo(
     () => matchPresets(props.allPresets, props.dictionary, query),
     [props.allPresets, props.dictionary, query],
@@ -138,11 +145,6 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
   const handleShowMore = () => {
     setListVisibleCount((count) => count + LIST_PAGE_SIZE);
   };
-
-  // 換分類時回到第一批卡片
-  useEffect(() => {
-    setListVisibleCount(LIST_PAGE_SIZE);
-  }, [props.category]);
 
   return (
     <main className="flex flex-col gap-4">

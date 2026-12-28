@@ -1,9 +1,9 @@
-# KaoPop 規格
+# KaoMix 規格
 
 這份文件以目前畫面與實作為準。視覺尺寸、字級與間距見 [`design.md`](./design.md)。多語系文案調整見 [`i18n.md`](./i18n.md)。
 
-- **品牌**：KaoPop
-- **網域**：`https://kaopop.app`
+- **品牌**：KaoMix
+- **網域**：`https://kaomix.com`
 - **定位**：手機也好操作的顏文字混搭工作室與圖鑑。使用者可從零件拼出獨創顏文字，也能在探索牆、圖鑑裡複製、看相似結果，並把喜歡的內容留在本機。
 - **變現**：Google AdSense（低干擾版位）。廣告尚未接通，首頁目前不顯示預留框。
 - **技術原則**：純前端、靜態生成，資料存在瀏覽器，不靠後端資料庫。
@@ -60,16 +60,16 @@ Sitemap 收錄首頁、圖鑑總覽、關於頁與全部分類頁。
 
 每頁輸出 title、description、canonical、hreflang，以及社群預覽圖 `/kaopop-og.png`（1200×630）：
 
-- `en`：`https://kaopop.app/en/...`
-- `zh-Hant-TW`：`https://kaopop.app/zh-tw/...`
-- `ja`：`https://kaopop.app/ja/...`
-- `es`：`https://kaopop.app/es/...`
-- `x-default`：`https://kaopop.app/en/...`
+- `en`：`https://kaomix.com/en/...`
+- `zh-Hant-TW`：`https://kaomix.com/zh-tw/...`
+- `ja`：`https://kaomix.com/ja/...`
+- `es`：`https://kaomix.com/es/...`
+- `x-default`：`https://kaomix.com/en/...`
 
 目前繁中首頁 metadata：
 
-- title：`KaoPop | 顏文字自由拼貼產生器 & 一鍵複製`
-- description：`手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。`
+- title：`KaoMix | 顏文字自由拼貼產生器 & 一鍵複製`
+- description：`手機最好點的顏文字自由拼貼與混搭工具！KaoMix 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。`
 
 ## 3. 全站骨架
 

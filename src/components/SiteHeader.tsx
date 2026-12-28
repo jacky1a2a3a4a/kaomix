@@ -28,10 +28,10 @@ const SiteHeader = (props: SiteHeaderProps) => (
           className="inline-flex min-h-11 items-center"
         >
           <Image
-            src="/brand/kaopop-lockup.svg"
+            src="/brand/lockup.svg"
             alt=""
-            width={164}
-            height={32}
+            width={683}
+            height={137}
             className="h-8 w-auto"
             loading="eager"
             unoptimized

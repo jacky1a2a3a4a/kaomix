@@ -1,13 +1,13 @@
 {
   "meta": {
-    "siteName": "KaoPop",
-    "homeTitle": "KaoPop | Creador de Kaomoji Gratis y Copiar/Pegar",
-    "homeDescription": "La herramienta de kaomoji más fácil de usar en el móvil. KaoPop permite armar piezas, insertar caracteres de un solo lado, guardarlos en una bandeja y copiar con avisos de compatibilidad.",
-    "aboutTitle": "Acerca de KaoPop",
-    "aboutDescription": "Conoce cómo usar KaoPop, las notas de caracteres multiplataforma y la política de privacidad sobre almacenamiento local, cookies de anuncios y registros técnicos.",
-    "categoryTitle": "Kaomoji de {category} | KaoPop",
-    "categoryDescription": "Copia kaomoji de {category} con un toque, o cárgalos en el laboratorio de KaoPop para mezclarlos.",
-    "directoryTitle": "Directorio de kaomoji | KaoPop",
+    "siteName": "KaoMix",
+    "homeTitle": "KaoMix | Creador de Kaomoji Gratis y Copiar/Pegar",
+    "homeDescription": "La herramienta de kaomoji más fácil de usar en el móvil. KaoMix permite armar piezas, insertar caracteres de un solo lado, guardarlos en una bandeja y copiar con avisos de compatibilidad.",
+    "aboutTitle": "Acerca de KaoMix",
+    "aboutDescription": "Conoce cómo usar KaoMix, las notas de caracteres multiplataforma y la política de privacidad sobre almacenamiento local, cookies de anuncios y registros técnicos.",
+    "categoryTitle": "Kaomoji de {category} | KaoMix",
+    "categoryDescription": "Copia kaomoji de {category} con un toque, o cárgalos en el laboratorio de KaoMix para mezclarlos.",
+    "directoryTitle": "Directorio de kaomoji | KaoMix",
     "directoryDescription": "Busca o recorre kaomoji por categoría, y consulta tus resultados."
   },
   "nav": {
@@ -129,19 +129,19 @@
     "remove": "Quitar"
   },
   "about": {
-    "title": "Acerca de KaoPop",
-    "intro": "KaoPop es un estudio gratuito para mezclar kaomoji y un directorio. Puedes armar kaomoji originales con piezas en el laboratorio, copiar y ver resultados similares en Novedades, Explorar y el directorio, y guardar lo que te guste en este dispositivo. No hace falta registrarse.",
+    "title": "Acerca de KaoMix",
+    "intro": "KaoMix es un estudio gratuito para mezclar kaomoji y un directorio. Puedes armar kaomoji originales con piezas en el laboratorio, copiar y ver resultados similares en Novedades, Explorar y el directorio, y guardar lo que te guste en este dispositivo. No hace falta registrarse.",
     "usageTitle": "Cómo usarlo",
     "usageBody": "Toca una pieza en el laboratorio para insertarla en el cursor. También puedes arrastrar piezas, elementos de la bandeja o tarjetas de Novedades y Explorar al lienzo.\nDespués de copiar el lienzo, pégalo en otra app para compartirlo. Al tocar una tarjeta se copia y se añade a la bandeja, que guarda hasta 20 elementos.\nGuardar deja el lienzo actual en Resultados. El directorio permite recorrer por categoría o buscar kaomoji, categorías y etiquetas.",
     "compatTitle": "Caracteres multiplataforma",
-    "compatBody": "Algunos caracteres Unicode pueden verse como recuadros, glifos faltantes o anchos distintos en iOS, Android, Windows u otros dispositivos.\nUn punto pequeño en la esquina superior derecha de una pieza indica que ese carácter es menos estable entre plataformas. Aunque no haya punto, las fuentes del sistema pueden hacer que el mismo kaomoji se vea diferente.\nKaoPop no puede garantizar que todos los dispositivos muestren todos los kaomoji por completo. Si lo compartes con otra persona, revísalo en el dispositivo que suele usar.",
+    "compatBody": "Algunos caracteres Unicode pueden verse como recuadros, glifos faltantes o anchos distintos en iOS, Android, Windows u otros dispositivos.\nUn punto pequeño en la esquina superior derecha de una pieza indica que ese carácter es menos estable entre plataformas. Aunque no haya punto, las fuentes del sistema pueden hacer que el mismo kaomoji se vea diferente.\nKaoMix no puede garantizar que todos los dispositivos muestren todos los kaomoji por completo. Si lo compartes con otra persona, revísalo en el dispositivo que suele usar.",
     "privacyTitle": "Política de privacidad",
     "privacyUpdated": "Última actualización: 27 de diciembre de 2026",
-    "privacyIntro": "Esta política explica cómo KaoPop (https://kaopop.app) trata los datos relacionados con el uso de este sitio.",
+    "privacyIntro": "Esta política explica cómo KaoMix (https://kaomix.com) trata los datos relacionados con el uso de este sitio.",
     "privacySections": [
       {
         "title": "Recogida de datos y almacenamiento local",
-        "body": "KaoPop es un sitio de herramientas solo de frontend. No requiere cuenta y no recopila de forma activa tu nombre, correo electrónico u otros datos de identificación personal. Para conservar tu experiencia de uso, este sitio usa el almacenamiento local del navegador (localStorage) en tu dispositivo para guardar temporalmente el contenido de kaomoji, los elementos guardados y las preferencias de la interfaz. Estos datos permanecen solo en tu dispositivo, no se suben a un servidor y puedes borrarlos en cualquier momento desde la configuración del navegador."
+        "body": "KaoMix es un sitio de herramientas solo de frontend. No requiere cuenta y no recopila de forma activa tu nombre, correo electrónico u otros datos de identificación personal. Para conservar tu experiencia de uso, este sitio usa el almacenamiento local del navegador (localStorage) en tu dispositivo para guardar temporalmente el contenido de kaomoji, los elementos guardados y las preferencias de la interfaz. Estos datos permanecen solo en tu dispositivo, no se suben a un servidor y puedes borrarlos en cualquier momento desde la configuración del navegador."
       },
       {
         "title": "Anuncios y cookies",

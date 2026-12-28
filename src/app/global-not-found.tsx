@@ -5,7 +5,7 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Page not found | KaoPop",
+  title: "Page not found | KaoMix",
   description: "This page does not exist.",
 };
 

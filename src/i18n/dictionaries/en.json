@@ -1,13 +1,13 @@
 {
   "meta": {
-    "siteName": "KaoPop",
-    "homeTitle": "KaoPop | Free Kaomoji Maker & Copy Paste",
-    "homeDescription": "The easiest kaomoji mixer on mobile. KaoPop lets you assemble parts, insert characters on one side, stash finds in a tray, and copy with cross-platform safety hints.",
-    "aboutTitle": "About KaoPop",
-    "aboutDescription": "Learn how to use KaoPop, cross-platform character notes, and the privacy policy covering local storage, ad cookies, and technical logs.",
-    "categoryTitle": "{category} Kaomoji | KaoPop",
-    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoPop lab to remix.",
-    "directoryTitle": "Kaomoji Directory | KaoPop",
+    "siteName": "KaoMix",
+    "homeTitle": "KaoMix | Free Kaomoji Maker & Copy Paste",
+    "homeDescription": "The easiest kaomoji mixer on mobile. KaoMix lets you assemble parts, insert characters on one side, stash finds in a tray, and copy with cross-platform safety hints.",
+    "aboutTitle": "About KaoMix",
+    "aboutDescription": "Learn how to use KaoMix, cross-platform character notes, and the privacy policy covering local storage, ad cookies, and technical logs.",
+    "categoryTitle": "{category} Kaomoji | KaoMix",
+    "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoMix lab to remix.",
+    "directoryTitle": "Kaomoji Directory | KaoMix",
     "directoryDescription": "Search or browse kaomoji by category, and view your lab results."
   },
   "nav": {
@@ -129,19 +129,19 @@
     "remove": "Remove"
   },
   "about": {
-    "title": "About KaoPop",
-    "intro": "KaoPop is a free kaomoji remix studio and directory. You can assemble original kaomoji from parts on the lab, copy and view similar results in Latest, Discover, and the directory, and keep favorites on this device. No sign-up is required.",
+    "title": "About KaoMix",
+    "intro": "KaoMix is a free kaomoji remix studio and directory. You can assemble original kaomoji from parts on the lab, copy and view similar results in Latest, Discover, and the directory, and keep favorites on this device. No sign-up is required.",
     "usageTitle": "How to use",
     "usageBody": "Tap a part on the lab to insert it at the cursor. You can also drag parts, tray items, Latest cards, or Discover cards onto the canvas.\nAfter you copy the canvas, paste it into another app to share. Tapping a card copies it and adds it to the tray, which holds up to 20 items.\nSave keeps the current canvas in Lab Results. The directory lets you browse by category or search kaomoji, categories, and tags.",
     "compatTitle": "Cross-platform characters",
-    "compatBody": "Some Unicode characters may appear as tofu boxes, missing glyphs, or unexpected widths on iOS, Android, Windows, or other devices.\nA small dot in the top-right of a part means that character is less stable across platforms. Even without a dot, system fonts can still make the same kaomoji look different.\nKaoPop cannot guarantee that every device will display every kaomoji completely. If you share one with someone else, check it on the device they usually use.",
+    "compatBody": "Some Unicode characters may appear as tofu boxes, missing glyphs, or unexpected widths on iOS, Android, Windows, or other devices.\nA small dot in the top-right of a part means that character is less stable across platforms. Even without a dot, system fonts can still make the same kaomoji look different.\nKaoMix cannot guarantee that every device will display every kaomoji completely. If you share one with someone else, check it on the device they usually use.",
     "privacyTitle": "Privacy Policy",
     "privacyUpdated": "Last updated: December 27, 2026",
-    "privacyIntro": "This policy explains how KaoPop (https://kaopop.app) handles data related to your use of this site.",
+    "privacyIntro": "This policy explains how KaoMix (https://kaomix.com) handles data related to your use of this site.",
     "privacySections": [
       {
         "title": "Data collection and local storage",
-        "body": "KaoPop is a front-end tool site. It does not require an account and does not actively collect your name, email address, or other personally identifying information. To keep your experience, this site uses the browser's local storage (localStorage) on your device to temporarily store kaomoji content, saved items, and interface preferences. This data stays only on your device, is not uploaded to a server, and you can clear it at any time in your browser settings."
+        "body": "KaoMix is a front-end tool site. It does not require an account and does not actively collect your name, email address, or other personally identifying information. To keep your experience, this site uses the browser's local storage (localStorage) on your device to temporarily store kaomoji content, saved items, and interface preferences. This data stays only on your device, is not uploaded to a server, and you can clear it at any time in your browser settings."
       },
       {
         "title": "Ads and cookies",

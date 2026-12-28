@@ -1,13 +1,13 @@
 {
   "meta": {
-    "siteName": "KaoPop",
-    "homeTitle": "KaoPop | 顏文字自由拼貼產生器 & 一鍵複製",
-    "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoPop 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
-    "aboutTitle": "關於 KaoPop",
-    "aboutDescription": "了解 KaoPop 的使用方式、跨平台字元說明，以及本機儲存、廣告 Cookie 與技術紀錄相關的隱私權政策。",
-    "categoryTitle": "{category}顏文字 | KaoPop",
+    "siteName": "KaoMix",
+    "homeTitle": "KaoMix | 顏文字自由拼貼產生器 & 一鍵複製",
+    "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoMix 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
+    "aboutTitle": "關於 KaoMix",
+    "aboutDescription": "了解 KaoMix 的使用方式、跨平台字元說明，以及本機儲存、廣告 Cookie 與技術紀錄相關的隱私權政策。",
+    "categoryTitle": "{category}顏文字 | KaoMix",
     "categoryDescription": "一鍵複製{category}顏文字，並加入首頁培養皿。也可以查看相似結果。",
-    "directoryTitle": "顏文字圖鑑 | KaoPop",
+    "directoryTitle": "顏文字圖鑑 | KaoMix",
     "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看實驗成果。"
   },
   "nav": {
@@ -129,19 +129,19 @@
     "remove": "刪除"
   },
   "about": {
-    "title": "關於 KaoPop",
-    "intro": "KaoPop 是免費的顏文字混搭工作室與圖鑑。你可以在實驗台用零件拼出獨創顏文字，也能在最新、探索與圖鑑裡複製、查看相似結果，並把喜歡的內容留在這台裝置。使用不需註冊或登入。",
+    "title": "關於 KaoMix",
+    "intro": "KaoMix 是免費的顏文字混搭工作室與圖鑑。你可以在實驗台用零件拼出獨創顏文字，也能在最新、探索與圖鑑裡複製、查看相似結果，並把喜歡的內容留在這台裝置。使用不需註冊或登入。",
     "usageTitle": "使用方式",
     "usageBody": "在實驗台點選零件，會插入目前游標；也可以把零件、培養皿、最新或探索卡片拖進畫布。\n複製畫布內容後，可貼到其他 App 分享。點卡片會複製，並加入培養皿；培養皿最多 20 筆。\n按保存可把目前畫布留在實驗成果。圖鑑可依分類瀏覽，或搜尋顏文字、分類與標籤。",
     "compatTitle": "跨平台字元說明",
-    "compatBody": "部分 Unicode 字元在 iOS、Android、Windows 或其他裝置上，可能顯示成方框、缺字，或寬度與預期不同。\n零件右上角的小點代表這個字元跨平台較不穩。即使沒有小點，也可能因系統字型不同而看起來不一樣。\nKaoPop 無法保證每個裝置都完整顯示所有顏文字。若要分享給他人，建議先在對方常用的裝置上看過效果。",
+    "compatBody": "部分 Unicode 字元在 iOS、Android、Windows 或其他裝置上，可能顯示成方框、缺字，或寬度與預期不同。\n零件右上角的小點代表這個字元跨平台較不穩。即使沒有小點，也可能因系統字型不同而看起來不一樣。\nKaoMix 無法保證每個裝置都完整顯示所有顏文字。若要分享給他人，建議先在對方常用的裝置上看過效果。",
     "privacyTitle": "隱私權政策",
     "privacyUpdated": "最後更新：2026 年 12 月 27 日",
-    "privacyIntro": "本政策說明 KaoPop（https://kaopop.app）如何處理與你使用本站相關的資料。",
+    "privacyIntro": "本政策說明 KaoMix（https://kaomix.com）如何處理與你使用本站相關的資料。",
     "privacySections": [
       {
         "title": "資料收集與本機儲存",
-        "body": "KaoPop 為純前端工具網站，無需註冊帳號，也不會主動收集你的姓名、電子郵件或其他個人識別資料。為了保留你的使用體驗，本站會透過瀏覽器的本機儲存空間（localStorage）在你的裝置上暫存顏文字內容、收藏項目與介面偏好設定。這些資料僅留存於你的裝置中，不會上傳至伺服器，你可隨時透過瀏覽器設定清除。"
+        "body": "KaoMix 為純前端工具網站，無需註冊帳號，也不會主動收集你的姓名、電子郵件或其他個人識別資料。為了保留你的使用體驗，本站會透過瀏覽器的本機儲存空間（localStorage）在你的裝置上暫存顏文字內容、收藏項目與介面偏好設定。這些資料僅留存於你的裝置中，不會上傳至伺服器，你可隨時透過瀏覽器設定清除。"
       },
       {
         "title": "廣告與 Cookie",

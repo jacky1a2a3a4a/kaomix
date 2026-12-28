@@ -1,6 +1,6 @@
 import type { CategoryGroupId, Locale, PresetCategory } from "@/types/kaomoji";
 
-export const SITE_URL = "https://kaopop.app";
+export const SITE_URL = "https://kaomix.com";
 
 export const LOCALES = ["en", "zh-tw", "ja", "es"] as const satisfies readonly Locale[];
 

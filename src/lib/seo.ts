@@ -32,7 +32,7 @@ const OG_IMAGE = {
   url: OG_IMAGE_PATH,
   width: OG_IMAGE_WIDTH,
   height: OG_IMAGE_HEIGHT,
-  alt: "KaoPop",
+  alt: "KaoMix",
   type: "image/png",
 } as const;
 
@@ -56,7 +56,7 @@ export const getPageMetadata = ({
   },
   openGraph: {
     type: "website",
-    siteName: "KaoPop",
+    siteName: "KaoMix",
     locale: OG_LOCALE_BY_LOCALE[locale],
     url: getAbsoluteUrl(locale, path),
     title,

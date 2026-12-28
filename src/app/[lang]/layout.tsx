@@ -13,6 +13,10 @@ import {
   DEFAULT_LOCALE,
   HREFLANG_BY_LOCALE,
   LOCALES,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  OG_LOCALE_BY_LOCALE,
   SITE_URL,
   isLocale,
 } from "@/i18n/config";
@@ -39,6 +43,28 @@ export const generateMetadata = async (
     metadataBase: new URL(SITE_URL),
     title: dictionary.meta.homeTitle,
     description: dictionary.meta.homeDescription,
+    openGraph: {
+      type: "website",
+      siteName: dictionary.meta.siteName,
+      locale: OG_LOCALE_BY_LOCALE[locale],
+      title: dictionary.meta.homeTitle,
+      description: dictionary.meta.homeDescription,
+      images: [
+        {
+          url: OG_IMAGE_PATH,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          alt: dictionary.meta.siteName,
+          type: "image/png",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dictionary.meta.homeTitle,
+      description: dictionary.meta.homeDescription,
+      images: [OG_IMAGE_PATH],
+    },
   };
 };
 

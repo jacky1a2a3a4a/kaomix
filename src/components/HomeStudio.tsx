@@ -4,7 +4,6 @@
 import { useCallback, useRef, useState, type PointerEvent } from "react";
 
 // Components
-import AdSlot from "@/components/AdSlot";
 import CanvasDropLayer from "@/components/CanvasDropLayer";
 import DiscoveryWall from "@/components/DiscoveryWall";
 import HomeDirectory from "@/components/HomeDirectory";
@@ -154,10 +153,6 @@ const HomeStudio = (props: HomeStudioProps) => {
         onItemPointerDown={handleTrayPointerDown}
         consumeDragClick={drag.consumeClickSuppression}
       />
-
-      <div className="my-4">
-        <AdSlot label={props.dictionary.ads.label} />
-      </div>
 
       <DiscoveryWall
         dictionary={props.dictionary}

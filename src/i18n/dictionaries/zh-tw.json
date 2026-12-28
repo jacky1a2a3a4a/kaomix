@@ -6,7 +6,7 @@
     "aboutTitle": "關於 KaoPop",
     "aboutDescription": "了解 KaoPop 的使用方式、跨平台字元說明，以及本機儲存、廣告 Cookie 與技術紀錄相關的隱私權政策。",
     "categoryTitle": "{category}顏文字 | KaoPop",
-    "categoryDescription": "一鍵複製{category}顏文字，或載入 KaoPop 實驗台再混搭微調。",
+    "categoryDescription": "一鍵複製{category}顏文字，並加入首頁培養皿。也可以查看相似結果。",
     "directoryTitle": "顏文字圖鑑 | KaoPop",
     "directoryDescription": "搜尋或依分類瀏覽顏文字，並查看實驗成果。"
   },
@@ -145,7 +145,7 @@
       },
       {
         "title": "廣告與 Cookie",
-        "body": "本站使用 Google AdSense 顯示廣告。Google 及其他第三方供應商可能會使用 Cookie 或類似技術，根據你先前造訪本站或其他網站的紀錄來提供與衡量廣告。"
+        "body": "本站目前尚未啟用廣告。之後若使用 Google AdSense，Google 及其他第三方供應商可能會使用 Cookie 或類似技術，根據你先前造訪本站或其他網站的紀錄來提供與衡量廣告。"
       },
       {
         "title": "基礎技術紀錄",

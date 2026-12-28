@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Utils & Configs
-import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
+import { getLocaleFromAcceptLanguage, isLocale } from "@/i18n/config";
 
-// 沒有語系前綴的路徑一律導向預設語系
+// 沒有語系前綴的路徑依瀏覽器語系導向
 export const proxy = (request: NextRequest) => {
   const { pathname } = request.nextUrl;
   const firstSegment = pathname.split("/")[1] ?? "";
@@ -14,9 +14,13 @@ export const proxy = (request: NextRequest) => {
     return NextResponse.next();
   }
 
-  const localePath = pathname === "/" ? `/${DEFAULT_LOCALE}` : `/${DEFAULT_LOCALE}${pathname}`;
+  const locale = getLocaleFromAcceptLanguage(request.headers.get("accept-language"));
+  const localePath = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
   request.nextUrl.pathname = localePath;
-  return NextResponse.redirect(request.nextUrl);
+
+  const response = NextResponse.redirect(request.nextUrl);
+  response.headers.set("Vary", "Accept-Language");
+  return response;
 };
 
 export const config = {

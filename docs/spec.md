@@ -5,7 +5,7 @@
 - **品牌**：KaoPop
 - **網域**：`https://kaopop.app`
 - **定位**：手機也好操作的顏文字混搭工作室與圖鑑。使用者可從零件拼出獨創顏文字，也能在探索牆、圖鑑裡複製、看相似結果，並把喜歡的內容留在本機。
-- **變現**：Google AdSense（低干擾版位）。目前畫面只有首頁中段廣告預留框。
+- **變現**：Google AdSense（低干擾版位）。廣告尚未接通，首頁目前不顯示預留框。
 - **技術原則**：純前端、靜態生成，資料存在瀏覽器，不靠後端資料庫。
 - **裝置**：Mobile First。可點熱區至少 44px。
 
@@ -15,7 +15,7 @@
 - **樣式**：Tailwind CSS
 - **動效**：`motion`
 - **圖示**：`react-icons`
-- **多語系**：子目錄路由 `en`、`zh-tw`、`ja`、`es`。預設語系 `en`。根路徑導向 `/en`。
+- **多語系**：子目錄路由 `en`、`zh-tw`、`ja`、`es`。預設語系 `en`。沒有語系前綴的路徑依瀏覽器 `Accept-Language` 導向；對不到支援語系時導向 `/en`。`zh` 與 `zh-*` 導向 `/zh-tw`。
 - **狀態**：React state + `localStorage`
 - **套件管理**：pnpm
 
@@ -58,7 +58,7 @@ Sitemap 收錄首頁、圖鑑總覽、關於頁與全部分類頁。
 
 ### SEO
 
-每頁輸出 title、description、canonical 與 hreflang：
+每頁輸出 title、description、canonical、hreflang，以及社群預覽圖 `/kaopop-og.png`（1200×630）：
 
 - `en`：`https://kaopop.app/en/...`
 - `zh-Hant-TW`：`https://kaopop.app/zh-tw/...`
@@ -95,10 +95,9 @@ Sitemap 收錄首頁、圖鑑總覽、關於頁與全部分類頁。
 
 1. 實驗台
 2. 培養皿
-3. 廣告預留
-4. 最新
-5. 探索
-6. 圖鑑
+3. 最新
+4. 探索
+5. 圖鑑
 
 ### 4.1 實驗台
 
@@ -295,7 +294,7 @@ export type PresetKaomoji = {
 
 ## 10. 廣告
 
-- 首頁培養皿與最新之間有預留框。
+- 廣告尚未接通，首頁目前不顯示預留框。之後接通時再放回培養皿與最新之間。
 - 有設定 `NEXT_PUBLIC_ADSENSE_CLIENT_ID` 時才載入 AdSense Script。
 - 行動版底部錨點廣告尚未做。
 - 不做全螢幕蓋版。操作鍵周圍 16px 內不放廣告。
@@ -305,7 +304,7 @@ export type PresetKaomoji = {
 這些不是要立刻改回舊規格，只是現況還沒做完：
 
 - 廣告尚未接通，也還沒有底部錨點版位。
-- favicon、社群預覽圖尚未補。
+- favicon 尚未換成品牌圖。
 
 舊規格中的這些項目，已不屬於目前畫面，後續不要再依它們實作：
 

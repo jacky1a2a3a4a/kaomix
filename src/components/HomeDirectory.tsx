@@ -198,7 +198,7 @@ const HomeDirectory = (props: HomeDirectoryProps) => {
             <button
               type="button"
               onClick={handleShowMore}
-              className="mt-4 min-h-11 border border-neutral-400 px-3 text-sm"
+              className="mt-4 min-h-11 w-full border border-neutral-400 px-3 text-sm"
             >
               {props.dictionary.directory.showMore}
             </button>

@@ -6,6 +6,10 @@ import {
   getAbsoluteUrl,
   HREFLANG_BY_LOCALE,
   LOCALES,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_WIDTH,
+  OG_LOCALE_BY_LOCALE,
 } from "@/i18n/config";
 
 // Types
@@ -24,7 +28,15 @@ export const getLanguageAlternates = (path = "") => {
   return languages;
 };
 
-// 組出單頁 SEO metadata（含 canonical 與 hreflang）
+const OG_IMAGE = {
+  url: OG_IMAGE_PATH,
+  width: OG_IMAGE_WIDTH,
+  height: OG_IMAGE_HEIGHT,
+  alt: "KaoPop",
+  type: "image/png",
+} as const;
+
+// 組出單頁 SEO metadata（含 canonical、hreflang 與社群預覽）
 export const getPageMetadata = ({
   locale,
   path = "",
@@ -41,6 +53,21 @@ export const getPageMetadata = ({
   alternates: {
     canonical: getAbsoluteUrl(locale, path),
     languages: getLanguageAlternates(path),
+  },
+  openGraph: {
+    type: "website",
+    siteName: "KaoPop",
+    locale: OG_LOCALE_BY_LOCALE[locale],
+    url: getAbsoluteUrl(locale, path),
+    title,
+    description,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [OG_IMAGE_PATH],
   },
 });
 

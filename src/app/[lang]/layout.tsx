@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 
+// Third-party
+import { GoogleAnalytics } from "@next/third-parties/google";
+
 // Components
 import MotionProvider from "@/components/MotionProvider";
 import SiteFooter from "@/components/SiteFooter";
@@ -68,7 +71,7 @@ export const generateMetadata = async (
   };
 };
 
-// 語系根布局：html lang、導覽、頁尾與 AdSense Script
+// 語系根布局：html lang、導覽、頁尾、AdSense 與 Google Analytics
 const LangLayout = async (props: LangLayoutProps) => {
   const { lang } = await props.params;
 
@@ -78,6 +81,7 @@ const LangLayout = async (props: LangLayoutProps) => {
 
   const dictionary = await getDictionary(lang);
   const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <html lang={HREFLANG_BY_LOCALE[lang]}>
@@ -98,6 +102,7 @@ const LangLayout = async (props: LangLayoutProps) => {
           </div>
           <SiteFooter locale={lang} dictionary={dictionary} />
         </MotionProvider>
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

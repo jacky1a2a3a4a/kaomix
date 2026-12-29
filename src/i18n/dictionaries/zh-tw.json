@@ -4,7 +4,7 @@
     "homeTitle": "KaoMix | 顏文字自由拼貼產生器 & 一鍵複製",
     "homeDescription": "手機最好點的顏文字自由拼貼與混搭工具！KaoMix 提供零件拼貼、單邊自由插字、培養皿與跨平台安全提示，一鍵複製分享。",
     "aboutTitle": "關於 KaoMix",
-    "aboutDescription": "了解 KaoMix 的使用方式、跨平台字元說明，以及本機儲存、廣告 Cookie 與技術紀錄相關的隱私權政策。",
+    "aboutDescription": "了解 KaoMix 的使用方式、跨平台字元說明，以及本機儲存、網站分析、廣告 Cookie 與技術紀錄相關的隱私權政策。",
     "categoryTitle": "{category}顏文字 | KaoMix",
     "categoryDescription": "一鍵複製{category}顏文字，並加入首頁培養皿。也可以查看相似結果。",
     "directoryTitle": "顏文字圖鑑 | KaoMix",
@@ -136,12 +136,16 @@
     "compatTitle": "跨平台字元說明",
     "compatBody": "部分 Unicode 字元在 iOS、Android、Windows 或其他裝置上，可能顯示成方框、缺字，或寬度與預期不同。\n零件右上角的小點代表這個字元跨平台較不穩。即使沒有小點，也可能因系統字型不同而看起來不一樣。\nKaoMix 無法保證每個裝置都完整顯示所有顏文字。若要分享給他人，建議先在對方常用的裝置上看過效果。",
     "privacyTitle": "隱私權政策",
-    "privacyUpdated": "最後更新：2026 年 12 月 27 日",
+    "privacyUpdated": "最後更新：2026 年 12 月 29 日",
     "privacyIntro": "本政策說明 KaoMix（https://kaomix.com）如何處理與你使用本站相關的資料。",
     "privacySections": [
       {
         "title": "資料收集與本機儲存",
         "body": "KaoMix 為純前端工具網站，無需註冊帳號，也不會主動收集你的姓名、電子郵件或其他個人識別資料。為了保留你的使用體驗，本站會透過瀏覽器的本機儲存空間（localStorage）在你的裝置上暫存顏文字內容、收藏項目與介面偏好設定。這些資料僅留存於你的裝置中，不會上傳至伺服器，你可隨時透過瀏覽器設定清除。"
+      },
+      {
+        "title": "網站分析",
+        "body": "本站使用 Google Analytics 了解訪客如何使用網站，例如瀏覽了哪些頁面、裝置與瀏覽器類型，以及大致的使用情況。Google 可能使用 Cookie 或類似技術收集這些資料，並依 Google 的隱私權政策處理。這些資料用於改善網站，本站不會用它建立帳號或識別你的真實身分。"
       },
       {
         "title": "廣告與 Cookie",

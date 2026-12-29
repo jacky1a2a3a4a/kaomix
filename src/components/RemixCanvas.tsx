@@ -31,6 +31,7 @@ import {
 // Utils & Configs
 import {
   CANVAS_WRAP_CLASS,
+  HELPER_CANVAS_DRAG_FONT_CLASS,
   HELPER_CANVAS_FONT_CLASS,
   MOBILE_CANVAS_FONT_CLASS,
   clampCursor,
@@ -40,7 +41,11 @@ import {
   moveCursorByGrapheme,
   pushHistory,
 } from "@/lib/canvas";
-import { isPointInElement, type CanvasDropPreview } from "@/lib/canvas-drag";
+import {
+  getDragHotspot,
+  resolveDropHitPoint,
+  type CanvasDropPreview,
+} from "@/lib/canvas-drag";
 import { copyText, pasteText } from "@/lib/clipboard";
 import { SLIDE_TRANSITION } from "@/lib/motion";
 import {
@@ -55,7 +60,11 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import type { KaomojiPart, PartCategory, PresetKaomoji } from "@/types/kaomoji";
 
 export type RemixCanvasApi = {
-  hitTest: (clientX: number, clientY: number) => number | null;
+  hitTest: (
+    clientX: number,
+    clientY: number,
+    pointerType?: string,
+  ) => number | null;
   applyPartDrop: (part: KaomojiPart, cursorPos: number) => void;
   applyTextDrop: (text: string, cursorPos: number) => void;
 };
@@ -76,9 +85,24 @@ const CANVAS_ICON_BUTTON_CLASS =
   "inline-flex min-h-11 w-full items-center justify-center border border-neutral-400 md:w-11";
 const COPIED_MS = 1600;
 const DESKTOP_CANVAS_QUERY = "(min-width: 768px)";
+const HELPER_ICON_BUTTON_CLASS =
+  "inline-flex min-h-11 w-full items-center justify-center border border-neutral-400";
+const CANVAS_TEXT_BUTTON_CLASS =
+  "inline-flex min-h-9 min-w-9 items-center justify-center border px-2 text-xs";
 
 // placeholder 只在客戶端讀一次，不訂閱後續變化
 const subscribeToCanvasPlaceholder = () => () => undefined;
+
+// 訂閱桌機畫布斷點，讓輔助實驗台只在行動版變成可操作
+const subscribeToDesktopCanvas = (onStoreChange: () => void) => {
+  const media = window.matchMedia(DESKTOP_CANVAS_QUERY);
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+};
+
+// 讀取目前是否為桌機畫布寬度
+const getDesktopCanvasSnapshot = () =>
+  window.matchMedia(DESKTOP_CANVAS_QUERY).matches;
 
 // 從模板中隨機挑一組空白畫布提示
 const pickCanvasPlaceholder = (
@@ -105,6 +129,7 @@ type RemixCanvasProps = {
   saved?: boolean;
   dragActive?: boolean;
   dropPreview?: CanvasDropPreview | null;
+  dropInsertText?: string | null;
   onCanvasTextChange?: (text: string) => void;
   onToggleSave?: (text: string) => void;
   onCopied?: (text: string) => void;
@@ -119,15 +144,21 @@ const renderCanvasText = (
   cursorPos: number,
   placeholder: string,
   preview: CanvasDropPreview | null | undefined,
+  insertText?: string | null,
 ) => {
   const caretPos = preview ? preview.cursorPos : cursorPos;
   const caretClass = preview ? "kaopop-drop-caret" : "kaopop-caret";
+  const ghost =
+    preview && insertText ? (
+      <span className="text-[#ea580c]">{insertText}</span>
+    ) : null;
 
   if (!text) {
     return (
       <>
+        {ghost}
         <span aria-hidden="true" className={caretClass} />
-        <span className="text-neutral-400">{placeholder}</span>
+        {ghost ? null : <span className="text-neutral-400">{placeholder}</span>}
       </>
     );
   }
@@ -135,6 +166,7 @@ const renderCanvasText = (
   return (
     <>
       {text.slice(0, caretPos)}
+      {ghost}
       <span aria-hidden="true" className={caretClass} />
       {text.slice(caretPos)}
     </>
@@ -191,6 +223,11 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     () => getStoredFlag(STORAGE_KEYS.pinCanvas, true),
     () => true,
   );
+  const isDesktopCanvas = useSyncExternalStore(
+    subscribeToDesktopCanvas,
+    getDesktopCanvasSnapshot,
+    () => false,
+  );
 
   const text = edited?.text ?? "";
   const cursorPos = edited?.cursorPos ?? text.length;
@@ -198,6 +235,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   const onCanvasTextChange = props.onCanvasTextChange;
   const onCanvasApiChange = props.onCanvasApiChange;
   const dropPreview = props.dropPreview ?? null;
+  const dropInsertText = props.dropInsertText ?? null;
 
   // 鍵盤輸入時避免工具列點擊讓畫布失焦
   const keepCanvasSelection = (event: MouseEvent<HTMLButtonElement>) => {
@@ -357,6 +395,33 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     handleCanvasSelect(getCursorFromPoint(picker, event.clientX, event.clientY, text));
   };
 
+  // 點選輔助畫布時移動游標，拖曳中不處理
+  const handleHelperPointer = (event: PointerEvent<HTMLDivElement>) => {
+    const helper = helperContentRef.current;
+
+    if (!helper || props.dragActive) {
+      return;
+    }
+
+    handleCanvasSelect(
+      getCursorFromPoint(helper, event.clientX, event.clientY, text),
+    );
+  };
+
+  // 從輔助實驗台捲回主實驗台
+  const handleBackToLab = () => {
+    const section = document.getElementById("remix-canvas");
+
+    if (!section) {
+      return;
+    }
+
+    section.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
   // 開啟系統鍵盤，供手動輸入
   const handleStartTyping = () => {
     pendingCursorRef.current = snapshotRef.current.cursorPos;
@@ -392,33 +457,54 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   };
 
   // 判斷座標是否落在畫布，並換算字素游標
-  const hitTest = (clientX: number, clientY: number) => {
+  const hitTest = (
+    clientX: number,
+    clientY: number,
+    pointerType = "mouse",
+  ) => {
     const currentText = textRef.current;
     const dropBar = dropBarRef.current;
     const picker = pickerRef.current;
     const measure = measureRef.current;
     const textarea = textareaRef.current;
     const pickerVisible = !!picker && getComputedStyle(picker).display !== "none";
+    const textareaVisible =
+      !!textarea &&
+      !!measure &&
+      getComputedStyle(textarea).display !== "none";
+    const hotspot = getDragHotspot(clientX, clientY, pointerType);
+    const helperContent = dropBar ? (helperContentRef.current ?? dropBar) : null;
 
-    if (dropBar && isPointInElement(dropBar, clientX, clientY)) {
-      const helperContent = helperContentRef.current ?? dropBar;
-      return getCursorFromPoint(helperContent, clientX, clientY, currentText);
-    }
+    // 先看手指所在投放區，再接受熱點落在區內的情況
+    const readCursor = (
+      hitElement: HTMLElement | null,
+      contentElement: HTMLElement | null,
+      mode: "finger" | "hotspot",
+    ) => {
+      const point = resolveDropHitPoint(
+        hitElement,
+        clientX,
+        clientY,
+        hotspot.x,
+        hotspot.y,
+        mode,
+      );
 
-    if (pickerVisible && picker && isPointInElement(picker, clientX, clientY)) {
-      return getCursorFromPoint(picker, clientX, clientY, currentText);
-    }
+      if (!point || !contentElement) {
+        return null;
+      }
 
-    if (
-      textarea &&
-      measure &&
-      getComputedStyle(textarea).display !== "none" &&
-      isPointInElement(textarea, clientX, clientY)
-    ) {
-      return getCursorFromPoint(measure, clientX, clientY, currentText);
-    }
+      return getCursorFromPoint(contentElement, point.x, point.y, currentText);
+    };
 
-    return null;
+    return (
+      readCursor(dropBar, helperContent, "finger") ??
+      (pickerVisible ? readCursor(picker, picker, "finger") : null) ??
+      (textareaVisible ? readCursor(textarea, measure, "finger") : null) ??
+      readCursor(dropBar, helperContent, "hotspot") ??
+      (pickerVisible ? readCursor(picker, picker, "hotspot") : null) ??
+      (textareaVisible ? readCursor(textarea, measure, "hotspot") : null)
+    );
   };
 
   // 讓事件處理讀到最新畫布快照與拖放方法
@@ -435,7 +521,8 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   // 把畫布拖放能力交給首頁工作室
   useLayoutEffect(() => {
     onCanvasApiChange?.({
-      hitTest: (clientX, clientY) => apiRef.current.hitTest(clientX, clientY),
+      hitTest: (clientX, clientY, pointerType) =>
+        apiRef.current.hitTest(clientX, clientY, pointerType),
       applyPartDrop: (part, cursorPos) => apiRef.current.applyPartDrop(part, cursorPos),
       applyTextDrop: (value, cursorPos) => apiRef.current.applyTextDrop(value, cursorPos),
     });
@@ -541,7 +628,16 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     cursorPos,
     canvasPlaceholder,
     dropPreview,
+    dropInsertText,
   );
+  const helperFontClass = props.dragActive
+    ? HELPER_CANVAS_DRAG_FONT_CLASS
+    : HELPER_CANVAS_FONT_CLASS;
+  const helperMinHeightClass = props.dragActive
+    ? "min-h-40 md:min-h-0"
+    : "min-h-28 md:min-h-0";
+  const showHelperTools = !props.dragActive;
+  const helperCanvasInteractive = showHelperTools && !isDesktopCanvas;
 
   return (
     <section id="remix-canvas" className="border border-neutral-300 bg-white p-4">
@@ -560,21 +656,147 @@ const RemixCanvas = (props: RemixCanvasProps) => {
             }`}
           >
             <div className="mx-auto flex max-w-5xl flex-col gap-1 px-3 py-2 md:flex-row md:items-start md:gap-3 md:px-4 md:py-3">
-              <button
-                type="button"
-                onClick={handleTogglePin}
-                disabled={Boolean(props.dragActive)}
-                className="ml-auto min-h-11 shrink-0 border border-neutral-400 px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50 md:order-2 md:ml-0"
-              >
-                {props.dictionary.canvas.unpinCanvas}
-              </button>
+              {showHelperTools ? (
+                <div className="flex flex-col items-end gap-2 md:hidden">
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={handleBackToLab}
+                      className={`${CANVAS_TEXT_BUTTON_CLASS} shrink-0 border-neutral-400`}
+                    >
+                      {props.dictionary.canvas.backToLab}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleTogglePin}
+                      className={`${CANVAS_TEXT_BUTTON_CLASS} shrink-0 border-neutral-400`}
+                    >
+                      {props.dictionary.canvas.unpinCanvas}
+                    </button>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className={`${CANVAS_TEXT_BUTTON_CLASS} ${
+                        copied
+                          ? "border-neutral-900 bg-neutral-900 text-white"
+                          : "border-neutral-400"
+                      }`}
+                    >
+                      {copied ? (
+                        <CopiedMark show label={props.dictionary.home.wallCopied} />
+                      ) : (
+                        props.dictionary.canvas.copy
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSave}
+                      className={`${CANVAS_TEXT_BUTTON_CLASS} ${
+                        props.saved
+                          ? "border-neutral-900 bg-neutral-900 text-white"
+                          : "border-neutral-400"
+                      }`}
+                    >
+                      {props.saved
+                        ? props.dictionary.canvas.saved
+                        : props.dictionary.canvas.save}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClear}
+                      className={`${CANVAS_TEXT_BUTTON_CLASS} border-neutral-400`}
+                    >
+                      {props.dictionary.canvas.clear}
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+              {props.dragActive ? null : (
+                <button
+                  type="button"
+                  onClick={handleTogglePin}
+                  className={`${CANVAS_TEXT_BUTTON_CLASS} ml-auto max-md:hidden shrink-0 border-neutral-400 md:order-2 md:ml-0`}
+                >
+                  {props.dictionary.canvas.unpinCanvas}
+                </button>
+              )}
               <div
                 ref={helperContentRef}
-                aria-hidden="true"
-                className={`flex min-h-28 max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:order-1 md:block md:min-h-0 md:max-h-40 md:flex-1 ${HELPER_CANVAS_FONT_CLASS} ${canvasWrapClass}`}
+                role={helperCanvasInteractive ? "textbox" : undefined}
+                tabIndex={helperCanvasInteractive ? 0 : undefined}
+                aria-hidden={helperCanvasInteractive ? undefined : true}
+                aria-label={
+                  helperCanvasInteractive
+                    ? props.dictionary.home.canvasTitle
+                    : undefined
+                }
+                onPointerDown={
+                  helperCanvasInteractive ? handleHelperPointer : undefined
+                }
+                className={`flex ${helperMinHeightClass} max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:order-1 md:block md:max-h-40 md:flex-1 ${
+                  helperCanvasInteractive ? "cursor-text" : ""
+                } ${helperFontClass} ${canvasWrapClass}`}
               >
                 <div className="w-full">{canvasBody}</div>
               </div>
+              {showHelperTools ? (
+                <>
+                  <div className="grid grid-cols-4 gap-2 md:hidden">
+                    <button
+                      type="button"
+                      aria-label={props.dictionary.canvas.cursorStart}
+                      onClick={handleCursorStart}
+                      className={HELPER_ICON_BUTTON_CLASS}
+                    >
+                      <MdKeyboardDoubleArrowLeft aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={props.dictionary.canvas.cursorLeft}
+                      onClick={handleCursorLeft}
+                      className={HELPER_ICON_BUTTON_CLASS}
+                    >
+                      <MdKeyboardArrowLeft aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={props.dictionary.canvas.cursorRight}
+                      onClick={handleCursorRight}
+                      className={HELPER_ICON_BUTTON_CLASS}
+                    >
+                      <MdKeyboardArrowRight aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={props.dictionary.canvas.cursorEnd}
+                      onClick={handleCursorEnd}
+                      className={HELPER_ICON_BUTTON_CLASS}
+                    >
+                      <MdKeyboardDoubleArrowRight aria-hidden="true" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2 md:hidden">
+                    <button
+                      type="button"
+                      aria-label={props.dictionary.canvas.backspace}
+                      onClick={handleBackspace}
+                      className={HELPER_ICON_BUTTON_CLASS}
+                    >
+                      <MdBackspace aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={props.dictionary.canvas.undo}
+                      onClick={handleUndo}
+                      className={HELPER_ICON_BUTTON_CLASS}
+                    >
+                      <MdUndo aria-hidden="true" />
+                    </button>
+                  </div>
+                </>
+              ) : null}
             </div>
           </motion.div>
         ) : null}
@@ -593,7 +815,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
           onMouseDown={keepCanvasSelection}
           onClick={handleTogglePin}
           aria-pressed={pinCanvas}
-          className={`min-h-11 border px-3 md:order-last ${
+          className={`${CANVAS_TEXT_BUTTON_CLASS} md:order-last ${
             pinCanvas
               ? "border-neutral-900 bg-neutral-900 text-white"
               : "border-neutral-400"
@@ -606,7 +828,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
             type="button"
             onMouseDown={keepCanvasSelection}
             onClick={handleCopy}
-            className={`inline-flex min-h-11 min-w-11 items-center justify-center border px-3 ${
+            className={`${CANVAS_TEXT_BUTTON_CLASS} ${
               copied
                 ? "border-neutral-900 bg-neutral-900 text-white"
                 : "border-neutral-400"
@@ -622,7 +844,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
             type="button"
             onMouseDown={keepCanvasSelection}
             onClick={handleSave}
-            className={`min-h-11 min-w-11 border px-3 ${
+            className={`${CANVAS_TEXT_BUTTON_CLASS} ${
               props.saved
                 ? "border-neutral-900 bg-neutral-900 text-white"
                 : "border-neutral-400"
@@ -634,7 +856,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
             type="button"
             onMouseDown={keepCanvasSelection}
             onClick={handleClear}
-            className="min-h-11 min-w-11 border border-neutral-400 px-3"
+            className={`${CANVAS_TEXT_BUTTON_CLASS} border-neutral-400`}
           >
             {props.dictionary.canvas.clear}
           </button>
@@ -772,22 +994,24 @@ const RemixCanvas = (props: RemixCanvasProps) => {
         </button>
       </div>
 
-      <div className="mt-4 grid w-full grid-cols-[repeat(auto-fill,minmax(3rem,max-content))] justify-center gap-2 md:flex md:flex-wrap md:justify-start">
-        {DRAWER_TABS.map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            onMouseDown={keepCanvasSelection}
-            onClick={() => setActiveTab(tab)}
-            className={`inline-flex min-h-11 min-w-11 items-center border px-3 text-sm ${
-              activeTab === tab
-                ? "border-neutral-900 bg-neutral-900 text-white"
-                : "border-neutral-300"
-            }`}
-          >
-            {props.dictionary.canvas.tabs[tab]}
-          </button>
-        ))}
+      <div className="mt-4 flex w-full justify-center md:justify-start">
+        <div className="flex max-w-full flex-wrap justify-start gap-2">
+          {DRAWER_TABS.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onMouseDown={keepCanvasSelection}
+              onClick={() => setActiveTab(tab)}
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border px-3 text-sm ${
+                activeTab === tab
+                  ? "border-neutral-900 bg-neutral-900 text-white"
+                  : "border-neutral-300"
+              }`}
+            >
+              {props.dictionary.canvas.tabs[tab]}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="mt-3 grid w-full grid-cols-[repeat(auto-fill,minmax(2.75rem,max-content))] justify-center gap-2 md:flex md:flex-wrap md:justify-start">
         {visibleParts.map((part) => (

@@ -53,6 +53,7 @@
     "clear": "クリア",
     "pinCanvas": "補助実験台を固定",
     "unpinCanvas": "固定を解除",
+    "backToLab": "返回實驗室",
     "cursorStart": "先頭へ",
     "cursorLeft": "左へ",
     "cursorRight": "右へ",

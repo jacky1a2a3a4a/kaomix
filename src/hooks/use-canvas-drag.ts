@@ -23,6 +23,7 @@ import {
 type PressState = {
   payload: CanvasDragPayload;
   pointerId: number;
+  pointerType: string;
   startX: number;
   startY: number;
   lastX: number;
@@ -37,6 +38,7 @@ type UseCanvasDragOptions = {
     clientX: number,
     clientY: number,
     payload: CanvasDragPayload,
+    pointerType: string,
   ) => CanvasDropPreview | null;
   onDrop: (payload: CanvasDragPayload, preview: CanvasDropPreview) => void;
 };
@@ -109,6 +111,7 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
       pressRef.current = {
         payload,
         pointerId: event.pointerId,
+        pointerType: event.pointerType,
         startX: event.clientX,
         startY: event.clientY,
         lastX: event.clientX,
@@ -218,7 +221,12 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
         ...current,
         x: clientX,
         y: clientY,
-        preview: optionsRef.current.hitTest(clientX, clientY, current.payload),
+        preview: optionsRef.current.hitTest(
+          clientX,
+          clientY,
+          current.payload,
+          current.pointerType,
+        ),
       };
       sessionRef.current = next;
       setSession(next);
@@ -239,9 +247,15 @@ export const useCanvasDrag = (options: UseCanvasDragOptions) => {
 
       const next: CanvasDragSession = {
         payload: press.payload,
+        pointerType: press.pointerType,
         x: clientX,
         y: clientY,
-        preview: optionsRef.current.hitTest(clientX, clientY, press.payload),
+        preview: optionsRef.current.hitTest(
+          clientX,
+          clientY,
+          press.payload,
+          press.pointerType,
+        ),
       };
       sessionRef.current = next;
       setSession(next);

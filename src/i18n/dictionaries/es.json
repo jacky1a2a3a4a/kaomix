@@ -53,6 +53,7 @@
     "clear": "Limpiar",
     "pinCanvas": "Fijar laboratorio auxiliar",
     "unpinCanvas": "Quitar fijación",
+    "backToLab": "返回實驗室",
     "cursorStart": "Ir al inicio",
     "cursorLeft": "Mover a la izquierda",
     "cursorRight": "Mover a la derecha",

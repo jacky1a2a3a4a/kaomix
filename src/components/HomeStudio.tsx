@@ -71,9 +71,11 @@ const HomeStudio = (props: HomeStudioProps) => {
   const hitTestDrop = (
     clientX: number,
     clientY: number,
+    _payload: CanvasDragPayload,
+    pointerType: string,
   ): CanvasDropPreview | null => {
     const api = canvasApiRef.current;
-    const cursorPos = api?.hitTest(clientX, clientY);
+    const cursorPos = api?.hitTest(clientX, clientY, pointerType);
 
     if (cursorPos === null || cursorPos === undefined) {
       return null;
@@ -139,6 +141,9 @@ const HomeStudio = (props: HomeStudioProps) => {
         saved={favorites.includes(canvasText)}
         dragActive={drag.dragging}
         dropPreview={drag.session?.preview ?? null}
+        dropInsertText={
+          drag.session?.preview ? drag.session.payload.label : null
+        }
         onCanvasTextChange={setCanvasText}
         onToggleSave={handleToggleSave}
         onCanvasApiChange={handleCanvasApiChange}

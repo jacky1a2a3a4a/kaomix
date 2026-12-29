@@ -240,5 +240,8 @@ export const MOBILE_CANVAS_FONT_CLASS = "text-sm";
 // 輔助畫布：手機 14px、桌機 30px
 export const HELPER_CANVAS_FONT_CLASS = "text-sm md:text-3xl";
 
+// 拖移中放大手機輔助畫布，方便看清插入位置
+export const HELPER_CANVAS_DRAG_FONT_CLASS = "text-xl md:text-3xl";
+
 // 無空白顏文字必要時斷行，避免衝出畫布
 export const CANVAS_WRAP_CLASS = "wrap-anywhere";

@@ -53,6 +53,7 @@
     "clear": "Clear",
     "pinCanvas": "Pin helper lab",
     "unpinCanvas": "Unpin",
+    "backToLab": "返回實驗室",
     "cursorStart": "Jump to start",
     "cursorLeft": "Move left",
     "cursorRight": "Move right",

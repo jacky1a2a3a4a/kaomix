@@ -53,6 +53,7 @@
     "clear": "清空",
     "pinCanvas": "固定輔助實驗台",
     "unpinCanvas": "關閉固定",
+    "backToLab": "返回實驗室",
     "cursorStart": "跳到最前",
     "cursorLeft": "左移",
     "cursorRight": "右移",

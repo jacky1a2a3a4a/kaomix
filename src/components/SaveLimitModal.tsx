@@ -21,17 +21,18 @@ type SaveLimitModalProps = {
 
 // 實驗成果已滿時，在彈出視窗內刪除舊項目並保留目前畫布
 const SaveLimitModal = (props: SaveLimitModalProps) => {
+  const { open, onClose } = props;
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // 關閉彈出視窗
   const handleClose = () => {
-    props.onClose();
+    onClose();
   };
 
   // 打開時鎖住捲動，並把焦點放到關閉鈕
   useEffect(() => {
-    if (!props.open) {
+    if (!open) {
       return;
     }
 
@@ -41,7 +42,7 @@ const SaveLimitModal = (props: SaveLimitModalProps) => {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        props.onClose();
+        onClose();
       }
     };
 
@@ -51,9 +52,9 @@ const SaveLimitModal = (props: SaveLimitModalProps) => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [props.open, props.onClose]);
+  }, [open, onClose]);
 
-  if (!props.open) {
+  if (!open) {
     return null;
   }
 

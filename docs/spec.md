@@ -15,7 +15,7 @@
 - **樣式**：Tailwind CSS
 - **動效**：`motion`
 - **圖示**：`react-icons`
-- **多語系**：子目錄路由 `en`、`zh-tw`、`ja`、`es`。預設語系 `en`。沒有語系前綴的路徑依瀏覽器 `Accept-Language` 導向；對不到支援語系時導向 `/en`。`zh` 與 `zh-*` 導向 `/zh-tw`。
+- **多語系**：子目錄路由 `en`、`zh-tw`、`ja`、`ko`、`es`。預設語系 `en`。沒有語系前綴的路徑依瀏覽器 `Accept-Language` 導向；對不到支援語系時導向 `/en`。`zh` 與 `zh-*` 導向 `/zh-tw`。
 - **狀態**：React state + `localStorage`
 - **套件管理**：pnpm
 
@@ -63,6 +63,7 @@ Sitemap 收錄首頁、圖鑑總覽、關於頁與全部分類頁。
 - `en`：`https://kaomix.com/en/...`
 - `zh-Hant-TW`：`https://kaomix.com/zh-tw/...`
 - `ja`：`https://kaomix.com/ja/...`
+- `ko`：`https://kaomix.com/ko/...`
 - `es`：`https://kaomix.com/es/...`
 - `x-default`：`https://kaomix.com/en/...`
 
@@ -233,7 +234,7 @@ Sitemap 收錄首頁、圖鑑總覽、關於頁與全部分類頁。
 ## 9. 資料結構
 
 ```ts
-export type Locale = "en" | "zh-tw" | "ja" | "es";
+export type Locale = "en" | "zh-tw" | "ja" | "ko" | "es";
 
 export type PartCategory =
   | "frame"

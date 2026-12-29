@@ -2,7 +2,7 @@ import type { CategoryGroupId, Locale, PresetCategory } from "@/types/kaomoji";
 
 export const SITE_URL = "https://kaomix.com";
 
-export const LOCALES = ["en", "zh-tw", "ja", "es"] as const satisfies readonly Locale[];
+export const LOCALES = ["en", "zh-tw", "ja", "ko", "es"] as const satisfies readonly Locale[];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
@@ -15,6 +15,7 @@ export const OG_LOCALE_BY_LOCALE: Record<Locale, string> = {
   en: "en_US",
   "zh-tw": "zh_TW",
   ja: "ja_JP",
+  ko: "ko_KR",
   es: "es_ES",
 };
 
@@ -48,6 +49,7 @@ export const HREFLANG_BY_LOCALE: Record<Locale, string> = {
   en: "en",
   "zh-tw": "zh-Hant-TW",
   ja: "ja",
+  ko: "ko",
   es: "es",
 };
 
@@ -73,7 +75,7 @@ const matchLocaleTag = (tag: string): Locale | null => {
 
   const primary = normalized.split("-")[0] ?? "";
 
-  if (primary === "ja" || primary === "es" || primary === "en") {
+  if (primary === "ja" || primary === "ko" || primary === "es" || primary === "en") {
     return primary;
   }
 

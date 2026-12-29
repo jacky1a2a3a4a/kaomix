@@ -12,6 +12,7 @@ const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   "zh-tw": () =>
     import("@/i18n/dictionaries/zh-tw.json").then((module) => module.default),
   ja: () => import("@/i18n/dictionaries/ja.json").then((module) => module.default),
+  ko: () => import("@/i18n/dictionaries/ko.json").then((module) => module.default),
   es: () => import("@/i18n/dictionaries/es.json").then((module) => module.default),
 };
 

@@ -1,4 +1,4 @@
-export type Locale = "en" | "zh-tw" | "ja" | "es";
+export type Locale = "en" | "zh-tw" | "ja" | "ko" | "es";
 
 export type PartCategory =
   | "frame"

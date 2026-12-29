@@ -5,14 +5,14 @@ alwaysApply: true
 
 # 繁體中文優先
 
-目前仍保留 `en` / `zh-tw` / `ja` / `es` 多語系，不要刪除路由、字典或語系切換。
+目前仍保留 `en` / `zh-tw` / `ja` / `ko` / `es` 多語系，不要刪除路由、字典或語系切換。
 
 除非使用者主動要求同步其他語系，否則畫面、提示、按鈕等文案調整只改繁體中文：
 
 - 只更新 `src/i18n/dictionaries/zh-tw.json`
-- 不要改 `en.json`、`ja.json`、`es.json` 的既有文案
-- 不要為了對齊四語系而重寫其他字典
+- 不要改 `en.json`、`ja.json`、`ko.json`、`es.json` 的既有文案
+- 不要為了對齊五語系而重寫其他字典
 
-若新增字典鍵，導致 `Dictionary`（目前以 `en.json` 為型別來源）無法編譯，才在 `en.json` 補上同一鍵；內容可暫用繁體中文。`ja.json`、`es.json` 仍等使用者要求再補。
+若新增字典鍵，導致 `Dictionary`（目前以 `en.json` 為型別來源）無法編譯，才在 `en.json` 補上同一鍵；內容可暫用繁體中文。`ja.json`、`ko.json`、`es.json` 仍等使用者要求再補。
 
 使用者明確說要同步多語系、翻譯、或指定某個語系時，才改其他字典。

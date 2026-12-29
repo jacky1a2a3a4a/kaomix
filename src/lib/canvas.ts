@@ -25,62 +25,6 @@ export const getGraphemeBoundaries = (text: string) => {
 export const clampCursor = (text: string, cursorPos: number) =>
   Math.max(0, Math.min(cursorPos, text.length));
 
-// 把游標對齊最近的字素邊界
-export const snapCursorToGrapheme = (text: string, cursorPos: number) => {
-  const cursor = clampCursor(text, cursorPos);
-  const boundaries = getGraphemeBoundaries(text);
-
-  return boundaries.reduce((closest, boundary) =>
-    Math.abs(boundary - cursor) < Math.abs(closest - cursor) ? boundary : closest,
-  );
-};
-
-// 計算點擊位置落在畫布文字的哪個索引
-const getOffsetWithin = (root: HTMLElement, node: Node, nodeOffset: number) => {
-  if (node === root) {
-    let offset = 0;
-    const limit = Math.min(nodeOffset, root.childNodes.length);
-
-    for (let index = 0; index < limit; index += 1) {
-      offset += root.childNodes[index]?.textContent?.length ?? 0;
-    }
-
-    return offset;
-  }
-
-  let offset = 0;
-  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let current = walker.nextNode();
-
-  while (current) {
-    if (current === node) {
-      return offset + nodeOffset;
-    }
-
-    offset += current.textContent?.length ?? 0;
-    current = walker.nextNode();
-  }
-
-  if (root.contains(node)) {
-    const preceding = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let textOffset = 0;
-    let textNode = preceding.nextNode();
-
-    while (textNode) {
-      if (node.compareDocumentPosition(textNode) & Node.DOCUMENT_POSITION_FOLLOWING) {
-        return textOffset;
-      }
-
-      textOffset += textNode.textContent?.length ?? 0;
-      textNode = preceding.nextNode();
-    }
-
-    return textOffset;
-  }
-
-  return root.textContent?.length ?? 0;
-};
-
 // 取得畫布文字本身的範圍，不含外側留白
 const getTextBounds = (container: HTMLElement) => {
   const range = container.ownerDocument.createRange();
@@ -108,11 +52,30 @@ const getDomPointForOffset = (container: HTMLElement, offset: number) => {
   return { node: container, offset: container.childNodes.length };
 };
 
-// 依水平座標找最接近的字素游標
-const getCursorFromX = (container: HTMLElement, clientX: number, text: string) => {
+// 依量測畫布上的字素位置換算游標，不讀取上層預覽文字
+export const getCursorFromPoint = (
+  container: HTMLElement,
+  clientX: number,
+  clientY: number,
+  text: string,
+) => {
+  if (!text) {
+    return 0;
+  }
+
+  const bounds = getTextBounds(container);
+
+  if (clientX <= bounds.left) {
+    return 0;
+  }
+
+  if (clientX >= bounds.right) {
+    return text.length;
+  }
+
   const boundaries = getGraphemeBoundaries(text);
   let closest = 0;
-  let closestDistance = Number.POSITIVE_INFINITY;
+  let closestScore = Number.POSITIVE_INFINITY;
 
   for (const boundary of boundaries) {
     const point = getDomPointForOffset(container, boundary);
@@ -120,65 +83,19 @@ const getCursorFromX = (container: HTMLElement, clientX: number, text: string) =
     range.setStart(point.node, point.offset);
     range.collapse(true);
     const rect = range.getBoundingClientRect();
-    const distance = Math.abs(rect.left - clientX);
+    const bottom = rect.bottom || rect.top + rect.height;
+    const dy =
+      clientY < rect.top ? rect.top - clientY : clientY > bottom ? clientY - bottom : 0;
+    const dx = Math.abs(rect.left - clientX);
+    const score = dy * 10000 + dx;
 
-    if (distance < closestDistance) {
+    if (score < closestScore) {
       closest = boundary;
-      closestDistance = distance;
+      closestScore = score;
     }
   }
 
   return closest;
-};
-
-// 依點擊座標換算畫布游標位置
-export const getCursorFromPoint = (
-  container: HTMLElement,
-  clientX: number,
-  clientY: number,
-  text: string,
-) => {
-  const doc = container.ownerDocument;
-  const bounds = getTextBounds(container);
-
-  if (text && clientX <= bounds.left) {
-    return 0;
-  }
-
-  if (text && clientX >= bounds.right) {
-    return text.length;
-  }
-
-  let offset: number | null = null;
-  let hitTextNode = false;
-
-  if (typeof doc.caretRangeFromPoint === "function") {
-    const range = doc.caretRangeFromPoint(clientX, clientY);
-
-    if (range && container.contains(range.startContainer)) {
-      hitTextNode = range.startContainer.nodeType === Node.TEXT_NODE;
-      offset = getOffsetWithin(container, range.startContainer, range.startOffset);
-    }
-  } else {
-    const caretDoc = doc as Document & {
-      caretPositionFromPoint?: (
-        x: number,
-        y: number,
-      ) => { offsetNode: Node; offset: number } | null;
-    };
-    const position = caretDoc.caretPositionFromPoint?.(clientX, clientY);
-
-    if (position && container.contains(position.offsetNode)) {
-      hitTextNode = position.offsetNode.nodeType === Node.TEXT_NODE;
-      offset = getOffsetWithin(container, position.offsetNode, position.offset);
-    }
-  }
-
-  if (!hitTextNode || offset === null) {
-    return getCursorFromX(container, clientX, text);
-  }
-
-  return snapCursorToGrapheme(text, offset);
 };
 
 // 依方向移動一個字素

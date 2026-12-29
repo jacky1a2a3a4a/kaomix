@@ -39,15 +39,6 @@ body.kaopop-dragging * {
   animation: kaopop-caret 1s step-end infinite;
 }
 
-.kaopop-drop-caret {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin: 0 1px;
-  background: #ea580c;
-  vertical-align: text-bottom;
-}
-
 .kaopop-canvas-input {
   caret-color: #2563eb;
 }

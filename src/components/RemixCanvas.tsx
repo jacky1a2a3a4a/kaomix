@@ -154,7 +154,16 @@ type RemixCanvasProps = {
   consumeDragClick?: () => boolean;
 };
 
-// 畫出畫布文字與游標或拖移插入線
+// 畫出量測用畫布文字，不含游標與拖移預覽
+const renderCanvasMeasureText = (text: string, placeholder: string) => {
+  if (!text) {
+    return <span className="text-neutral-400">{placeholder}</span>;
+  }
+
+  return text;
+};
+
+// 畫出畫布文字；拖移預覽時只顯示橘色插入內容
 const renderCanvasText = (
   text: string,
   cursorPos: number,
@@ -163,17 +172,19 @@ const renderCanvasText = (
   insertText?: string | null,
 ) => {
   const caretPos = preview ? preview.cursorPos : cursorPos;
-  const caretClass = preview ? "kaopop-drop-caret" : "kaopop-caret";
   const ghost =
     preview && insertText ? (
       <span className="text-[#ea580c]">{insertText}</span>
     ) : null;
+  const caret = preview ? null : (
+    <span aria-hidden="true" className="kaopop-caret" />
+  );
 
   if (!text) {
     return (
       <>
+        {caret}
         {ghost}
-        <span aria-hidden="true" className={caretClass} />
         {ghost ? null : <span className="text-neutral-400">{placeholder}</span>}
       </>
     );
@@ -183,7 +194,7 @@ const renderCanvasText = (
     <>
       {text.slice(0, caretPos)}
       {ghost}
-      <span aria-hidden="true" className={caretClass} />
+      {caret}
       {text.slice(caretPos)}
     </>
   );
@@ -193,9 +204,11 @@ const renderCanvasText = (
 const RemixCanvas = (props: RemixCanvasProps) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
+  const pickerMeasureRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const dropBarRef = useRef<HTMLDivElement>(null);
   const helperContentRef = useRef<HTMLDivElement>(null);
+  const helperMeasureRef = useRef<HTMLDivElement>(null);
   const canvasAnchorRef = useRef<HTMLDivElement>(null);
   const tabGroupOuterRef = useRef<HTMLDivElement>(null);
   const tabGroupRef = useRef<HTMLDivElement>(null);
@@ -486,6 +499,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     const currentText = textRef.current;
     const dropBar = dropBarRef.current;
     const picker = pickerRef.current;
+    const pickerMeasure = pickerMeasureRef.current ?? picker;
     const measure = measureRef.current;
     const textarea = textareaRef.current;
     const pickerVisible = !!picker && getComputedStyle(picker).display !== "none";
@@ -494,7 +508,9 @@ const RemixCanvas = (props: RemixCanvasProps) => {
       !!measure &&
       getComputedStyle(textarea).display !== "none";
     const hotspot = getDragHotspot(clientX, clientY, pointerType);
-    const helperContent = dropBar ? (helperContentRef.current ?? dropBar) : null;
+    const helperContent = dropBar
+      ? (helperMeasureRef.current ?? helperContentRef.current ?? dropBar)
+      : null;
 
     // 先看手指所在投放區，再接受熱點落在區內的情況
     const readCursor = (
@@ -520,10 +536,10 @@ const RemixCanvas = (props: RemixCanvasProps) => {
 
     return (
       readCursor(dropBar, helperContent, "finger") ??
-      (pickerVisible ? readCursor(picker, picker, "finger") : null) ??
+      (pickerVisible ? readCursor(picker, pickerMeasure, "finger") : null) ??
       (textareaVisible ? readCursor(textarea, measure, "finger") : null) ??
       readCursor(dropBar, helperContent, "hotspot") ??
-      (pickerVisible ? readCursor(picker, picker, "hotspot") : null) ??
+      (pickerVisible ? readCursor(picker, pickerMeasure, "hotspot") : null) ??
       (textareaVisible ? readCursor(textarea, measure, "hotspot") : null)
     );
   };
@@ -687,6 +703,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     dropPreview,
     dropInsertText,
   );
+  const canvasMeasureBody = renderCanvasMeasureText(text, canvasPlaceholder);
   const helperFontClass = props.dragActive
     ? HELPER_CANVAS_DRAG_FONT_CLASS
     : HELPER_CANVAS_FONT_CLASS;
@@ -783,11 +800,20 @@ const RemixCanvas = (props: RemixCanvasProps) => {
                 onPointerDown={
                   helperCanvasInteractive ? handleHelperPointer : undefined
                 }
-                className={`flex ${helperMinHeightClass} max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:max-h-32 ${
+                className={`relative flex ${helperMinHeightClass} max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:max-h-32 ${
                   helperCanvasInteractive ? "cursor-text" : ""
                 } ${helperFontClass} ${canvasWrapClass}`}
               >
                 <div className="w-full">{canvasBody}</div>
+                {props.dragActive ? (
+                  <div
+                    ref={helperMeasureRef}
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 flex items-center overflow-hidden opacity-0 ${helperFontClass} ${canvasWrapClass}`}
+                  >
+                    <div className="w-full">{canvasMeasureBody}</div>
+                  </div>
+                ) : null}
               </div>
               {showHelperTools ? (
                 <>
@@ -912,19 +938,30 @@ const RemixCanvas = (props: RemixCanvasProps) => {
       </div>
 
       <div ref={canvasAnchorRef} className="mt-4">
+      <div className={`relative md:hidden ${typingMode ? "hidden" : ""}`}>
       <div
         ref={pickerRef}
         role="textbox"
         tabIndex={0}
         aria-label={props.dictionary.home.canvasTitle}
         onPointerDown={handlePickerPointer}
-        className={`w-full cursor-text border px-4 py-3 text-center md:hidden ${
-          typingMode ? "hidden" : ""
-        } ${MOBILE_CANVAS_FONT_CLASS} ${canvasWrapClass} ${
+        className={`w-full cursor-text border px-4 py-3 text-center ${
+          MOBILE_CANVAS_FONT_CLASS
+        } ${canvasWrapClass} ${
           dropPreview ? "border-neutral-900" : "border-neutral-300"
         }`}
       >
         {canvasBody}
+      </div>
+      {props.dragActive ? (
+        <div
+          ref={pickerMeasureRef}
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 overflow-hidden border border-transparent px-4 py-3 text-center opacity-0 ${MOBILE_CANVAS_FONT_CLASS} ${canvasWrapClass}`}
+        >
+          {canvasMeasureBody}
+        </div>
+      ) : null}
       </div>
 
       <div className={`relative ${typingMode ? "block" : "hidden md:block"}`}>
@@ -947,18 +984,26 @@ const RemixCanvas = (props: RemixCanvasProps) => {
             dropPreview ? "border-neutral-900" : "border-neutral-300"
           } ${props.dragActive ? "text-transparent" : ""}`}
         />
+        {props.dragActive ? (
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 overflow-hidden border px-4 py-3 text-center ${MOBILE_CANVAS_FONT_CLASS} ${canvasWrapClass} md:text-3xl bg-white ${
+              dropPreview ? "border-neutral-900" : "border-neutral-300"
+            }`}
+          >
+            {canvasBody}
+          </div>
+        ) : null}
         <div
           ref={measureRef}
           aria-hidden="true"
           className={`absolute inset-0 overflow-hidden border px-4 py-3 text-center ${MOBILE_CANVAS_FONT_CLASS} ${canvasWrapClass} md:text-3xl ${
             props.dragActive
-              ? `bg-white ${dropPreview ? "border-neutral-900" : "border-neutral-300"}`
+              ? "pointer-events-none border-transparent opacity-0"
               : "pointer-events-none border-transparent text-transparent"
           }`}
         >
-          {props.dragActive
-            ? canvasBody
-            : text || canvasPlaceholder}
+          {props.dragActive ? canvasMeasureBody : text || canvasPlaceholder}
         </div>
       </div>
       </div>

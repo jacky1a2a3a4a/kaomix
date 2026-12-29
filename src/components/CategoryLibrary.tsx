@@ -13,11 +13,13 @@ import SimilarStatusBar from "@/components/SimilarStatusBar";
 
 // Hooks
 import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
+import { useSearchTracking } from "@/hooks/use-search-tracking";
 import { useSimilarBrowse } from "@/hooks/use-similar-browse";
 import { useStoredList } from "@/hooks/use-stored-list";
 
 // Utils & Configs
 import { getLocalizedPath } from "@/i18n/config";
+import { trackEvent } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { matchPresets } from "@/lib/search-kaomoji";
 import { interpolate } from "@/lib/seo";
@@ -46,7 +48,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
   const [query, setQuery] = useState("");
   const [listVisibleCount, setListVisibleCount] = useState(LIST_PAGE_SIZE);
   const [visibleCountCategory, setVisibleCountCategory] = useState(props.category);
-  const similar = useSimilarBrowse();
+  const similar = useSimilarBrowse({ origin: "directory" });
   const copied = useCopiedFeedback<string>();
   const searching = query.trim().length > 0;
   const isOverview = !props.category;
@@ -60,6 +62,7 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
     () => matchPresets(props.allPresets, props.dictionary, query),
     [props.allPresets, props.dictionary, query],
   );
+  useSearchTracking(query, searchResults.length, "directory");
   const visiblePresets = useMemo(() => {
     if (similar.similarSource) {
       return getSimilarPresets(props.allPresets, similar.similarSource);
@@ -127,6 +130,10 @@ const CategoryLibrary = (props: CategoryLibraryProps) => {
     }
 
     copied.flash(preset.id);
+    trackEvent("copy_kaomoji", {
+      origin: "directory",
+      view_mode: similar.similarSource ? "similar" : searching ? "search" : "default",
+    });
   };
 
   // 更新搜尋關鍵字，並離開相似結果

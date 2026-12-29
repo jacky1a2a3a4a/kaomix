@@ -3,15 +3,19 @@
 // React
 import { useEffect, useRef, useState } from "react";
 
+// Utils & Configs
+import { trackEvent, type PresetListOrigin } from "@/lib/analytics";
+
 // Types
 import type { PresetKaomoji } from "@/types/kaomoji";
 
 type UseSimilarBrowseOptions = {
+  origin: PresetListOrigin;
   offsetForCanvas?: boolean;
 };
 
 // 相似結果：記住進入前的捲動位置，返回時還原
-export const useSimilarBrowse = (options: UseSimilarBrowseOptions = {}) => {
+export const useSimilarBrowse = (options: UseSimilarBrowseOptions) => {
   const similarBarRef = useRef<HTMLDivElement>(null);
   const savedScrollY = useRef<number | null>(null);
   const [similarSource, setSimilarSource] = useState<PresetKaomoji | null>(null);
@@ -23,6 +27,7 @@ export const useSimilarBrowse = (options: UseSimilarBrowseOptions = {}) => {
     }
 
     setSimilarSource(preset);
+    trackEvent("view_similar", { origin: options.origin });
   };
 
   // 離開相似結果，回到進入前的列表

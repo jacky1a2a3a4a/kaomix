@@ -6,6 +6,7 @@ import {
   getLocalizedPath,
   KAOMOJI_CATEGORY_GROUPS,
 } from "@/i18n/config";
+import { trackEvent } from "@/lib/analytics";
 
 // Types
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -47,11 +48,25 @@ const CategoryNavItem = (props: {
       : props.dictionary.categories[props.category];
   const className = getTagClassName(active, props.mode);
 
+  // 切到其他分類時記錄；頁內篩選在首頁，連結在圖鑑頁
+  const handleClick = () => {
+    if (!active) {
+      trackEvent("select_category", {
+        origin: props.mode === "filter" ? "home_directory" : "directory",
+        category: props.category,
+      });
+    }
+
+    if (props.mode === "filter") {
+      props.onSelect?.(props.category);
+    }
+  };
+
   if (props.mode === "filter") {
     return (
       <button
         type="button"
-        onClick={() => props.onSelect?.(props.category)}
+        onClick={handleClick}
         className={className}
       >
         {label}
@@ -66,6 +81,7 @@ const CategoryNavItem = (props: {
         props.category === "all" ? "/kaomoji" : `/kaomoji/${props.category}`,
       )}
       scroll={false}
+      onClick={handleClick}
       className={className}
     >
       {label}

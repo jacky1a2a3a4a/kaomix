@@ -4,7 +4,7 @@
     "homeTitle": "KaoMix | Free Kaomoji Maker & Copy Paste",
     "homeDescription": "The easiest kaomoji mixer on mobile. KaoMix lets you assemble parts, insert characters on one side, stash finds in a tray, and copy with cross-platform safety hints.",
     "aboutTitle": "About KaoMix",
-    "aboutDescription": "Learn how to use KaoMix, cross-platform character notes, and the privacy policy covering local storage, ad cookies, and technical logs.",
+    "aboutDescription": "Learn how to use KaoMix, cross-platform character notes, and the privacy policy covering local storage, site analytics, ad cookies, and technical logs.",
     "categoryTitle": "{category} Kaomoji | KaoMix",
     "categoryDescription": "Copy {category} kaomoji in one tap, or load them onto the KaoMix lab to remix.",
     "directoryTitle": "Kaomoji Directory | KaoMix",
@@ -141,16 +141,20 @@
     "compatTitle": "Cross-platform characters",
     "compatBody": "Some Unicode characters may appear as tofu boxes, missing glyphs, or unexpected widths on iOS, Android, Windows, or other devices.\nA small dot in the top-right of a part means that character is less stable across platforms. Even without a dot, system fonts can still make the same kaomoji look different.\nKaoMix cannot guarantee that every device will display every kaomoji completely. If you share one with someone else, check it on the device they usually use.",
     "privacyTitle": "Privacy Policy",
-    "privacyUpdated": "Last updated: December 27, 2026",
+    "privacyUpdated": "Last updated: December 29, 2026",
     "privacyIntro": "This policy explains how KaoMix (https://kaomix.com) handles data related to your use of this site.",
     "privacySections": [
       {
         "title": "Data collection and local storage",
-        "body": "KaoMix is a front-end tool site. It does not require an account and does not actively collect your name, email address, or other personally identifying information. To keep your experience, this site uses the browser's local storage (localStorage) on your device to temporarily store kaomoji content, saved items, and interface preferences. This data stays only on your device, is not uploaded to a server, and you can clear it at any time in your browser settings."
+        "body": "KaoMix is a front-end tool site. It does not require an account and does not actively collect your name, email address, or other personally identifying information. To keep your experience, this site uses the browser's local storage (localStorage) on your device to temporarily store tray items, Lab Results, and interface preferences. This data stays only on your device, is not uploaded to a server, and you can clear it at any time in your browser settings.\nCopying writes kaomoji to your clipboard. This site reads your clipboard only when you press Paste, and inserts that content into the lab. Clipboard content is not uploaded."
+      },
+      {
+        "title": "Site analytics",
+        "body": "This site uses Google Analytics to understand how visitors use it, such as which pages are viewed, device and browser types, and actions like copying, searching, switching categories, viewing similar results, saving, and dragging items into the lab. These action records include only the type of action, the area where it happened, the selected category, and whether a search returned results. They do not include the search text you type or any kaomoji content.\nGoogle may use cookies or similar technologies to collect this data and handles it under Google's privacy policy. This data is used to improve the site. We do not use it to create accounts or identify who you are."
       },
       {
         "title": "Ads and cookies",
-        "body": "This site uses Google AdSense to display ads. Google and other third-party vendors may use cookies or similar technologies to serve and measure ads based on your previous visits to this site or other websites."
+        "body": "Ads are not currently enabled on this site. If Google AdSense is used in the future, Google and other third-party vendors may use cookies or similar technologies to serve and measure ads based on your previous visits to this site or other websites."
       },
       {
         "title": "Basic technical logs",

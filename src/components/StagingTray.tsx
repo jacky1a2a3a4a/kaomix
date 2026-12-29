@@ -11,6 +11,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
 
 // Utils & Configs
+import { trackEvent } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 
 // Types
@@ -43,6 +44,7 @@ const StagingTray = (props: StagingTrayProps) => {
 
     props.onCopied?.(item);
     copied.flash(item);
+    trackEvent("copy_kaomoji", { origin: "tray", view_mode: "default" });
   };
 
   return (

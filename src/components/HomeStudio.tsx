@@ -17,6 +17,7 @@ import { useStoredList } from "@/hooks/use-stored-list";
 
 // Utils & Configs
 import { getExplorePresets, getLatestPresets } from "@/data";
+import { trackEvent, type DiscoveryOrigin } from "@/lib/analytics";
 import type { CanvasDragPayload, CanvasDropPreview } from "@/lib/canvas-drag";
 import {
   addSavedValue,
@@ -70,6 +71,7 @@ const HomeStudio = (props: HomeStudioProps) => {
     }
 
     setFavorites(addSavedValue(favorites, text, FAVORITES_LIMIT));
+    trackEvent("save_kaomoji", { origin: "canvas" });
   };
 
   // 關閉實驗成果已滿提醒，畫布內容維持不變
@@ -84,6 +86,7 @@ const HomeStudio = (props: HomeStudioProps) => {
 
     if (pendingSaveText && next.length < FAVORITES_LIMIT) {
       setFavorites(addSavedValue(next, pendingSaveText, FAVORITES_LIMIT));
+      trackEvent("save_kaomoji", { origin: "canvas" });
       setPendingSaveText("");
       setSaveLimitOpen(false);
       return;
@@ -122,6 +125,10 @@ const HomeStudio = (props: HomeStudioProps) => {
       return;
     }
 
+    trackEvent("drop_to_canvas", {
+      origin: payload.kind === "wall" ? payload.origin : payload.kind,
+    });
+
     if (payload.kind === "part") {
       api.applyPartDrop(payload.part, preview.cursorPos);
       return;
@@ -153,14 +160,16 @@ const HomeStudio = (props: HomeStudioProps) => {
   };
 
   // 探索牆卡片開始按下，準備短按或拖移
-  const handleWallPointerDown = (
-    text: string,
-    event: PointerEvent<HTMLButtonElement>,
-  ) => {
-    drag
-      .bindSource({ kind: "wall", text, label: text }, { holdOnTouch: true })
-      .onPointerDown(event);
-  };
+  const handleWallPointerDown =
+    (origin: DiscoveryOrigin | "home_directory") =>
+    (text: string, event: PointerEvent<HTMLButtonElement>) => {
+      drag
+        .bindSource(
+          { kind: "wall", text, label: text, origin },
+          { holdOnTouch: true },
+        )
+        .onPointerDown(event);
+    };
 
   return (
     <main className="flex flex-col gap-6">
@@ -191,23 +200,25 @@ const HomeStudio = (props: HomeStudioProps) => {
 
       <DiscoveryWall
         dictionary={props.dictionary}
+        origin="latest"
         title={props.dictionary.home.latestTitle}
         hint={props.dictionary.home.latestHint}
         presets={getLatestPresets()}
         allPresets={props.presets}
         onAddToTray={handleAddToTray}
-        onItemPointerDown={handleWallPointerDown}
+        onItemPointerDown={handleWallPointerDown("latest")}
         consumeDragClick={drag.consumeClickSuppression}
       />
 
       <DiscoveryWall
         dictionary={props.dictionary}
+        origin="explore"
         title={props.dictionary.home.wallTitle}
         hint={props.dictionary.home.wallHint}
         presets={getExplorePresets()}
         allPresets={props.presets}
         onAddToTray={handleAddToTray}
-        onItemPointerDown={handleWallPointerDown}
+        onItemPointerDown={handleWallPointerDown("explore")}
         consumeDragClick={drag.consumeClickSuppression}
       />
 
@@ -216,7 +227,7 @@ const HomeStudio = (props: HomeStudioProps) => {
         dictionary={props.dictionary}
         presets={props.presets}
         onAddToTray={handleAddToTray}
-        onItemPointerDown={handleWallPointerDown}
+        onItemPointerDown={handleWallPointerDown("home_directory")}
         consumeDragClick={drag.consumeClickSuppression}
       />
 

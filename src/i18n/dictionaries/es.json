@@ -4,7 +4,7 @@
     "homeTitle": "KaoMix | Creador de Kaomoji Gratis y Copiar/Pegar",
     "homeDescription": "La herramienta de kaomoji más fácil de usar en el móvil. KaoMix permite armar piezas, insertar caracteres de un solo lado, guardarlos en una bandeja y copiar con avisos de compatibilidad.",
     "aboutTitle": "Acerca de KaoMix",
-    "aboutDescription": "Conoce cómo usar KaoMix, las notas de caracteres multiplataforma y la política de privacidad sobre almacenamiento local, cookies de anuncios y registros técnicos.",
+    "aboutDescription": "Conoce cómo usar KaoMix, las notas de caracteres multiplataforma y la política de privacidad sobre almacenamiento local, analítica web, cookies de anuncios y registros técnicos.",
     "categoryTitle": "Kaomoji de {category} | KaoMix",
     "categoryDescription": "Copia kaomoji de {category} con un toque, o cárgalos en el laboratorio de KaoMix para mezclarlos.",
     "directoryTitle": "Directorio de kaomoji | KaoMix",
@@ -141,16 +141,20 @@
     "compatTitle": "Caracteres multiplataforma",
     "compatBody": "Algunos caracteres Unicode pueden verse como recuadros, glifos faltantes o anchos distintos en iOS, Android, Windows u otros dispositivos.\nUn punto pequeño en la esquina superior derecha de una pieza indica que ese carácter es menos estable entre plataformas. Aunque no haya punto, las fuentes del sistema pueden hacer que el mismo kaomoji se vea diferente.\nKaoMix no puede garantizar que todos los dispositivos muestren todos los kaomoji por completo. Si lo compartes con otra persona, revísalo en el dispositivo que suele usar.",
     "privacyTitle": "Política de privacidad",
-    "privacyUpdated": "Última actualización: 27 de diciembre de 2026",
+    "privacyUpdated": "Última actualización: 29 de diciembre de 2026",
     "privacyIntro": "Esta política explica cómo KaoMix (https://kaomix.com) trata los datos relacionados con el uso de este sitio.",
     "privacySections": [
       {
         "title": "Recogida de datos y almacenamiento local",
-        "body": "KaoMix es un sitio de herramientas solo de frontend. No requiere cuenta y no recopila de forma activa tu nombre, correo electrónico u otros datos de identificación personal. Para conservar tu experiencia de uso, este sitio usa el almacenamiento local del navegador (localStorage) en tu dispositivo para guardar temporalmente el contenido de kaomoji, los elementos guardados y las preferencias de la interfaz. Estos datos permanecen solo en tu dispositivo, no se suben a un servidor y puedes borrarlos en cualquier momento desde la configuración del navegador."
+        "body": "KaoMix es un sitio de herramientas solo de frontend. No requiere cuenta y no recopila de forma activa tu nombre, correo electrónico u otros datos de identificación personal. Para conservar tu experiencia de uso, este sitio usa el almacenamiento local del navegador (localStorage) en tu dispositivo para guardar temporalmente los elementos de la bandeja, los Resultados y las preferencias de la interfaz. Estos datos permanecen solo en tu dispositivo, no se suben a un servidor y puedes borrarlos en cualquier momento desde la configuración del navegador.\nLa función de copiar escribe el kaomoji en tu portapapeles. Este sitio solo lee el contenido del portapapeles cuando pulsas Pegar y lo inserta en el laboratorio. Ese contenido no se sube."
+      },
+      {
+        "title": "Analítica web",
+        "body": "Este sitio usa Google Analytics para entender cómo lo utilizan los visitantes, por ejemplo qué páginas se visitan, el tipo de dispositivo y navegador, y acciones como copiar, buscar, cambiar de categoría, ver resultados similares, guardar y arrastrar elementos al laboratorio. Estos registros de acciones solo incluyen el tipo de acción, la zona donde ocurrió, la categoría seleccionada y si una búsqueda tuvo resultados. No incluyen el texto de búsqueda que escribes ni el contenido de los kaomoji.\nGoogle puede usar cookies o tecnologías similares para recopilar estos datos y los trata según la política de privacidad de Google. Estos datos se usan para mejorar el sitio. No los usamos para crear cuentas ni para identificar quién eres."
       },
       {
         "title": "Anuncios y cookies",
-        "body": "Este sitio usa Google AdSense para mostrar anuncios. Google y otros proveedores externos pueden usar cookies o tecnologías similares para ofrecer y medir anuncios según tus visitas anteriores a este sitio u otros sitios web."
+        "body": "Los anuncios no están activados actualmente en este sitio. Si en el futuro se usa Google AdSense, Google y otros proveedores externos pueden usar cookies o tecnologías similares para ofrecer y medir anuncios según tus visitas anteriores a este sitio u otros sitios web."
       },
       {
         "title": "Registros técnicos básicos",

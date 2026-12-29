@@ -7,6 +7,7 @@ import CopiedMark from "@/components/CopiedMark";
 import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
 
 // Utils & Configs
+import { trackEvent } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { interpolate } from "@/lib/seo";
 import { FAVORITES_LIMIT } from "@/lib/storage";
@@ -35,6 +36,7 @@ const SavedList = (props: SavedListProps) => {
     }
 
     copied.flash(text);
+    trackEvent("copy_kaomoji", { origin: "saved", view_mode: "default" });
   };
 
   return (

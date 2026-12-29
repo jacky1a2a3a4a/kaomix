@@ -12,6 +12,7 @@ import PresetCardGrid from "@/components/PresetCardGrid";
 // Utils & Configs
 import { getPresetsByCategory } from "@/data";
 import { getLocalizedPath, KAOMOJI_CATEGORY_GROUPS } from "@/i18n/config";
+import { trackEvent } from "@/lib/analytics";
 
 // Types
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -38,6 +39,18 @@ type CategoryOverviewSectionsProps = {
 const CategoryOverviewSections = (props: CategoryOverviewSectionsProps) => {
   const moreMode = props.moreMode ?? "link";
 
+  // 從分段預覽進入分類時記錄
+  const handleViewMore = (category: PresetCategory) => {
+    trackEvent("select_category", {
+      origin: moreMode === "filter" ? "home_directory" : "directory",
+      category,
+    });
+
+    if (moreMode === "filter") {
+      props.onViewMore?.(category);
+    }
+  };
+
   return (
     <div className="mt-4 flex flex-col gap-8">
       {KAOMOJI_CATEGORY_GROUPS.flatMap((group) =>
@@ -54,7 +67,7 @@ const CategoryOverviewSections = (props: CategoryOverviewSectionsProps) => {
                 {moreMode === "filter" ? (
                   <button
                     type="button"
-                    onClick={() => props.onViewMore?.(category)}
+                    onClick={() => handleViewMore(category)}
                     className={VIEW_MORE_CLASS_NAME}
                   >
                     {props.dictionary.directory.viewMore}
@@ -62,6 +75,7 @@ const CategoryOverviewSections = (props: CategoryOverviewSectionsProps) => {
                 ) : (
                   <Link
                     href={getLocalizedPath(props.locale, `/kaomoji/${category}`)}
+                    onClick={() => handleViewMore(category)}
                     className={VIEW_MORE_CLASS_NAME}
                   >
                     {props.dictionary.directory.viewMore}

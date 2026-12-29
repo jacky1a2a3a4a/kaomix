@@ -29,6 +29,7 @@ import {
 } from "react-icons/md";
 
 // Utils & Configs
+import { trackEvent } from "@/lib/analytics";
 import {
   CANVAS_WRAP_CLASS,
   HELPER_CANVAS_DRAG_FONT_CLASS,
@@ -338,6 +339,10 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     if (ok) {
       flashCopied();
       props.onCopied?.(currentText);
+
+      if (currentText) {
+        trackEvent("copy_kaomoji", { origin: "canvas", view_mode: "default" });
+      }
     }
   };
 

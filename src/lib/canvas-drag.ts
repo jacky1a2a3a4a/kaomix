@@ -1,3 +1,6 @@
+// Utils & Configs
+import type { DiscoveryOrigin } from "@/lib/analytics";
+
 // Types
 import type { KaomojiPart } from "@/types/kaomoji";
 
@@ -8,7 +11,12 @@ export const TOUCH_DROP_OFFSET_PX = 64;
 export type CanvasDragPayload =
   | { kind: "part"; part: KaomojiPart; label: string }
   | { kind: "tray"; text: string; label: string }
-  | { kind: "wall"; text: string; label: string };
+  | {
+      kind: "wall";
+      text: string;
+      label: string;
+      origin: DiscoveryOrigin | "home_directory";
+    };
 
 export type CanvasDropPreview = {
   cursorPos: number;

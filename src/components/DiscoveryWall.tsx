@@ -16,6 +16,7 @@ import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
 import { useSimilarBrowse } from "@/hooks/use-similar-browse";
 
 // Utils & Configs
+import { trackEvent, type DiscoveryOrigin } from "@/lib/analytics";
 import { copyText } from "@/lib/clipboard";
 import { LAYOUT_TRANSITION } from "@/lib/motion";
 import { getSimilarBackLabel } from "@/lib/similar-back-label";
@@ -27,6 +28,7 @@ import type { PresetKaomoji } from "@/types/kaomoji";
 
 type DiscoveryWallProps = {
   dictionary: Dictionary;
+  origin: DiscoveryOrigin;
   title: string;
   hint: string;
   presets: PresetKaomoji[];
@@ -39,7 +41,7 @@ type DiscoveryWallProps = {
 
 // 首頁卡片牆：最新與探索共用，點卡片複製並加入托盤
 const DiscoveryWall = (props: DiscoveryWallProps) => {
-  const similar = useSimilarBrowse({ offsetForCanvas: true });
+  const similar = useSimilarBrowse({ origin: props.origin, offsetForCanvas: true });
   const copied = useCopiedFeedback<string>();
   const reduceMotion = useReducedMotion();
   const visiblePresets = useMemo(() => {
@@ -66,6 +68,10 @@ const DiscoveryWall = (props: DiscoveryWallProps) => {
 
     props.onCopied?.(preset.text);
     copied.flash(preset.id);
+    trackEvent("copy_kaomoji", {
+      origin: props.origin,
+      view_mode: similar.similarSource ? "similar" : "default",
+    });
   };
 
   // 牆內切換成與這張卡片相似的結果

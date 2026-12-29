@@ -8,6 +8,7 @@ import CanvasDropLayer from "@/components/CanvasDropLayer";
 import DiscoveryWall from "@/components/DiscoveryWall";
 import HomeDirectory from "@/components/HomeDirectory";
 import RemixCanvas, { type RemixCanvasApi } from "@/components/RemixCanvas";
+import SaveLimitModal from "@/components/SaveLimitModal";
 import StagingTray from "@/components/StagingTray";
 
 // Hooks
@@ -18,10 +19,11 @@ import { useStoredList } from "@/hooks/use-stored-list";
 import { getExplorePresets, getLatestPresets } from "@/data";
 import type { CanvasDragPayload, CanvasDropPreview } from "@/lib/canvas-drag";
 import {
+  addSavedValue,
+  FAVORITES_LIMIT,
   prependUnique,
   STORAGE_KEYS,
   TRAY_LIMIT,
-  toggleStoredValue,
 } from "@/lib/storage";
 
 // Types
@@ -42,6 +44,8 @@ const HomeStudio = (props: HomeStudioProps) => {
   const [favorites, setFavorites] = useStoredList(STORAGE_KEYS.favorites);
   const canvasApiRef = useRef<RemixCanvasApi | null>(null);
   const [canvasText, setCanvasText] = useState("");
+  const [saveLimitOpen, setSaveLimitOpen] = useState(false);
+  const [pendingSaveText, setPendingSaveText] = useState("");
 
   // 把顏文字加入托盤最前方
   const handleAddToTray = (text: string) => {
@@ -53,13 +57,39 @@ const HomeStudio = (props: HomeStudioProps) => {
     setTray([]);
   };
 
-  // 切換目前畫布的收藏狀態
-  const handleToggleSave = (text: string) => {
-    if (!text) {
+  // 把目前畫布加入實驗成果；已保存不取消，已滿則提醒
+  const handleSave = (text: string) => {
+    if (!text || favorites.includes(text)) {
       return;
     }
 
-    setFavorites(toggleStoredValue(favorites, text));
+    if (favorites.length >= FAVORITES_LIMIT) {
+      setPendingSaveText(text);
+      setSaveLimitOpen(true);
+      return;
+    }
+
+    setFavorites(addSavedValue(favorites, text, FAVORITES_LIMIT));
+  };
+
+  // 關閉實驗成果已滿提醒，畫布內容維持不變
+  const handleCloseSaveLimit = useCallback(() => {
+    setSaveLimitOpen(false);
+    setPendingSaveText("");
+  }, []);
+
+  // 在已滿提醒中刪除一筆；空出位置後自動保存目前畫布
+  const handleRemoveFavoriteFromLimit = (text: string) => {
+    const next = favorites.filter((item) => item !== text);
+
+    if (pendingSaveText && next.length < FAVORITES_LIMIT) {
+      setFavorites(addSavedValue(next, pendingSaveText, FAVORITES_LIMIT));
+      setPendingSaveText("");
+      setSaveLimitOpen(false);
+      return;
+    }
+
+    setFavorites(next);
   };
 
   // 記住畫布拖放 API
@@ -145,7 +175,7 @@ const HomeStudio = (props: HomeStudioProps) => {
           drag.session?.preview ? drag.session.payload.label : null
         }
         onCanvasTextChange={setCanvasText}
-        onToggleSave={handleToggleSave}
+        onSave={handleSave}
         onCanvasApiChange={handleCanvasApiChange}
         onPartPointerDown={handlePartPointerDown}
         consumeDragClick={drag.consumeClickSuppression}
@@ -191,6 +221,14 @@ const HomeStudio = (props: HomeStudioProps) => {
       />
 
       <CanvasDropLayer session={drag.session} />
+      <SaveLimitModal
+        dictionary={props.dictionary}
+        open={saveLimitOpen}
+        items={favorites}
+        pendingText={pendingSaveText}
+        onRemove={handleRemoveFavoriteFromLimit}
+        onClose={handleCloseSaveLimit}
+      />
     </main>
   );
 };

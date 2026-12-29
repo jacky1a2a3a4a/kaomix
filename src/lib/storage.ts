@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const TRAY_LIMIT = 20;
+export const FAVORITES_LIMIT = 12;
 
 const STORAGE_EVENT = "kaopop-storage";
 const EMPTY_LIST: string[] = [];
@@ -89,6 +90,11 @@ export const prependUnique = (items: string[], value: string, limit: number) => 
   return next.slice(0, limit);
 };
 
-// 切換收藏狀態
-export const toggleStoredValue = (items: string[], value: string) =>
-  items.includes(value) ? items.filter((item) => item !== value) : [value, ...items];
+// 把實驗成果加到最前面；已存在或已滿則維持原清單
+export const addSavedValue = (items: string[], value: string, limit: number) => {
+  if (!value || items.includes(value) || items.length >= limit) {
+    return items;
+  }
+
+  return [value, ...items];
+};

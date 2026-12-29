@@ -117,6 +117,22 @@ const pickCanvasPlaceholder = (
   return templates[index]?.text ?? fallback;
 };
 
+// 量測換行後最長列寬，讓標籤組能整組置中
+const measureWrappedRowWidth = (group: HTMLElement) => {
+  group.style.width = "100%";
+  const groupLeft = group.getBoundingClientRect().left;
+  let maxRight = 0;
+
+  for (const child of group.children) {
+    maxRight = Math.max(
+      maxRight,
+      child.getBoundingClientRect().right - groupLeft,
+    );
+  }
+
+  return Math.ceil(maxRight);
+};
+
 type CanvasSnapshot = {
   text: string;
   cursorPos: number;
@@ -131,7 +147,7 @@ type RemixCanvasProps = {
   dropPreview?: CanvasDropPreview | null;
   dropInsertText?: string | null;
   onCanvasTextChange?: (text: string) => void;
-  onToggleSave?: (text: string) => void;
+  onSave?: (text: string) => void;
   onCopied?: (text: string) => void;
   onCanvasApiChange?: (api: RemixCanvasApi | null) => void;
   onPartPointerDown?: (part: KaomojiPart, label: string, event: PointerEvent<HTMLButtonElement>) => void;
@@ -181,6 +197,8 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   const dropBarRef = useRef<HTMLDivElement>(null);
   const helperContentRef = useRef<HTMLDivElement>(null);
   const canvasAnchorRef = useRef<HTMLDivElement>(null);
+  const tabGroupOuterRef = useRef<HTMLDivElement>(null);
+  const tabGroupRef = useRef<HTMLDivElement>(null);
   const copiedTimerRef = useRef<number | null>(null);
   const pendingCursorRef = useRef<number | null>(null);
   const snapshotRef = useRef<CanvasSnapshot>({
@@ -232,6 +250,9 @@ const RemixCanvas = (props: RemixCanvasProps) => {
   const text = edited?.text ?? "";
   const cursorPos = edited?.cursorPos ?? text.length;
   const visibleParts = props.parts.filter((part) => part.category === activeTab);
+  const tabLabelsKey = DRAWER_TABS.map(
+    (tab) => props.dictionary.canvas.tabs[tab],
+  ).join("|");
   const onCanvasTextChange = props.onCanvasTextChange;
   const onCanvasApiChange = props.onCanvasApiChange;
   const dropPreview = props.dropPreview ?? null;
@@ -307,15 +328,15 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     }
   };
 
-  // 切換目前畫布的收藏狀態
+  // 把目前畫布加入實驗成果；已保存時不取消
   const handleSave = () => {
     const currentText = snapshotRef.current.text;
 
-    if (!currentText) {
+    if (!currentText || props.saved) {
       return;
     }
 
-    props.onToggleSave?.(currentText);
+    props.onSave?.(currentText);
   };
 
   // 清空畫布
@@ -621,6 +642,42 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     [],
   );
 
+  // 依換行後最長列寬收合標籤組，內部仍靠左
+  useLayoutEffect(() => {
+    const outer = tabGroupOuterRef.current;
+    const group = tabGroupRef.current;
+
+    if (!outer || !group) {
+      return;
+    }
+
+    // 先撐滿再量最長列，避免 w-fit 用未換行寬度
+    const syncTabGroupWidth = () => {
+      const nextWidth = measureWrappedRowWidth(group);
+
+      if (nextWidth > 0) {
+        group.style.width = `${nextWidth}px`;
+      }
+    };
+
+    syncTabGroupWidth();
+
+    let cancelled = false;
+    const observer = new ResizeObserver(syncTabGroupWidth);
+    observer.observe(outer);
+    void document.fonts?.ready.then(() => {
+      if (!cancelled) {
+        syncTabGroupWidth();
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      group.style.width = "";
+    };
+  }, [tabLabelsKey]);
+
   const canvasWrapClass = CANVAS_WRAP_CLASS;
   const showHelper = Boolean(props.dragActive) || (pinCanvas && canvasScrolledAway);
   const canvasBody = renderCanvasText(
@@ -634,8 +691,8 @@ const RemixCanvas = (props: RemixCanvasProps) => {
     ? HELPER_CANVAS_DRAG_FONT_CLASS
     : HELPER_CANVAS_FONT_CLASS;
   const helperMinHeightClass = props.dragActive
-    ? "min-h-40 md:min-h-0"
-    : "min-h-28 md:min-h-0";
+    ? "min-h-40 md:min-h-28"
+    : "min-h-28 md:min-h-20";
   const showHelperTools = !props.dragActive;
   const helperCanvasInteractive = showHelperTools && !isDesktopCanvas;
 
@@ -655,9 +712,9 @@ const RemixCanvas = (props: RemixCanvasProps) => {
               dropPreview ? "border-neutral-900" : "border-neutral-300"
             }`}
           >
-            <div className="mx-auto flex max-w-5xl flex-col gap-1 px-3 py-2 md:flex-row md:items-start md:gap-3 md:px-4 md:py-3">
+            <div className="mx-auto flex max-w-5xl flex-col gap-1 px-3 py-2 md:gap-3 md:px-4 md:py-3">
               {showHelperTools ? (
-                <div className="flex flex-col items-end gap-2 md:hidden">
+                <>
                   <div className="flex w-full items-center justify-between gap-2">
                     <button
                       type="button"
@@ -674,7 +731,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
                       {props.dictionary.canvas.unpinCanvas}
                     </button>
                   </div>
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-end gap-2 md:hidden">
                     <button
                       type="button"
                       onClick={handleCopy}
@@ -711,17 +768,8 @@ const RemixCanvas = (props: RemixCanvasProps) => {
                       {props.dictionary.canvas.clear}
                     </button>
                   </div>
-                </div>
+                </>
               ) : null}
-              {props.dragActive ? null : (
-                <button
-                  type="button"
-                  onClick={handleTogglePin}
-                  className={`${CANVAS_TEXT_BUTTON_CLASS} ml-auto max-md:hidden shrink-0 border-neutral-400 md:order-2 md:ml-0`}
-                >
-                  {props.dictionary.canvas.unpinCanvas}
-                </button>
-              )}
               <div
                 ref={helperContentRef}
                 role={helperCanvasInteractive ? "textbox" : undefined}
@@ -735,7 +783,7 @@ const RemixCanvas = (props: RemixCanvasProps) => {
                 onPointerDown={
                   helperCanvasInteractive ? handleHelperPointer : undefined
                 }
-                className={`flex ${helperMinHeightClass} max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:order-1 md:block md:max-h-40 md:flex-1 ${
+                className={`flex ${helperMinHeightClass} max-h-64 w-full min-w-0 items-center overflow-y-auto text-center md:max-h-32 ${
                   helperCanvasInteractive ? "cursor-text" : ""
                 } ${helperFontClass} ${canvasWrapClass}`}
               >
@@ -994,15 +1042,18 @@ const RemixCanvas = (props: RemixCanvasProps) => {
         </button>
       </div>
 
-      <div className="mt-4 flex w-full justify-center md:justify-start">
-        <div className="flex max-w-full flex-wrap justify-start gap-2">
+      <div ref={tabGroupOuterRef} className="mt-4 flex w-full justify-center">
+        <div
+          ref={tabGroupRef}
+          className="flex max-w-full flex-wrap justify-start gap-2"
+        >
           {DRAWER_TABS.map((tab) => (
             <button
               key={tab}
               type="button"
               onMouseDown={keepCanvasSelection}
               onClick={() => setActiveTab(tab)}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border px-3 text-sm ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border px-2 text-xs ${
                 activeTab === tab
                   ? "border-neutral-900 bg-neutral-900 text-white"
                   : "border-neutral-300"

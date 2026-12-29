@@ -8,6 +8,8 @@ import { useCopiedFeedback } from "@/hooks/use-copied-feedback";
 
 // Utils & Configs
 import { copyText } from "@/lib/clipboard";
+import { interpolate } from "@/lib/seo";
+import { FAVORITES_LIMIT } from "@/lib/storage";
 
 // Types
 import type { Dictionary } from "@/i18n/get-dictionary";
@@ -37,7 +39,15 @@ const SavedList = (props: SavedListProps) => {
 
   return (
     <section className="border border-neutral-300 p-4">
-      <h2 className="text-xl font-semibold">{props.title}</h2>
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="text-xl font-semibold">{props.title}</h2>
+        <p className="shrink-0 pt-1 text-sm text-neutral-600">
+          {interpolate(props.dictionary.saved.count, {
+            count: String(props.items.length),
+            limit: String(FAVORITES_LIMIT),
+          })}
+        </p>
+      </div>
       {props.items.length === 0 ? (
         <p className="mt-2 text-sm text-neutral-600">{props.empty}</p>
       ) : (

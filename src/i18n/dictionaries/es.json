@@ -127,7 +127,11 @@
   "saved": {
     "favorites": "Resultados",
     "empty": "Todavía no hay resultados.",
-    "remove": "Quitar"
+    "remove": "Quitar",
+    "count": "{count} / {limit}",
+    "limitTitle": "實驗成果已滿",
+    "limitBody": "實驗成果最多保存 12 筆。刪除不需要的項目後，會自動保存目前畫布。",
+    "limitClose": "關閉"
   },
   "about": {
     "title": "Acerca de KaoMix",

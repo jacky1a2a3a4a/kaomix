@@ -21,8 +21,9 @@ type CategoryNavProps = {
   onSelect?: (category: CategoryNavCurrent) => void;
 };
 
+// 分類標籤對齊實驗室零件分頁：12 字級、較窄內距
 const getTagClassName = (active: boolean, mode: "link" | "filter") =>
-  `inline-flex min-h-11 items-center border px-3 ${
+  `inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border px-2 text-xs ${
     active
       ? "border-neutral-900 bg-neutral-900 text-white"
       : mode === "link"
@@ -77,8 +78,8 @@ const CategoryNav = (props: CategoryNavProps) => {
   const mode = props.mode ?? "link";
 
   return (
-    <div className="flex flex-col gap-3">
-      <ul className="flex flex-wrap gap-2">
+    <div className="flex flex-col gap-2">
+      <ul className="flex flex-wrap gap-1">
         <li>
           <CategoryNavItem
             locale={props.locale}
@@ -91,11 +92,11 @@ const CategoryNav = (props: CategoryNavProps) => {
         </li>
       </ul>
       {KAOMOJI_CATEGORY_GROUPS.map((group) => (
-        <div key={group.id} className="flex flex-col gap-2">
+        <div key={group.id} className="flex flex-col gap-1">
           <p className="text-xs text-neutral-500">
             {props.dictionary.categoryGroups[group.id]}
           </p>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-1">
             {group.categories.map((category) => (
               <li key={category}>
                 <CategoryNavItem

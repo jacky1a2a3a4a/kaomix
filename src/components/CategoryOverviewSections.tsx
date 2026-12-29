@@ -18,6 +18,9 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale, PresetCategory, PresetKaomoji } from "@/types/kaomoji";
 
 const OVERVIEW_PREVIEW_LIMIT = 8;
+// 用負邊距保留 44px 點擊範圍，同時不撐高標題列
+const VIEW_MORE_CLASS_NAME =
+  "-my-3 inline-flex min-h-11 shrink-0 items-center text-sm underline";
 
 type CategoryOverviewSectionsProps = {
   locale: Locale;
@@ -44,9 +47,27 @@ const CategoryOverviewSections = (props: CategoryOverviewSectionsProps) => {
 
           return (
             <section key={category} className="flex flex-col">
-              <h2 className="text-sm font-medium">
-                {props.dictionary.categories[category]}
-              </h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-sm font-medium">
+                  {props.dictionary.categories[category]}
+                </h2>
+                {moreMode === "filter" ? (
+                  <button
+                    type="button"
+                    onClick={() => props.onViewMore?.(category)}
+                    className={VIEW_MORE_CLASS_NAME}
+                  >
+                    {props.dictionary.directory.viewMore}
+                  </button>
+                ) : (
+                  <Link
+                    href={getLocalizedPath(props.locale, `/kaomoji/${category}`)}
+                    className={VIEW_MORE_CLASS_NAME}
+                  >
+                    {props.dictionary.directory.viewMore}
+                  </Link>
+                )}
+              </div>
               <PresetCardGrid
                 dictionary={props.dictionary}
                 items={preview}
@@ -56,24 +77,6 @@ const CategoryOverviewSections = (props: CategoryOverviewSectionsProps) => {
                 onSimilar={props.onSimilar}
                 onItemPointerDown={props.onItemPointerDown}
               />
-              <div className="mt-2 flex justify-end">
-                {moreMode === "filter" ? (
-                  <button
-                    type="button"
-                    onClick={() => props.onViewMore?.(category)}
-                    className="inline-flex min-h-11 items-center text-sm underline"
-                  >
-                    {props.dictionary.directory.viewMore}
-                  </button>
-                ) : (
-                  <Link
-                    href={getLocalizedPath(props.locale, `/kaomoji/${category}`)}
-                    className="inline-flex min-h-11 items-center text-sm underline"
-                  >
-                    {props.dictionary.directory.viewMore}
-                  </Link>
-                )}
-              </div>
             </section>
           );
         }),

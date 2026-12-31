@@ -111,6 +111,8 @@ const T = {
   fadeEnd: 915,
 } as const;
 
+export const DEMO_T = T;
+
 const UPPER_MARGIN = 48;
 const UPPER_SCALE = (1080 - UPPER_MARGIN * 2) / PHONE.width;
 const UPPER_TX = 540 - UPPER_SCALE * (PHONE.left + PHONE.width / 2);

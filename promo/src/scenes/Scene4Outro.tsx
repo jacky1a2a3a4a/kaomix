@@ -15,8 +15,14 @@ const TITLE = "最自由的顏文字組合網站 kaomix.com";
 const TITLE_GRAY = "#8a8a8a";
 const TYPE_START = 68;
 const TYPE_STEP = 4;
-const LOCKUP_START = 32;
+export const LOCKUP_START = 32;
 const LOCKUP_END = 62;
+
+// 標題每個字打出的幀，供鍵盤聲對位
+export const OUTRO_TYPE_FRAMES = Array.from(
+  { length: TITLE.length },
+  (_, index) => TYPE_START + index * TYPE_STEP,
+);
 const LOGO_X = -134;
 const WORDMARK_LEFT = 212;
 

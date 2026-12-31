@@ -25,6 +25,7 @@ const TEXT_PAD_Y = 14;
 const BORDER = "1px solid #d4d4d4";
 const OTHERS_START = 44;
 const OTHERS_END = 104;
+export const WALL_FADE_START = 164;
 
 type WallCard = {
   text: string;
@@ -243,12 +244,40 @@ const buildWallCards = (): WallCard[] => {
 };
 
 const WALL_CARDS = buildWallCards();
+const WALL_POP_COUNT = 11;
+
+// 從其餘卡片的出現幀均勻抽出若干下，避免 160 張卡同時爆音
+const pickSpreadFrames = (frames: number[], count: number) => {
+  const sorted = [...frames].sort((left, right) => left - right);
+
+  if (sorted.length <= count) {
+    return sorted.map((frame) => Math.round(frame));
+  }
+
+  const picked: number[] = [];
+
+  for (let index = 0; index < count; index += 1) {
+    const pickIndex = Math.round((index * (sorted.length - 1)) / (count - 1));
+    picked.push(Math.round(sorted[pickIndex]));
+  }
+
+  return [...new Set(picked)];
+};
+
+// 中央完成稿必播，其餘卡片抽稀後給音軌使用
+export const WALL_POP_FRAMES = [
+  0,
+  ...pickSpreadFrames(
+    WALL_CARDS.filter((card) => !card.isCenter).map((card) => card.delay),
+    WALL_POP_COUNT,
+  ),
+];
 
 // Scene 3：完成稿先在中央出現，其餘顏文字卡再亂數鋪滿畫面後淡出
 const Scene3Wall = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const fade = interpolate(frame, [164, 188], [1, 0], {
+  const fade = interpolate(frame, [WALL_FADE_START, 188], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

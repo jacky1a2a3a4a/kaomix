@@ -88,6 +88,18 @@ const INTRO_TIMELINE = buildIntroBeats();
 
 export const INTRO_FRAMES = INTRO_TIMELINE.duration;
 
+// 打字與倒回時每個字出現／消失的幀，供鍵盤聲對位
+export const INTRO_KEY_FRAMES = INTRO_TIMELINE.beats.flatMap((beat) => {
+  if (beat.kind !== "type" && beat.kind !== "rewind") {
+    return [];
+  }
+
+  return Array.from(
+    { length: beat.text.length },
+    (_, index) => beat.start + index * beat.step,
+  );
+});
+
 // 依目前幀數取出正在顯示的文字與光標
 const getIntroState = (frame: number) => {
   const beat =

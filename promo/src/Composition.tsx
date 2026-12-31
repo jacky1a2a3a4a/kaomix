@@ -1,6 +1,9 @@
 // Remotion
 import { AbsoluteFill, Sequence } from "remotion";
 
+// Components
+import Soundtrack from "./components/Soundtrack";
+
 // Scenes
 import Scene1Intro, { INTRO_FRAMES } from "./scenes/Scene1Intro";
 import Scene2Demo from "./scenes/Scene2Demo";
@@ -30,6 +33,7 @@ const KaomixPromo = () => {
       <Sequence from={SCENE4_FROM} durationInFrames={SCENE.outro} name="Scene4Outro">
         <Scene4Outro />
       </Sequence>
+      <Soundtrack />
     </AbsoluteFill>
   );
 };

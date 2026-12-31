@@ -41,7 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# remotion promo
-/promo/node_modules
-/promo/out
-/promo/dist
+# remotion promo（本機做影片用，不進版控）
+/promo
